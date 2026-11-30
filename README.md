@@ -1,6 +1,6 @@
 # Project THP — The Heart Pulse
 
-Publieke website voor Project THP. Nederlands, met een EN-schakelaar. Merktermen blijven Engels, zoals in Official Master Overview V3.0 (30 november 2026) en THP Content System V3.
+Publieke website voor Project THP. Nederlands, met een EN-schakelaar. Merktermen blijven Engels.
 
 Beoogde live URL: https://truziqscripting.github.io/thp-website/
 
