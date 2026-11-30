@@ -1,0 +1,89 @@
+{
+  "cropHeight": 1688,
+  "widths": [390, 780],
+  "screens": [
+    {
+      "id": "home",
+      "file": "home.png",
+      "enabled": false,
+      "alt_nl": "Home van het THP ledenplatform",
+      "alt_en": "Home of the THP members platform",
+      "caption_nl": "Home",
+      "caption_en": "Home",
+      "text_nl": "De dag, met Academy, Feed, Chat en Widget.",
+      "text_en": "The day, with Academy, Feed, Chat and Widget."
+    },
+    {
+      "id": "courses",
+      "file": "courses.png",
+      "hero": true,
+      "alt_nl": "Courses in het THP ledenplatform",
+      "alt_en": "Courses in the THP members platform",
+      "caption_nl": "Courses",
+      "caption_en": "Courses",
+      "text_nl": "Intro Protocol, The Pulse Within en THP Experience.",
+      "text_en": "Intro Protocol, The Pulse Within and THP Experience."
+    },
+    {
+      "id": "lesson",
+      "file": "lesson.png",
+      "alt_nl": "Een les in het THP ledenplatform",
+      "alt_en": "A lesson in the THP members platform",
+      "caption_nl": "Les",
+      "caption_en": "Lesson",
+      "text_nl": "Een les, bovenaan het scherm.",
+      "text_en": "A lesson, from the top of the screen."
+    },
+    {
+      "id": "tools",
+      "file": "tools.png",
+      "alt_nl": "THP Tools in het ledenplatform",
+      "alt_en": "THP Tools in the members platform",
+      "caption_nl": "THP Tools",
+      "caption_en": "THP Tools",
+      "text_nl": "De zeven Academy-tools.",
+      "text_en": "The seven Academy tools."
+    },
+    {
+      "id": "feed",
+      "file": "feed.png",
+      "alt_nl": "Feed in het THP ledenplatform",
+      "alt_en": "Feed in the THP members platform",
+      "caption_nl": "Feed",
+      "caption_en": "Feed",
+      "text_nl": "Daily Pulse, events en berichten.",
+      "text_en": "Daily Pulse, events and posts."
+    },
+    {
+      "id": "widget",
+      "file": "widget.png",
+      "alt_nl": "Daily Pulse-widget in het ledenplatform",
+      "alt_en": "Daily Pulse widget in the members platform",
+      "caption_nl": "Widget",
+      "caption_en": "Widget",
+      "text_nl": "De Daily Pulse, op zichzelf.",
+      "text_en": "The Daily Pulse, on its own."
+    },
+    {
+      "id": "chat",
+      "file": "chat.png",
+      "alt_nl": "Chat in het THP ledenplatform",
+      "alt_en": "Chat in the THP members platform",
+      "caption_nl": "Chat",
+      "caption_en": "Chat",
+      "text_nl": "Kanalen voor algemeen, Lifestyle en Movement.",
+      "text_en": "Channels for general, Lifestyle and Movement."
+    },
+    {
+      "id": "academy",
+      "file": "academy.png",
+      "hero": true,
+      "alt_nl": "THP Academy in het ledenplatform",
+      "alt_en": "THP Academy in the members platform",
+      "caption_nl": "THP Academy",
+      "caption_en": "THP Academy",
+      "text_nl": "Courses en THP Tools.",
+      "text_en": "Courses and THP Tools."
+    }
+  ]
+}

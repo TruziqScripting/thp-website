@@ -29,6 +29,7 @@ jobs:
             --exclude '.github' \
             --exclude '_site' \
             --exclude 'supabase' \
+            --exclude 'assets/members-src' \
             ./ _site/
           touch _site/.nojekyll
 

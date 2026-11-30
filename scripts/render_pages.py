@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "7"
+V = "8"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
@@ -49,6 +49,58 @@ def nav_html(current: str) -> str:
     return "\n".join(parts)
 
 
+def members_spec():
+    import json
+    return json.loads((ROOT / "assets" / "members" / "manifest.json").read_text(encoding="utf-8"))
+
+
+def members_picture(screen: dict, eager: bool = False) -> str:
+    from html import escape
+    sid = screen["id"]
+    alt = escape(screen["alt_nl"], quote=True)
+    alt_en = escape(screen["alt_en"], quote=True)
+    extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return (
+        f'<picture class="phone-frame">'
+        f'<source type="image/avif" srcset="assets/members/{sid}-390.avif 390w, assets/members/{sid}-780.avif 780w" sizes="220px">'
+        f'<source type="image/webp" srcset="assets/members/{sid}-390.webp 390w, assets/members/{sid}-780.webp 780w" sizes="220px">'
+        f'<img src="assets/members/{sid}-780.webp" width="390" height="844" alt="{alt}" data-en-alt="{alt_en}" decoding="async"{extra}>'
+        f'</picture>'
+    )
+
+
+def members_enabled():
+    return [s for s in members_spec()["screens"] if s.get("enabled") is not False]
+
+
+def members_hero() -> str:
+    chosen = [s for s in members_enabled() if s.get("hero")]
+    if len(chosen) < 2:
+        chosen = members_enabled()[:2]
+    parts = ['<div class="desk-frame">']
+    for i, screen in enumerate(chosen[:2]):
+        parts.append(members_picture(screen, eager=i == 0))
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def members_grid() -> str:
+    parts = []
+    for screen in members_enabled():
+        from html import escape
+        title = escape(screen["caption_nl"])
+        title_en = escape(screen["caption_en"], quote=True)
+        text = escape(screen["text_nl"])
+        text_en = escape(screen["text_en"], quote=True)
+        parts.append(
+            '<article class="card feature">'
+            + members_picture(screen)
+            + f'<div class="caption"><b data-en="{title_en}">{title}</b>'
+            + f'<p data-en="{text_en}">{text}</p></div></article>'
+        )
+    return "\n".join(parts)
+
+
 def render(meta: dict, body: str) -> str:
     nav = meta.get("nav", "")
     scripts = meta.get("scripts", "")
@@ -61,6 +113,9 @@ def render(meta: dict, body: str) -> str:
     if "form" in names:
         parts.append(f'<script src="js/form.min.js?v={V}" defer></script>')
     extra = ("\n".join(parts) + "\n") if parts else ""
+    if "@@MEMBERS_HERO@@" in body:
+        body = body.replace("@@MEMBERS_HERO@@", members_hero())
+        body = body.replace("@@MEMBERS_GRID@@", members_grid())
     canonical = BASE + "/" if meta["file"] == "index.html" else f"{BASE}/{meta['file']}"
     return f"""<!doctype html>
 <html lang="nl">
@@ -174,6 +229,8 @@ def minify_js():
 
 
 def main():
+    from build_members import build
+    build()
     (ROOT / "styles.min.css").write_text(minify_css((ROOT / "styles.css").read_text(encoding="utf-8")), encoding="utf-8")
     (ROOT / "fonts.min.css").write_text(minify_css((ROOT / "fonts.css").read_text(encoding="utf-8")), encoding="utf-8")
     print("min css")

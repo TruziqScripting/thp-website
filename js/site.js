@@ -18,6 +18,15 @@
       if (!el.hasAttribute('data-nl-placeholder')) el.setAttribute('data-nl-placeholder', el.getAttribute('placeholder') || '');
       el.setAttribute('placeholder', en ? el.getAttribute('data-en-placeholder') : el.getAttribute('data-nl-placeholder'));
     });
+    document.querySelectorAll('a[title], button[title], [role="button"][title]').forEach(function (el) {
+      if (!el.getAttribute('aria-label') && el.getAttribute('title')) el.setAttribute('aria-label', el.getAttribute('title'));
+      el.removeAttribute('title');
+    });
+    document.querySelectorAll('[data-en-alt]').forEach(function (el) {
+      if (!el.hasAttribute('data-nl-alt')) el.setAttribute('data-nl-alt', el.getAttribute('alt') || '');
+      var nextAlt = en ? el.getAttribute('data-en-alt') : el.getAttribute('data-nl-alt');
+      if (el.getAttribute('alt') !== nextAlt) el.setAttribute('alt', nextAlt);
+    });
     document.querySelectorAll('[data-en-label]').forEach(function (el) {
       if (!el.hasAttribute('data-nl-label')) el.setAttribute('data-nl-label', el.getAttribute('aria-label') || '');
       el.setAttribute('aria-label', en ? el.getAttribute('data-en-label') : el.getAttribute('data-nl-label'));
