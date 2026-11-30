@@ -159,13 +159,14 @@ p,li{text-wrap:pretty}
 .crumbs a{color:inherit}
 .service-meta{font-size:13px;font-weight:700;color:#1C1C1C}
 
-.desk-frame{display:flex;justify-content:center;align-items:center;gap:16px;height:100%;padding:20px 12px;border:1px solid var(--line);border-radius:16px;background:#f4f4f4}
-.phone-frame{display:block;width:min(210px,46%);margin:0;background:#111;border-radius:28px;padding:8px;line-height:0}
+.pulse-hero{width:min(420px,100%);margin:32px auto 0;height:auto;min-height:148px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.phone-frame{display:block;width:min(220px,100%);margin-inline:auto;background:#111;border-radius:28px;padding:8px;line-height:0}
 .phone-frame img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top center;border-radius:20px;background:#fff}
-.feature .phone-frame{width:min(220px,100%);margin-inline:auto}
+.caption{margin:12px 0 0;text-align:left;font-size:15px;line-height:1.5}
 @media (max-width:767px){
-  .desk-frame .phone-frame + .phone-frame{display:none}
-  .desk-frame .phone-frame{width:min(240px,72%)}
+  .phones{grid-template-columns:1fr}
+  .phone-frame{width:min(280px,100%)}
 }
 .pulse-card{background:#000;color:#fff;border:1px solid #000;border-radius:16px;padding:20px;min-height:100%;height:100%;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
 a.btn.desk-only{display:none}
@@ -181,7 +182,7 @@ a.btn.desk-only{display:none}
 .caption p{margin:4px 0 0;color:#1C1C1C;font-size:14px}
 
 .site-nav a{position:relative}
-.logo,.btn,.desk-frame,.shot img,.fl input,.fl select,.fl textarea,a.card,.offer{transition:transform .25s var(--ease),opacity .2s ease-out,background-color .2s ease-out,color .2s ease-out,box-shadow .25s ease-out,border-color .2s ease-out}
+.logo,.btn,.phone-frame img,.shot img,.fl input,.fl select,.fl textarea,a.card,.offer{transition:transform .6s var(--ease),opacity .2s ease-out,background-color .2s ease-out,color .2s ease-out,box-shadow .25s ease-out,border-color .2s ease-out}
 .site-nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:1px;background:#000;transform:scaleX(0);transform-origin:center;transition:transform .2s var(--ease)}
 .site-nav a.nav-login::after,.site-nav a.nav-join::after{content:none}
 .offer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;text-align:left}
@@ -190,13 +191,12 @@ a.btn.desk-only{display:none}
 .reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
 @media (hover:hover){
   a.card:hover,.feature:hover{transform:translateY(-5px);border-color:rgba(0,0,0,.28);box-shadow:0 34px 75px -46px rgba(0,0,0,.55)}
-  .feature:hover .shot img{transform:scale(1.025)}
+  .feature:hover .phone-frame img{transform:scale(1.02)}
   .btn:hover{transform:translateY(-2px)}
   .btn-primary:hover{box-shadow:0 22px 44px -16px rgba(0,0,0,.65)}
   .btn-outline:hover,.site-nav a.nav-login:hover{background:#000;color:#fff}
   .logo:hover{transform:scale(1.04)}
   .site-nav a:hover::after{transform:scaleX(1)}
-  .stage-wrap:hover .desk-frame{transform:translateY(-4px)}
   .offer:hover{transform:translateX(5px);border-color:rgba(0,0,0,.35)}
 }
 a.card:focus-visible,.feature:focus-visible{transform:translateY(-5px);box-shadow:0 34px 75px -46px rgba(0,0,0,.55)}
@@ -205,6 +205,6 @@ a.card:focus-visible,.feature:focus-visible{transform:translateY(-5px);box-shado
 .site-nav a:focus-visible::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){
   .logo,.btn,.stage,.shot img,.fl input,.fl select,.fl textarea,a.card,.offer,.reveal{transition:none}
-  .desk-frame{transform:none}
+  .phone-frame img{transform:none}
   .reveal{opacity:1;transform:none}
 }

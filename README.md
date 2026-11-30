@@ -28,16 +28,14 @@ Leden loggen in via https://truziqscripting.github.io/thp-members/
 
 ## Schermen van het ledenplatform
 
-De home toont echte schermen uit de ledenapp. De bron-PNG's staan in `assets/members-src/`. `assets/members/manifest.json` noemt per scherm het bestand, de alt-tekst en het bijschrift.
+De home toont drie echte schermen uit de ledenapp: courses, feed en tools. De bron-PNG's staan in `assets/members-src/`. `assets/members/manifest.json` noemt per scherm het bestand, de alt-tekst en het bijschrift.
 
 Een nieuw scherm is een bestandsvervanging:
 
 1. Vervang de PNG in `assets/members-src/` en houd dezelfde bestandsnaam.
 2. Draai `python3 scripts/render_pages.py`.
 
-Dat script slaat een scherm over als `"enabled": false`. Het snijdt hoge schermen bovenaan af tot 1688 px, en schrijft WebP en AVIF op 390 en 780 px naar `assets/members/`. Een scherm kan een eigen `cropHeight` hebben. De les stopt vóór de kop Werkbladen. De site laadt de beelden via srcset. Alleen lichte schermen.
-
-`home` staat uit, omdat het huidige bestand een echte naam toont. Zet `"enabled": true` pas nadat `assets/members-src/home.png` een nieuw bestand is zonder persoonsnaam. De hero gebruikt de schermen met `"hero": true`.
+Het script snijdt hoge schermen bovenaan af tot 1688 px, en schrijft WebP en AVIF op 390 en 780 px naar `assets/members/`. De site laadt die via srcset. Alleen lichte schermen. Alleen de drie schermen in de manifest komen op de pagina.
 
 ## config.js
 

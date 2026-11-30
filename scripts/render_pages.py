@@ -73,30 +73,16 @@ def members_enabled():
     return [s for s in members_spec()["screens"] if s.get("enabled") is not False]
 
 
-def members_hero() -> str:
-    chosen = [s for s in members_enabled() if s.get("hero")]
-    if len(chosen) < 2:
-        chosen = members_enabled()[:2]
-    parts = ['<div class="desk-frame">']
-    for i, screen in enumerate(chosen[:2]):
-        parts.append(members_picture(screen, eager=i == 0))
-    parts.append("</div>")
-    return "".join(parts)
-
-
 def members_grid() -> str:
+    from html import escape
     parts = []
     for screen in members_enabled():
-        from html import escape
-        title = escape(screen["caption_nl"])
-        title_en = escape(screen["caption_en"], quote=True)
-        text = escape(screen["text_nl"])
-        text_en = escape(screen["text_en"], quote=True)
+        caption = escape(screen["caption_nl"])
+        caption_en = escape(screen["caption_en"], quote=True)
         parts.append(
             '<article class="card feature">'
             + members_picture(screen)
-            + f'<div class="caption"><b data-en="{title_en}">{title}</b>'
-            + f'<p data-en="{text_en}">{text}</p></div></article>'
+            + f'<p class="caption" data-en="{caption_en}">{caption}</p></article>'
         )
     return "\n".join(parts)
 
@@ -113,8 +99,7 @@ def render(meta: dict, body: str) -> str:
     if "form" in names:
         parts.append(f'<script src="js/form.min.js?v={V}" defer></script>')
     extra = ("\n".join(parts) + "\n") if parts else ""
-    if "@@MEMBERS_HERO@@" in body:
-        body = body.replace("@@MEMBERS_HERO@@", members_hero())
+    if "@@MEMBERS_GRID@@" in body:
         body = body.replace("@@MEMBERS_GRID@@", members_grid())
     canonical = BASE + "/" if meta["file"] == "index.html" else f"{BASE}/{meta['file']}"
     return f"""<!doctype html>
