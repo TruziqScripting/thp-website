@@ -7,24 +7,30 @@
       "file": "courses.png",
       "alt_nl": "Courses in het THP ledenplatform",
       "alt_en": "Courses in the THP members platform",
-      "caption_nl": "Courses met Intro Protocol, The Pulse Within en THP Experience.",
-      "caption_en": "Courses with Intro Protocol, The Pulse Within and THP Experience."
+      "headline_nl": ["Je courses.", "Op één plek."],
+      "headline_en": ["Your courses.", "In one place."],
+      "caption_nl": "Intro Protocol, The Pulse Within en THP Experience.",
+      "caption_en": "Intro Protocol, The Pulse Within and THP Experience."
     },
     {
       "id": "feed",
       "file": "feed.png",
       "alt_nl": "Feed in het THP ledenplatform",
       "alt_en": "Feed in the THP members platform",
-      "caption_nl": "Feed met Daily Pulse, events en berichten.",
-      "caption_en": "Feed with Daily Pulse, events and posts."
+      "headline_nl": ["De feed.", "Elke dag iets om te voelen."],
+      "headline_en": ["The feed.", "Something to feel each day."],
+      "caption_nl": "Daily Pulse, events en berichten.",
+      "caption_en": "Daily Pulse, events and posts."
     },
     {
       "id": "tools",
       "file": "tools.png",
       "alt_nl": "THP Tools in het ledenplatform",
       "alt_en": "THP Tools in the members platform",
-      "caption_nl": "Tools met de zeven Academy-tools.",
-      "caption_en": "Tools with the seven Academy tools."
+      "headline_nl": ["Zeven tools.", "Voor je eigen werk."],
+      "headline_en": ["Seven tools.", "For your own work."],
+      "caption_nl": "Pulse Mapping, Challenges, journals en Daily Reflection.",
+      "caption_en": "Pulse Mapping, Challenges, journals and Daily Reflection."
     }
   ]
 }
