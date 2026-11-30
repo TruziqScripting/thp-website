@@ -30,27 +30,7 @@
       langBtn.setAttribute('aria-pressed', en ? 'true' : 'false');
       langBtn.setAttribute('aria-label', en ? 'Schakel naar Nederlands' : 'Switch to English');
     }
-    var themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) {
-      var dark = root.dataset.theme === 'dark';
-      themeBtn.textContent = dark ? (en ? 'Light' : 'Licht') : (en ? 'Dark' : 'Donker');
-      themeBtn.setAttribute('aria-label', dark
-        ? (en ? 'Switch to light' : 'Schakel naar licht')
-        : (en ? 'Switch to dark' : 'Schakel naar donker'));
-      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    }
     document.dispatchEvent(new CustomEvent('thp-lang', { detail: root.lang }));
-  }
-
-  function setTheme(dark) {
-    if (dark) root.dataset.theme = 'dark';
-    else delete root.dataset.theme;
-    try { localStorage.setItem('thp-theme', dark ? 'dark' : 'light'); } catch (e) {}
-    var color = dark ? '#000000' : '#FFFFFF';
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-      m.setAttribute('content', color);
-    });
-    apply(lang());
   }
 
   function validEmail(value) {
@@ -62,8 +42,6 @@
 
     var langBtn = document.getElementById('lang-toggle');
     if (langBtn) langBtn.addEventListener('click', function () { apply(lang() === 'en' ? 'nl' : 'en'); });
-    var themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) themeBtn.addEventListener('click', function () { setTheme(root.dataset.theme !== 'dark'); });
 
     var toggle = document.getElementById('nav-toggle');
     var nav = document.getElementById('site-nav');

@@ -6,7 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <meta name="description" content="THP Lifestyle vertaalt de filosofie naar het dagelijks leven. THP Daily, THP Quotes en THP Insights.">
+<meta property="og:site_name" content="Project THP">
 <meta property="og:title" content="THP Lifestyle — Project THP">
 <meta property="og:description" content="THP Lifestyle vertaalt de filosofie naar het dagelijks leven. THP Daily, THP Quotes en THP Insights.">
 <meta property="og:type" content="website">
@@ -14,13 +16,13 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/lifestyle.html">
 <title>THP Lifestyle — Project THP</title>
-<link rel="icon" href="assets/brand/thp-mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css">
-<script src="js/boot.js"></script>
+<link rel="icon" href="assets/brand/thp-mark.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.min.css?v=4">
+<link rel="stylesheet" href="styles.min.css?v=4">
+<script src="js/boot.min.js?v=4"></script>
 </head>
 <body data-title-nl="THP Lifestyle — Project THP" data-title-en="THP Lifestyle — Project THP" data-page="lifestyle">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -32,7 +34,6 @@
   <div class="top-actions">
     <a class="tool leden-link" href="https://truziqscripting.github.io/thp-members/" data-en-label="Log in for members" aria-label="Log in voor leden"><span data-en="Members">Leden</span></a>
     <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
-    <button type="button" class="tool" id="theme-toggle" aria-pressed="false" aria-label="Schakel naar donker">Donker</button>
     <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
       <span class="sr-only" data-en="Menu">Menu</span>
@@ -86,18 +87,18 @@
       </article>
       <article class="card" id="quotes">
         <h3>THP Quotes</h3>
-        <p data-en="Short original statements of the identity, mentality and philosophy of Project THP. THP Quotes Collection V1.0 holds 50 quotes: 10 each for The Pulse, The Shock, The Movement, The Inner War and The Evolution.">Korte originele uitspraken over de identiteit, mentaliteit en filosofie van Project THP. THP Quotes Collection V1.0 telt 50 quotes: 10 per thema The Pulse, The Shock, The Movement, The Inner War en The Evolution.</p>
+        <p data-en="Short original statements of the identity, mentality and philosophy of Project THP. THP Quotes: 50 quotes, 10 each for The Pulse, The Shock, The Movement, The Inner War and The Evolution.">Korte originele uitspraken over de identiteit, mentaliteit en filosofie van Project THP. THP Quotes: 50 quotes, 10 per thema The Pulse, The Shock, The Movement, The Inner War en The Evolution.</p>
         <p><span class="soon" data-en="Coming soon">Binnenkort</span></p>
       </article>
       <article class="card" id="insights">
         <h3>THP Insights</h3>
-        <p data-en="Understanding of the world, yourself and human behaviour. Status in the content system: new content line, proposed V1.0.">Begrip van de wereld, jezelf en menselijk gedrag. Status in het contentsysteem: nieuwe contentlijn, voorgestelde V1.0.</p>
+        <p data-en="Understanding of the world, yourself and human behaviour.">Begrip van de wereld, jezelf en menselijk gedrag.</p>
         <p data-en="Themes: Human Psychology, Consciousness, Philosophy, Personal Development, Discipline &amp; Mindset, Human Behaviour, Life Perspectives, The Inner War.">Thema's: Human Psychology, Consciousness, Philosophy, Personal Development, Discipline &amp; Mindset, Human Behaviour, Life Perspectives, The Inner War.</p>
         <p data-en="Formats: THP Deep Dive, THP Concepts, THP Perspectives, THP Human Nature, THP Principles, THP Knowledge.">Formats: THP Deep Dive, THP Concepts, THP Perspectives, THP Human Nature, THP Principles, THP Knowledge.</p>
         <p data-en="Separate scientific knowledge, philosophical interpretation and personal perspective. Do not present unsupported claims as facts.">Maak onderscheid tussen wetenschappelijke kennis, filosofische interpretatie en een persoonlijk perspectief. Presenteer niet-onderbouwde beweringen niet als feiten.</p>
       </article>
     </div>
-    <h3 data-en="Example from the content system">Voorbeeld uit het contentsysteem</h3>
+    <h3 data-en="Example">Voorbeeld</h3>
     <blockquote class="quote">
       <p>Sometimes the answers you are looking for are hidden beneath all the noise.</p>
       <footer>THP Daily — The Silence Within</footer>
@@ -125,7 +126,7 @@
     </div>
   </div>
 </footer>
-<script src="config.js"></script>
-<script src="js/site.js"></script>
+<script src="config.js?v=4"></script>
+<script src="js/site.min.js?v=4" defer></script>
 </body>
 </html>

@@ -45,14 +45,15 @@
     var cfg = window.THP_CONFIG || {};
     var url = String(cfg.supabaseUrl || '').trim();
     var key = String(cfg.supabaseKey || '').trim();
-    if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
+    if (!url || !key || typeof window.thpLoadSupabase !== 'function') {
       hide(block);
       return;
     }
-    var client = window.supabase.createClient(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-    });
-    client.rpc('daily_pulse_quote', { p_lang: lang(), p_date: todayAmsterdam() }).then(function (res) {
+    window.thpLoadSupabase().then(function () {
+      return window.supabase.createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+      }).rpc('daily_pulse_quote', { p_lang: lang(), p_date: todayAmsterdam() });
+    }).then(function (res) {
       if (!res || res.error) {
         hide(block);
         return;

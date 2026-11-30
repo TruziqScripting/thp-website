@@ -6,7 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Project THP, The Heart Pulse. Live the Moment. Embrace the Shock. Feel the Pulse. Een founder-led lifestyle movement en ecosysteem voor persoonlijke ontwikkeling.">
+<meta property="og:site_name" content="Project THP">
 <meta property="og:title" content="Project THP — The Heart Pulse">
 <meta property="og:description" content="Project THP, The Heart Pulse. Live the Moment. Embrace the Shock. Feel the Pulse. Een founder-led lifestyle movement en ecosysteem voor persoonlijke ontwikkeling.">
 <meta property="og:type" content="website">
@@ -14,13 +16,13 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/">
 <title>Project THP — The Heart Pulse</title>
-<link rel="icon" href="assets/brand/thp-mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css">
-<script src="js/boot.js"></script>
+<link rel="icon" href="assets/brand/thp-mark.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.min.css?v=4">
+<link rel="stylesheet" href="styles.min.css?v=4">
+<script src="js/boot.min.js?v=4"></script>
 </head>
 <body data-title-nl="Project THP — The Heart Pulse" data-title-en="Project THP — The Heart Pulse" data-page="home">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -32,7 +34,6 @@
   <div class="top-actions">
     <a class="tool leden-link" href="https://truziqscripting.github.io/thp-members/" data-en-label="Log in for members" aria-label="Log in voor leden"><span data-en="Members">Leden</span></a>
     <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
-    <button type="button" class="tool" id="theme-toggle" aria-pressed="false" aria-label="Schakel naar donker">Donker</button>
     <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
       <span class="sr-only" data-en="Menu">Menu</span>
@@ -51,32 +52,27 @@
 </header>
 <main id="inhoud">
 <section class="hero">
-  <div class="wrap">
-    <span class="logo lockup hero-lockup" role="img" aria-label="THP – The Heart Pulse"></span>
-    <span class="eyebrow">Project THP · The Heart Pulse</span>
-    <h1>
-      <span>Live the Moment.</span>
-      <span>Embrace the Shock.</span>
-      <span>Feel the Pulse.</span>
-    </h1>
-    <p class="lede" data-en="Project THP is a lifestyle movement and personal-development ecosystem built around self-discovery, education, personal growth, experiences, community and identity.">Project THP is een lifestyle movement en een ecosysteem voor persoonlijke ontwikkeling, gebouwd rond zelfontdekking, educatie, persoonlijke groei, ervaringen, community en identiteit.</p>
-    <p class="lede" data-en="The aim is one connected ecosystem in which people can learn, develop, experience life, connect with others and express themselves.">Het doel is één verbonden ecosysteem waarin mensen kunnen leren, zich ontwikkelen, het leven ervaren, verbinding maken met anderen en zichzelf uitdrukken.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="diensten.html" data-en="View offerings">Bekijk diensten</a>
-      <a class="btn btn-outline" href="https://truziqscripting.github.io/thp-members/" data-en="Log in for members">Log in voor leden</a>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="logo lockup" role="img" aria-label="THP – The Heart Pulse"></span>
+      <h1>
+        <span>Live the Moment.</span>
+        <span>Embrace the Shock.</span>
+        <span>Feel the Pulse.</span>
+      </h1>
+      <p class="lede" data-en="Project THP is a founder-led lifestyle movement and personal-development ecosystem: self-discovery, education, growth, experiences, community and identity. One connected whole in which people learn, develop, experience life, connect and express themselves.">Project THP is een founder-led lifestyle movement en een ecosysteem voor persoonlijke ontwikkeling: zelfontdekking, educatie, groei, ervaringen, community en identiteit. Eén verbonden geheel waarin mensen leren, zich ontwikkelen, het leven ervaren, verbinding maken en zichzelf uitdrukken.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="diensten.html" data-en="View offerings">Bekijk diensten</a>
+        <a class="btn btn-outline" href="https://truziqscripting.github.io/thp-members/" data-en="Log in for members">Log in voor leden</a>
+      </div>
     </div>
-    <svg class="pulse-line" viewBox="0 0 360 36" aria-hidden="true">
-      <path d="M2 20 H70 L86 20 L98 6 L114 32 L128 14 L142 20 H210 L226 20 L238 8 L254 30 L268 16 L282 20 H358"/>
-    </svg>
-  </div>
-</section>
-<section class="section" id="daily-pulse" hidden>
-  <div class="wrap">
-    <span class="eyebrow">Daily Pulse</span>
-    <blockquote class="quote daily-pulse">
-      <p></p>
-      <footer></footer>
-    </blockquote>
+    <aside id="daily-pulse" class="pulse-card" aria-live="polite">
+      <span class="eyebrow">Daily Pulse</span>
+      <blockquote class="quote daily-pulse">
+        <p></p>
+        <footer></footer>
+      </blockquote>
+    </aside>
   </div>
 </section>
 <section class="section">
@@ -203,9 +199,9 @@
     </div>
   </div>
 </footer>
-<script src="config.js"></script>
-<script src="js/site.js"></script>
-<script src="vendor/supabase-2.120.0.js"></script>
-<script src="js/pulse.js"></script>
+<script src="config.js?v=4"></script>
+<script src="js/site.min.js?v=4" defer></script>
+<script src="js/lazy-supabase.min.js?v=4" defer></script>
+<script src="js/pulse.min.js?v=4" defer></script>
 </body>
 </html>

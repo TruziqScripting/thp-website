@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
+V = "4"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
@@ -51,11 +52,11 @@ def render(meta: dict, body: str) -> str:
     parts = []
     names = [s.strip() for s in scripts.split(",") if s.strip()]
     if "form" in names or "pulse" in names:
-        parts.append('<script src="vendor/supabase-2.120.0.js"></script>')
+        parts.append(f'<script src="js/lazy-supabase.min.js?v={V}" defer></script>')
     if "pulse" in names:
-        parts.append('<script src="js/pulse.js"></script>')
+        parts.append(f'<script src="js/pulse.min.js?v={V}" defer></script>')
     if "form" in names:
-        parts.append('<script src="js/form.js"></script>')
+        parts.append(f'<script src="js/form.min.js?v={V}" defer></script>')
     extra = ("\n".join(parts) + "\n") if parts else ""
     canonical = BASE + "/" if meta["file"] == "index.html" else f"{BASE}/{meta['file']}"
     return f"""<!doctype html>
@@ -66,7 +67,9 @@ def render(meta: dict, body: str) -> str:
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <meta name="description" content="{meta['desc_nl']}">
+<meta property="og:site_name" content="Project THP">
 <meta property="og:title" content="{meta['title_nl']}">
 <meta property="og:description" content="{meta['desc_nl']}">
 <meta property="og:type" content="website">
@@ -74,13 +77,13 @@ def render(meta: dict, body: str) -> str:
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="{canonical}">
 <title>{meta['title_nl']}</title>
-<link rel="icon" href="assets/brand/thp-mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css">
-<script src="js/boot.js"></script>
+<link rel="icon" href="assets/brand/thp-mark.svg?v={V}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v={V}">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v={V}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v={V}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.min.css?v={V}">
+<link rel="stylesheet" href="styles.min.css?v={V}">
+<script src="js/boot.min.js?v={V}"></script>
 </head>
 <body data-title-nl="{meta['title_nl']}" data-title-en="{meta['title_en']}" data-page="{nav}">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -92,7 +95,6 @@ def render(meta: dict, body: str) -> str:
   <div class="top-actions">
     <a class="tool leden-link" href="https://truziqscripting.github.io/thp-members/" data-en-label="Log in for members" aria-label="Log in voor leden"><span data-en="Members">Leden</span></a>
     <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
-    <button type="button" class="tool" id="theme-toggle" aria-pressed="false" aria-label="Schakel naar donker">Donker</button>
     <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
       <span class="sr-only" data-en="Menu">Menu</span>
@@ -116,14 +118,44 @@ def render(meta: dict, body: str) -> str:
     </div>
   </div>
 </footer>
-<script src="config.js"></script>
-<script src="js/site.js"></script>
+<script src="config.js?v={V}"></script>
+<script src="js/site.min.js?v={V}" defer></script>
 {extra}</body>
 </html>
 """
 
 
+def minify_css(text: str) -> str:
+    import re
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s*([{}:;,])\s*", r"\1", text)
+    return text.strip() + "\n"
+
+
+def minify_js():
+    import shutil
+    import subprocess
+    for name in ("boot", "site", "pulse", "form", "lazy-supabase"):
+        src = ROOT / "js" / f"{name}.js"
+        dest = ROOT / "js" / f"{name}.min.js"
+        terser = shutil.which("terser")
+        cmd = ["npx", "--yes", "terser", str(src), "-c", "-m", "--comments", "false", "-o", str(dest)]
+        if terser:
+            cmd = [terser, str(src), "-c", "-m", "--comments", "false", "-o", str(dest)]
+        result = subprocess.run(cmd, check=False)
+        if result.returncode != 0 or not dest.exists():
+            dest.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+            print("kept", dest.name)
+        else:
+            print("min", dest.name)
+
+
 def main():
+    (ROOT / "styles.min.css").write_text(minify_css((ROOT / "styles.css").read_text(encoding="utf-8")), encoding="utf-8")
+    (ROOT / "fonts.min.css").write_text(minify_css((ROOT / "fonts.css").read_text(encoding="utf-8")), encoding="utf-8")
+    print("min css")
+    minify_js()
     for path in sorted(SRC.glob("*.html")):
         meta, body = parse(path.read_text(encoding="utf-8"))
         meta["file"] = meta.get("file", path.name)

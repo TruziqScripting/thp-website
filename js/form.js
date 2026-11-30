@@ -200,16 +200,17 @@
         fillNote(note, 'warn', notConfiguredText() + tail, mail);
         return;
       }
-      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      if (typeof window.thpLoadSupabase !== 'function') {
         fillNote(note, 'err', t('De Supabase-client kon niet laden.', 'The Supabase client could not load.'), mail);
         return;
       }
       var btn = form.querySelector('[type="submit"]');
       btn.disabled = true;
-      var client = window.supabase.createClient(String(cfg().supabaseUrl).trim(), String(cfg().supabaseKey).trim(), {
-        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-      });
-      client.from('service_requests').insert(payload).setHeader('Prefer', 'return=minimal').then(function (result) {
+      window.thpLoadSupabase().then(function () {
+        return window.supabase.createClient(String(cfg().supabaseUrl).trim(), String(cfg().supabaseKey).trim(), {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        }).from('service_requests').insert(payload).setHeader('Prefer', 'return=minimal');
+      }).then(function (result) {
         btn.disabled = false;
         if (result && result.error) {
           fillNote(note, 'err', t('Opslaan is niet gelukt. Probeer het later opnieuw.', 'Saving did not work. Try again later.'), mail);
