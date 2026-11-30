@@ -14,7 +14,7 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/diensten.html">
 <title>Diensten — Project THP</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" href="assets/brand/thp-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,9 +25,8 @@
 <body data-title-nl="Diensten — Project THP" data-title-en="Offerings — Project THP" data-page="diensten">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
 <header class="topbar">
-  <a class="brand" href="index.html">
+  <a class="brand" href="index.html" aria-label="The Heart Pulse, home">
     <span class="logo mark" aria-hidden="true"></span>
-    <span class="logo word" aria-hidden="true"></span>
     <span class="sr-only">The Heart Pulse</span>
   </a>
   <div class="top-actions">
@@ -61,17 +60,22 @@
       <a class="card" href="academy.html#intro-protocol">
         <p class="service-meta">THP Academy</p>
         <h3>Intro Protocol</h3>
-        <p data-en="Foundation course. Maximum 3 days.">Basiscourse. Maximaal 3 dagen.</p>
+        <p data-en="Three days. Understand, feel and connect with the THP vibe. On request.">Drie dagen. Begrijpen, voelen en aansluiten bij de THP vibe. Op aanvraag.</p>
       </a>
       <a class="card" href="academy.html#the-pulse-within">
         <p class="service-meta">THP Academy</p>
         <h3>The Pulse Within</h3>
-        <p data-en="Core course. 8 weeks / 56 days.">Kerncourse. 8 weken / 56 dagen.</p>
+        <p data-en="Eight weeks. On request.">Acht weken. Op aanvraag.</p>
       </a>
-      <a class="card" href="academy.html#thp-experiences">
+      <a class="card" href="academy.html#thp-experience">
         <p class="service-meta">THP Academy</p>
-        <h3>THP Experiences</h3>
-        <p data-en="Practical course. 5 weeks.">Praktische course. 5 weken.</p>
+        <h3>THP Experience</h3>
+        <p data-en="Five weeks plus a bonus module. On request.">Vijf weken plus een bonusmodule. Op aanvraag.</p>
+      </a>
+      <a class="card" href="academy.html#coaching">
+        <p class="service-meta">THP Academy</p>
+        <h3>Coaching</h3>
+        <p data-en="Named next to the courses. On request. Coming soon.">Staat naast de courses. Op aanvraag. Binnenkort.</p>
       </a>
       <a class="card" href="lifestyle.html">
         <p class="service-meta">THP Lifestyle</p>
@@ -81,7 +85,7 @@
       <a class="card" href="movement.html">
         <p class="service-meta">THP Movement</p>
         <h3 data-en="Events and meetups">Events en meetups</h3>
-        <p data-en="A request for an event or meetup. No date is published yet.">Een aanvraag voor een event of meetup. Er is nog geen datum gepubliceerd.</p>
+        <p data-en="A request for an event or meetup. Coming soon. On request.">Een aanvraag voor een event of meetup. Binnenkort. Op aanvraag.</p>
       </a>
       <a class="card" href="movement.html">
         <p class="service-meta">THP Movement</p>
@@ -99,6 +103,23 @@
         <p data-en="Motorcycle and motorsport identity inside Apparel.">Motor- en motorsportidentiteit binnen Apparel.</p>
       </a>
     </div>
+    <h3 data-en="Seven Academy tools">Zeven Academy-tools</h3>
+    <ul class="plain-list">
+      <li>Pulse Mapping</li>
+      <li>Challenges</li>
+      <li>Moment Timeline</li>
+      <li>Pulse Trigger Journal</li>
+      <li>Shock Breakdown Template</li>
+      <li>Story Reflection Page</li>
+      <li>Daily Reflection</li>
+    </ul>
+    <h3>Personal</h3>
+    <p data-en="These are not live services.">Dit zijn geen live diensten.</p>
+    <ul class="plain-list">
+      <li>Habit tracker <span class="soon" data-en="Coming soon">Binnenkort</span></li>
+      <li>To-do <span class="soon" data-en="Coming soon">Binnenkort</span></li>
+      <li>Notes <span class="soon" data-en="Coming soon">Binnenkort</span></li>
+    </ul>
   </div>
 </section>
 <section class="section band" id="aanvraag">
@@ -107,7 +128,7 @@
       <span class="eyebrow" data-en="Request">Aanvraag</span>
       <h2 data-en="Request or book">Aanvragen</h2>
       <p data-en="Send your name, email, the offering, a preferred date and a message. When Supabase is not filled in, nothing is stored.">Stuur je naam, e-mail, het aanbod, een voorkeursdatum en een bericht. Zolang Supabase niet is ingevuld, wordt er niets opgeslagen.</p>
-      <p class="placeholder-block"><span class="ph-label">Placeholder</span> <span data-en="Response time, payment and a confirmation email are not defined in the documents.">Reactietijd, betaling en een bevestigingsmail zijn niet vastgelegd in de documenten.</span></p>
+      <p><span class="soon" data-en="On request">Op aanvraag</span> <span class="soon" data-en="Coming soon">Binnenkort</span></p>
     </div>
     <div>
       <div id="config-banner" class="form-note warn" role="status"></div>
@@ -131,7 +152,8 @@
             <option value="" data-en="Choose">Kies</option>
             <option value="intro-protocol">Intro Protocol · THP Academy</option>
             <option value="the-pulse-within">The Pulse Within · THP Academy</option>
-            <option value="thp-experiences">THP Experiences · THP Academy</option>
+            <option value="thp-experience">THP Experience · THP Academy</option>
+            <option value="coaching">Coaching</option>
             <option value="lifestyle">THP Lifestyle</option>
             <option value="events-meetups" data-en="Events and meetups · THP Movement">Events en meetups · THP Movement</option>
             <option value="community">THP Community · THP Movement</option>
@@ -162,20 +184,19 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">Project THP · The Heart Pulse</p>
+      <span class="logo word-h footer-logo" role="img" aria-label="The Heart Pulse"></span>
       <p class="slogan">Live the Moment. Embrace the Shock. Feel the Pulse.</p>
     </div>
-    <p data-en="Copy follows Official Master Overview V3.0 (30 November 2026) and the THP Content System V3. Anything those documents do not state is marked as a placeholder.">Tekst volgt Official Master Overview V3.0 (30 november 2026) en THP Content System V3. Wat die documenten niet vermelden, staat als placeholder.</p>
+    <p data-en="Copy follows Official Master Overview V3.0 (30 November 2026), the THP Content System V3 and the project notes on the courses.">Tekst volgt Official Master Overview V3.0 (30 november 2026), THP Content System V3 en de projectnotities over de courses.</p>
     <div>
-      <p><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="not published yet">nog niet gepubliceerd</span></p>
-      <p data-en="Instagram, TikTok, the website, the community platform and the Academy platform are the named channels. No handles or profile links are in the documents.">Instagram, TikTok, de website, het communityplatform en het Academy-platform zijn de genoemde kanalen. Handles of profiellinks staan niet in de documenten.</p>
-      <p class="placeholder-block"><span class="ph-label">Placeholder</span> <span data-en="Social profile URLs are not in the source documents.">URL's van sociale profielen staan niet in de brondocumenten.</span></p>
+      <p><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></p>
+      <p><a href="https://www.instagram.com/project.thp/">Instagram</a> · @project.thp</p>
+      <p><a href="https://www.tiktok.com/@project.thp">TikTok</a> · @project.thp</p>
     </div>
   </div>
 </footer>
 <script src="config.js"></script>
 <script src="js/site.js"></script>
-<script src="config.js"></script>
 <script src="vendor/supabase-2.120.0.js"></script>
 <script src="js/form.js"></script>
 </body>

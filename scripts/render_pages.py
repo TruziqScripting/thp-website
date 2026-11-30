@@ -48,12 +48,15 @@ def nav_html(current: str) -> str:
 def render(meta: dict, body: str) -> str:
     nav = meta.get("nav", "")
     scripts = meta.get("scripts", "")
-    extra = ""
-    if "form" in scripts.split(","):
-        extra = """<script src="config.js"></script>
-<script src="vendor/supabase-2.120.0.js"></script>
-<script src="js/form.js"></script>
-"""
+    parts = []
+    names = [s.strip() for s in scripts.split(",") if s.strip()]
+    if "form" in names or "pulse" in names:
+        parts.append('<script src="vendor/supabase-2.120.0.js"></script>')
+    if "pulse" in names:
+        parts.append('<script src="js/pulse.js"></script>')
+    if "form" in names:
+        parts.append('<script src="js/form.js"></script>')
+    extra = ("\n".join(parts) + "\n") if parts else ""
     canonical = BASE + "/" if meta["file"] == "index.html" else f"{BASE}/{meta['file']}"
     return f"""<!doctype html>
 <html lang="nl">
@@ -71,7 +74,7 @@ def render(meta: dict, body: str) -> str:
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="{canonical}">
 <title>{meta['title_nl']}</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" href="assets/brand/thp-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -82,9 +85,8 @@ def render(meta: dict, body: str) -> str:
 <body data-title-nl="{meta['title_nl']}" data-title-en="{meta['title_en']}" data-page="{nav}">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
 <header class="topbar">
-  <a class="brand" href="index.html">
+  <a class="brand" href="index.html" aria-label="The Heart Pulse, home">
     <span class="logo mark" aria-hidden="true"></span>
-    <span class="logo word" aria-hidden="true"></span>
     <span class="sr-only">The Heart Pulse</span>
   </a>
   <div class="top-actions">
@@ -105,14 +107,14 @@ def render(meta: dict, body: str) -> str:
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">Project THP · The Heart Pulse</p>
+      <span class="logo word-h footer-logo" role="img" aria-label="The Heart Pulse"></span>
       <p class="slogan">Live the Moment. Embrace the Shock. Feel the Pulse.</p>
     </div>
-    <p data-en="Copy follows Official Master Overview V3.0 (30 November 2026) and the THP Content System V3. Anything those documents do not state is marked as a placeholder.">Tekst volgt Official Master Overview V3.0 (30 november 2026) en THP Content System V3. Wat die documenten niet vermelden, staat als placeholder.</p>
+    <p data-en="Copy follows Official Master Overview V3.0 (30 November 2026), the THP Content System V3 and the project notes on the courses.">Tekst volgt Official Master Overview V3.0 (30 november 2026), THP Content System V3 en de projectnotities over de courses.</p>
     <div>
-      <p><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="not published yet">nog niet gepubliceerd</span></p>
-      <p data-en="Instagram, TikTok, the website, the community platform and the Academy platform are the named channels. No handles or profile links are in the documents.">Instagram, TikTok, de website, het communityplatform en het Academy-platform zijn de genoemde kanalen. Handles of profiellinks staan niet in de documenten.</p>
-      <p class="placeholder-block"><span class="ph-label">Placeholder</span> <span data-en="Social profile URLs are not in the source documents.">URL's van sociale profielen staan niet in de brondocumenten.</span></p>
+      <p><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></p>
+      <p><a href="https://www.instagram.com/project.thp/">Instagram</a> · @project.thp</p>
+      <p><a href="https://www.tiktok.com/@project.thp">TikTok</a> · @project.thp</p>
     </div>
   </div>
 </footer>

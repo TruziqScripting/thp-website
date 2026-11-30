@@ -1,8 +1,10 @@
 (function () {
+  // Live check constraint on service_requests.service. Do not send thp-experiences.
   var SERVICES = [
     'intro-protocol',
     'the-pulse-within',
-    'thp-experiences',
+    'thp-experience',
+    'coaching',
     'lifestyle',
     'events-meetups',
     'community',
@@ -174,14 +176,22 @@
         if (bad) bad.focus();
         return;
       }
+      var locale = document.documentElement.lang === 'en' ? 'en' : 'nl';
       var payload = {
         name: data.name.trim(),
         email: data.email.trim(),
         service: data.service,
         preferred_date: data.preferred_date || null,
         message: data.message.trim(),
-        locale: document.documentElement.lang === 'en' ? 'en' : 'nl'
+        locale: locale
       };
+      if (payload.name.length < 1 || payload.name.length > 120 ||
+          payload.message.length < 1 || payload.message.length > 4000 ||
+          (locale !== 'nl' && locale !== 'en') ||
+          SERVICES.indexOf(payload.service) === -1) {
+        fillNote(note, 'err', t('Controleer de gemarkeerde velden.', 'Check the highlighted fields.'), '');
+        return;
+      }
       var mail = mailtoFor(payload);
       if (!supabaseReady()) {
         var tail = mail
