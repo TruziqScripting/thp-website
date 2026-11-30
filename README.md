@@ -2,7 +2,15 @@
 
 Publieke website voor Project THP. Nederlands, met een EN-schakelaar. Merktermen blijven Engels, zoals in Official Master Overview V3.0 (30 november 2026) en THP Content System V3.
 
-Live: https://truziqscripting.github.io/thp-website/
+Beoogde live URL: https://truziqscripting.github.io/thp-website/
+
+De site staat op `main`. GitHub weigert vanuit deze automatisering het aanzetten van Pages (`403 Resource not accessible by integration`). Eén keer handmatig:
+
+1. Open https://github.com/TruziqScripting/thp-website/settings/pages
+2. Bij Build and deployment kies **GitHub Actions** en sla op.
+3. Draai daarna de workflow [Deploy GitHub Pages](https://github.com/TruziqScripting/thp-website/actions/workflows/pages.yml) opnieuw.
+
+Alternatief: kies daar **Deploy from a branch**, branch `main`, map `/ (root)`. De bestanden, inclusief `.nojekyll`, staan al op `main`.
 
 De pagina's zijn statisch. `src/pages/` bevat de inhoud; `python3 scripts/render_pages.py` zet de shell eromheen.
 
