@@ -35,7 +35,7 @@ Een nieuw scherm is een bestandsvervanging:
 1. Vervang de PNG in `assets/members-src/` en houd dezelfde bestandsnaam.
 2. Draai `python3 scripts/render_pages.py`.
 
-Dat script slaat een scherm over als `"enabled": false`. Het snijdt hoge schermen bovenaan af tot 1688 px, en schrijft WebP en AVIF op 390 en 780 px naar `assets/members/`. De site laadt die via srcset. Alleen lichte schermen.
+Dat script slaat een scherm over als `"enabled": false`. Het snijdt hoge schermen bovenaan af tot 1688 px, en schrijft WebP en AVIF op 390 en 780 px naar `assets/members/`. Een scherm kan een eigen `cropHeight` hebben. De les stopt vóór de kop Werkbladen. De site laadt de beelden via srcset. Alleen lichte schermen.
 
 `home` staat uit, omdat het huidige bestand een echte naam toont. Zet `"enabled": true` pas nadat `assets/members-src/home.png` een nieuw bestand is zonder persoonsnaam. De hero gebruikt de schermen met `"hero": true`.
 

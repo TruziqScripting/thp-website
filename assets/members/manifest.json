@@ -27,6 +27,7 @@
     {
       "id": "lesson",
       "file": "lesson.png",
+      "cropHeight": 1040,
       "alt_nl": "Een les in het THP ledenplatform",
       "alt_en": "A lesson in the THP members platform",
       "caption_nl": "Les",

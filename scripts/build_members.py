@@ -21,7 +21,7 @@ def run(cmd):
 
 def build():
     spec = json.loads(MANIFEST.read_text())
-    crop_h = int(spec["cropHeight"])
+    frame_h = int(spec["cropHeight"])
     widths = [int(w) for w in spec["widths"]]
     OUT.mkdir(parents=True, exist_ok=True)
     for screen in spec["screens"]:
@@ -30,8 +30,9 @@ def build():
         src = SRC / screen["file"]
         if not src.exists():
             raise SystemExit(f"missing screenshot: {src}")
+        crop_h = int(screen.get("cropHeight", frame_h))
         for width in widths:
-            vf = f"crop=780:min({crop_h}\\,ih):0:0,scale={width}:-2"
+            vf = f"crop=780:min({crop_h}\\,ih):0:0,pad=780:{frame_h}:0:0:white,scale={width}:-2"
             stem = OUT / f"{screen['id']}-{width}"
             run([
                 "ffmpeg", "-y", "-i", str(src), "-vf", vf,
