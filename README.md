@@ -1,2 +1,49 @@
-# thp-website
-Project THP – The Heart Pulse · publieke website (pijlers &amp; diensten)
+# Project THP — The Heart Pulse
+
+Publieke website voor Project THP. Nederlands, met een EN-schakelaar. Merktermen blijven Engels, zoals in Official Master Overview V3.0 (30 november 2026) en THP Content System V3.
+
+Live: https://truziqscripting.github.io/thp-website/
+
+De pagina's zijn statisch. `src/pages/` bevat de inhoud; `python3 scripts/render_pages.py` zet de shell eromheen.
+
+## Pagina's
+
+- Home — slogan, purpose, mission, vision, filosofie, vier pijlers
+- Filosofie — Moment, Shock, Pulse, fundamentals, core values
+- THP Academy — courses, levels, tools
+- THP Lifestyle — THP Daily, THP Quotes, THP Insights
+- THP Movement — community, events, experiences
+- THP Apparel — fashion en PULSE
+- Diensten — aanbod en aanvraagformulier
+
+Leden loggen in via https://truziqscripting.github.io/thp-members/
+
+## config.js
+
+Laat de waarden leeg tot je ze invult. Een lege config toont een melding en slaat niets op.
+
+| Veld | Wat je invult |
+|---|---|
+| `supabaseUrl` | `https://JOUW-PROJECT.supabase.co` |
+| `supabaseKey` | alleen de publieke anon key of publishable key |
+| `contactEmail` | optioneel. Als dit een echt adres is, verschijnt een mailto-fallback |
+
+Zet nooit een service-role of secret key in dit bestand.
+
+Het ledenplatform gebruikt al een Supabase-project. Alleen als deze site op hetzelfde project moet schrijven, kun je URL en publishable key daaruit overnemen. Doe dat pas nadat de migratie hieronder op dat project is toegepast.
+
+## Migratie
+
+Bestand: `supabase/migrations/20261130195000_create_service_requests.sql`
+
+Dit bestand is niet uitgevoerd. Pas het zelf toe in de SQL-editor van het Supabase-project, of met `supabase db push`.
+
+De tabel `public.service_requests` krijgt RLS. `anon` mag alleen INSERT. `anon` heeft geen SELECT. Als `private.is_admin()` al bestaat, mogen ingelogde admins lezen via die helper. Anders wordt `public.is_admin()` gebruikt als die bestaat (zoals in het ledenplatform). Bestaat geen van beide, dan maakt de migratie geen lees-policy en kun je die later toevoegen:
+
+```sql
+create policy service_requests_admin_read
+  on public.service_requests
+  for select
+  to authenticated
+  using ((select private.is_admin()));
+```

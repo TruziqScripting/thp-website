@@ -1,0 +1,116 @@
+---
+file: diensten.html
+nav: diensten
+scripts: form
+title_nl: Diensten — Project THP
+title_en: Offerings — Project THP
+desc_nl: Aanbod van Project THP uit de vier pijlers, en een aanvraagformulier. Geen prijzen verzonnen.
+desc_en: Project THP offerings drawn from the four pillars, and a request form. No invented prices.
+---
+<section class="section">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> · <span data-en="Offerings">Diensten</span></p>
+    <span class="eyebrow" data-en="Offerings">Diensten</span>
+    <h2 data-en="What you can ask for">Wat je kunt aanvragen</h2>
+    <p class="prose" data-en="The offerings below are the pillars and the named programs in the V3 overview. There is no price list in those documents.">Het aanbod hieronder zijn de pijlers en de genoemde programma's uit het V3-overzicht. In die documenten staat geen prijslijst.</p>
+    <div class="grid grid-2">
+      <a class="card" href="academy.html#intro-protocol">
+        <p class="service-meta">THP Academy</p>
+        <h3>Intro Protocol</h3>
+        <p data-en="Foundation course. Maximum 3 days.">Basiscourse. Maximaal 3 dagen.</p>
+      </a>
+      <a class="card" href="academy.html#the-pulse-within">
+        <p class="service-meta">THP Academy</p>
+        <h3>The Pulse Within</h3>
+        <p data-en="Core course. 8 weeks / 56 days.">Kerncourse. 8 weken / 56 dagen.</p>
+      </a>
+      <a class="card" href="academy.html#thp-experiences">
+        <p class="service-meta">THP Academy</p>
+        <h3>THP Experiences</h3>
+        <p data-en="Practical course. 5 weeks.">Praktische course. 5 weken.</p>
+      </a>
+      <a class="card" href="lifestyle.html">
+        <p class="service-meta">THP Lifestyle</p>
+        <h3>THP Daily, Quotes, Insights</h3>
+        <p data-en="Ask about the lifestyle content lines. This is not a separate paid program in the documents.">Vraag over de lifestyle-contentlijnen. In de documenten is dit geen apart betaald programma.</p>
+      </a>
+      <a class="card" href="movement.html">
+        <p class="service-meta">THP Movement</p>
+        <h3 data-en="Events and meetups">Events en meetups</h3>
+        <p data-en="A request for an event or meetup. No date is published yet.">Een aanvraag voor een event of meetup. Er is nog geen datum gepubliceerd.</p>
+      </a>
+      <a class="card" href="movement.html">
+        <p class="service-meta">THP Movement</p>
+        <h3>THP Community</h3>
+        <p data-en="A request to join the conversation about the community. V3 has no ranks.">Een aanvraag om het gesprek over de community te openen. V3 heeft geen rangen.</p>
+      </a>
+      <a class="card" href="apparel.html">
+        <p class="service-meta">THP Apparel</p>
+        <h3 data-en="Apparel">Apparel</h3>
+        <p data-en="A question about clothing and merchandise. There is no shop on this site.">Een vraag over kleding en merchandise. Deze site heeft geen winkel.</p>
+      </a>
+      <a class="card" href="apparel.html#pulse">
+        <p class="service-meta">THP Apparel · PULSE</p>
+        <h3>PULSE</h3>
+        <p data-en="Motorcycle and motorsport identity inside Apparel.">Motor- en motorsportidentiteit binnen Apparel.</p>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="section band" id="aanvraag">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-en="Request">Aanvraag</span>
+      <h2 data-en="Request or book">Aanvragen</h2>
+      <p data-en="Send your name, email, the offering, a preferred date and a message. When Supabase is not filled in, nothing is stored.">Stuur je naam, e-mail, het aanbod, een voorkeursdatum en een bericht. Zolang Supabase niet is ingevuld, wordt er niets opgeslagen.</p>
+      <p class="placeholder-block"><span class="ph-label">Placeholder</span> <span data-en="Response time, payment and a confirmation email are not defined in the documents.">Reactietijd, betaling en een bevestigingsmail zijn niet vastgelegd in de documenten.</span></p>
+    </div>
+    <div>
+      <div id="config-banner" class="form-note warn" role="status"></div>
+      <div id="form-note" role="status" aria-live="polite"></div>
+      <form id="request-form" class="form" novalidate>
+        <div class="fields two">
+          <label class="fl">
+            <span data-en="Name">Naam</span>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
+            <p class="field-error" data-error-for="name"></p>
+          </label>
+          <label class="fl">
+            <span data-en="Email">E-mail</span>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+            <p class="field-error" data-error-for="email"></p>
+          </label>
+        </div>
+        <label class="fl">
+          <span data-en="Offering">Dienst</span>
+          <select id="service" name="service" required>
+            <option value="" data-en="Choose">Kies</option>
+            <option value="intro-protocol">Intro Protocol · THP Academy</option>
+            <option value="the-pulse-within">The Pulse Within · THP Academy</option>
+            <option value="thp-experiences">THP Experiences · THP Academy</option>
+            <option value="lifestyle">THP Lifestyle</option>
+            <option value="events-meetups" data-en="Events and meetups · THP Movement">Events en meetups · THP Movement</option>
+            <option value="community">THP Community · THP Movement</option>
+            <option value="apparel">THP Apparel</option>
+            <option value="pulse">PULSE · THP Apparel</option>
+          </select>
+          <p class="field-error" data-error-for="service"></p>
+        </label>
+        <label class="fl">
+          <span data-en="Preferred date (optional)">Voorkeursdatum (optioneel)</span>
+          <input id="preferred_date" name="preferred_date" type="date">
+          <p class="field-error" data-error-for="preferred_date"></p>
+        </label>
+        <label class="fl">
+          <span data-en="Message">Bericht</span>
+          <textarea id="message" name="message" required maxlength="4000" data-en-placeholder="What do you want to ask or book?" placeholder="Wat wil je aanvragen?"></textarea>
+          <p class="field-error" data-error-for="message"></p>
+        </label>
+        <div class="hp" aria-hidden="true">
+          <label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button class="btn btn-primary" type="submit" data-en="Send request">Verstuur aanvraag</button>
+      </form>
+    </div>
+  </div>
+</section>

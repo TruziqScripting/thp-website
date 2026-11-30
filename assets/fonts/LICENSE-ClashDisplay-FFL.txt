@@ -1,0 +1,7 @@
+Clash Display — © Indian Type Foundry (ITF), distributed via Fontshare (https://www.fontshare.com/fonts/clash-display).
+Licensed under the ITF Free Font License (FFL) v2.0: https://www.fontshare.com/licenses/itf-ffl
+Self-hosted here (unmodified official WOFF2 files, weights 500/600/700) for use on this THP website only, as permitted by FFL §01.
+Not for redistribution: anyone who wants the font must download it from Fontshare (FFL §02).
+
+The WOFF2 files are the same unmodified files already self-hosted for the THP members app.
+They are not a font download service. Do not copy them into an unrelated project.

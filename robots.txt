@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://truziqscripting.github.io/thp-website/sitemap.xml
