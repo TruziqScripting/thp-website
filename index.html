@@ -16,29 +16,23 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/">
 <title>Project THP, The Heart Pulse</title>
-<link rel="icon" href="assets/brand/thp-mark.svg?v=5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=5" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=5" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.min.css?v=5">
-<link rel="stylesheet" href="styles.min.css?v=5">
-<script src="js/boot.min.js?v=5"></script>
+<link rel="icon" href="assets/brand/thp-mark.svg?v=6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=6" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=6" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.min.css?v=6">
+<link rel="stylesheet" href="styles.min.css?v=6">
+<script src="js/boot.min.js?v=6"></script>
 </head>
 <body data-title-nl="Project THP, The Heart Pulse" data-title-en="Project THP, The Heart Pulse" data-page="home">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="The Heart Pulse, home">
-    <span class="logo mark" aria-hidden="true"></span>
-    <span class="sr-only">The Heart Pulse</span>
-  </a>
-  <div class="top-actions">
-    <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
-    <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
-      <span class="nav-toggle-bars" aria-hidden="true"></span>
-      <span class="sr-only" data-en="Menu">Menu</span>
-    </button>
-  </div>
-  <nav id="site-nav" class="site-nav" data-en-label="Main menu" aria-label="Hoofdmenu">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html" aria-label="The Heart Pulse, home">
+      <span class="logo mark" aria-hidden="true"></span>
+      <span class="sr-only">The Heart Pulse</span>
+    </a>
+    <nav id="site-nav" class="site-nav" data-en-label="Main menu" aria-label="Hoofdmenu">
     <a href="index.html" data-nav="home" aria-current="page">Home</a>
     <a href="filosofie.html" data-nav="filosofie"><span data-en="Philosophy">Filosofie</span></a>
     <a href="academy.html" data-nav="academy">THP Academy</a>
@@ -47,38 +41,102 @@
     <a href="apparel.html" data-nav="apparel">THP Apparel</a>
     <a href="diensten.html" data-nav="diensten"><span data-en="Offerings">Diensten</span></a>
     <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>
-  </nav>
+    <a class="nav-join" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-outline desk-only" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>
+      <a class="btn btn-primary desk-only" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
+      <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
+      <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only" data-en="Menu">Menu</span>
+      </button>
+    </div>
+  </div>
 </header>
 <main id="inhoud">
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
+  <div class="wrap">
+    <div class="section-head">
       <span class="logo lockup" role="img" aria-label="THP, The Heart Pulse"></span>
       <h1>
         <span>Live the Moment.</span>
         <span>Embrace the Shock.</span>
         <span>Feel the Pulse.</span>
       </h1>
-      <p class="lede" data-en="Project THP is a founder-led lifestyle movement and a personal-development ecosystem. It covers self-discovery, education, growth, experiences, community and identity. People learn, develop, experience life, connect and express themselves.">Project THP is een founder-led lifestyle movement en een ecosysteem voor persoonlijke ontwikkeling. Het omvat zelfontdekking, educatie, groei, ervaringen, community en identiteit. Mensen leren, ontwikkelen, ervaren, verbinden en drukken zichzelf uit.</p>
+      <p class="lede" data-en="Project THP is a founder-led lifestyle movement and a personal-development ecosystem. It covers self-discovery, education, growth, experiences, community and identity.">Project THP is een founder-led lifestyle movement en een ecosysteem voor persoonlijke ontwikkeling. Het omvat zelfontdekking, educatie, groei, ervaringen, community en identiteit.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="diensten.html" data-en="View offerings">Bekijk diensten</a>
-        <a class="btn btn-outline" href="https://truziqscripting.github.io/thp-members/" data-en="Log in for members">Log in voor leden</a>
+        <a class="btn btn-outline" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>
+        <a class="btn btn-outline" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
       </div>
     </div>
-    <aside id="daily-pulse" class="pulse-card" aria-live="polite">
-      <span class="eyebrow">Daily Pulse</span>
-      <blockquote class="quote daily-pulse">
-        <p></p>
-        <footer></footer>
-      </blockquote>
-    </aside>
+    <div class="grid-12 stage-wrap">
+      <div class="span-8">
+        <div class="stage">
+          <img src="assets/preview/home.webp" width="800" height="500" alt="Voorbeeld van Home in het THP ledenplatform" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+      <aside id="daily-pulse" class="pulse-card span-4" aria-live="polite">
+        <span class="eyebrow">Daily Pulse</span>
+        <blockquote class="quote daily-pulse">
+          <p></p>
+          <footer></footer>
+        </blockquote>
+      </aside>
+    </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-en="Members platform">Ledenplatform</span>
+      <h2 data-en="The same place, every day">Eén plek voor je dag</h2>
+      <p class="prose" data-en="Home, Academy, Tools, Feed, Chat and the Daily Pulse widget. Example screens, not a member account.">Home, Academy, Tools, Feed, Chat en de Daily Pulse-widget. Voorbeeldschermen, geen ledenaccount.</p>
+    </div>
+    <div class="grid-12">
+      <article class="card feature span-6">
+        <div class="shot"><img src="assets/preview/academy.webp" width="720" height="450" alt="Voorbeeld van THP Academy" loading="lazy" decoding="async"></div>
+        <div class="caption"><b>THP Academy</b><p data-en="Courses and THP Tools. Intro Protocol, The Pulse Within and THP Experience.">Courses en THP Tools. Intro Protocol, The Pulse Within en THP Experience.</p></div>
+      </article>
+      <article class="card feature span-6">
+        <div class="shot"><img src="assets/preview/tools.webp" width="720" height="450" alt="Voorbeeld van THP Tools" loading="lazy" decoding="async"></div>
+        <div class="caption"><b>THP Tools</b><p data-en="Seven Academy tools, plus habit tracker, to do and notes.">Zeven Academy-tools, plus habit tracker, to do en notes.</p></div>
+      </article>
+      <article class="card feature span-4">
+        <div class="shot"><img src="assets/preview/feed.webp" width="720" height="450" alt="Voorbeeld van Feed" loading="lazy" decoding="async"></div>
+        <div class="caption"><b>Feed</b><p data-en="Daily Pulse, events and posts from Project THP.">Daily Pulse, events en berichten van Project THP.</p></div>
+      </article>
+      <article class="card feature span-4">
+        <div class="shot"><img src="assets/preview/chat.webp" width="720" height="450" alt="Voorbeeld van Chat" loading="lazy" decoding="async"></div>
+        <div class="caption"><b>Chat</b><p data-en="Channels for general, Lifestyle and Movement.">Kanalen voor algemeen, Lifestyle en Movement.</p></div>
+      </article>
+      <article class="card feature span-4">
+        <div class="shot"><img src="assets/preview/widget.webp" width="480" height="258" alt="Voorbeeld van de Daily Pulse-widget" loading="lazy" decoding="async"></div>
+        <div class="caption"><b>Widget</b><p data-en="The Daily Pulse, on its own.">De Daily Pulse, op zichzelf.</p></div>
+      </article>
+      <article class="card feature span-6">
+        <div class="shot"><img src="assets/preview/login.webp" width="720" height="560" alt="Inlogscherm van het THP ledenplatform" loading="lazy" decoding="async"></div>
+        <div class="caption"><b data-en="Log in">Inloggen</b><p data-en="The public sign-in screen. A link by email, or a password.">Het openbare inlogscherm. Een link per e-mail, of een wachtwoord.</p></div>
+      </article>
+      <article class="card feature span-6">
+        <div class="shot"><img src="assets/preview/home-phone.webp" width="390" height="780" alt="Voorbeeld van Home op een telefoon" loading="lazy" decoding="async"></div>
+        <div class="caption"><b data-en="On your phone">Op je telefoon</b><p data-en="Home, Feed, Chat, Academy and Profile along the bottom.">Home, Feed, Chat, Academy en Profiel onderin.</p></div>
+      </article>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>
+      <a class="btn btn-outline" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
     <span class="eyebrow" data-en="Brand foundation">Merkfundament</span>
     <h2 data-en="Purpose, mission, vision">Purpose, mission, vision</h2>
-    <div class="grid grid-2">
+    </div>
+    <div class="grid-12 c2">
       <article class="card">
         <span class="eyebrow">Purpose</span>
         <p data-en="To inspire people to experience life consciously, challenge themselves, discover their potential and develop into stronger individuals.">Mensen inspireren om het leven bewust te ervaren, zichzelf uit te dagen, hun potentieel te ontdekken en sterkere individuen te worden.</p>
@@ -100,10 +158,12 @@
 </section>
 <section class="section band">
   <div class="wrap">
+    <div class="section-head">
     <span class="eyebrow">THP Philosophy</span>
     <h2>Moment. Shock. Pulse.</h2>
     <p class="prose" data-en="The whole brand is built on three fundamental concepts.">Het hele merk rust op drie fundamentele concepten.</p>
-    <div class="grid grid-3">
+    </div>
+    <div class="grid-12 c3">
       <a class="card" href="filosofie.html#moment">
         <span class="num">01. Moment</span>
         <h3>Live the Moment.</h3>
@@ -124,10 +184,12 @@
 </section>
 <section class="section" id="pijlers">
   <div class="wrap">
+    <div class="section-head">
     <span class="eyebrow" data-en="Four pillars">Vier pijlers</span>
     <h2 data-en="One ecosystem">Eén ecosysteem</h2>
     <p class="prose" data-en="The four pillars are connected, and each has its own function.">De vier pijlers zijn verbonden en hebben elk een eigen functie.</p>
-    <div class="grid grid-2">
+    </div>
+    <div class="grid-12 c4">
       <a class="card" href="academy.html">
         <span class="num">01</span>
         <h3>THP Academy</h3>
@@ -156,11 +218,14 @@
   </div>
 </section>
 <section class="section band">
-  <div class="wrap split">
-    <div>
+  <div class="wrap">
+    <div class="section-head">
       <span class="eyebrow" data-en="The essence">De essentie</span>
       <h2 data-en="More than one part">Meer dan één onderdeel</h2>
-      <p data-en="Project THP is more than a clothing brand, an educational platform or a community. It is one connected ecosystem with a shared philosophy.">Project THP is meer dan een kledingmerk, een educatief platform of een community. Het is één verbonden ecosysteem met een gedeelde filosofie.</p>
+      <p class="prose" data-en="Project THP is more than a clothing brand, an educational platform or a community. It is one connected ecosystem with a shared philosophy.">Project THP is meer dan een kledingmerk, een educatief platform of een community. Het is één verbonden ecosysteem met een gedeelde filosofie.</p>
+    </div>
+    <div class="grid-12">
+    <div class="span-6">
       <ul class="plain-list">
         <li data-en="Academy helps people learn.">Academy helpt mensen leren.</li>
         <li data-en="Lifestyle helps people develop.">Lifestyle helpt mensen zich te ontwikkelen.</li>
@@ -168,17 +233,20 @@
         <li data-en="Apparel helps people express their identity.">Apparel helpt mensen hun identiteit uit te drukken.</li>
       </ul>
     </div>
-    <blockquote class="quote">
+    <blockquote class="quote span-6">
       <p>Life is something you experience, not something you simply watch pass by.</p>
       <footer>The Heart Pulse</footer>
     </blockquote>
+    </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
+    <div class="section-head">
     <span class="eyebrow" data-en="Leadership">Leiding</span>
     <h2 data-en="Founder-led">Founder-led</h2>
     <p class="prose" data-en="Project THP is founder-led. The four pillars sit under the Project THP brand.">Project THP is founder-led. De vier pijlers vallen onder het merk Project THP.</p>
+    </div>
     <p><a class="btn btn-primary" href="diensten.html" data-en="Request an offering">Vraag een dienst aan</a></p>
   </div>
 </section>
@@ -188,20 +256,35 @@
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div class="footer-brand">
       <span class="logo word-h footer-logo" role="img" aria-label="The Heart Pulse"></span>
       <p class="slogan">Live the Moment. Embrace the Shock. Feel the Pulse.</p>
     </div>
-    <div>
-      <p><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></p>
-      <p><a href="https://www.instagram.com/projectthp/">Instagram</a> @projectthp</p>
-      <p><a class="footer-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a></p>
+    <div class="footer-col">
+      <p class="footer-label">Platform</p>
+      <ul class="footer-links">
+        <li><a href="filosofie.html"><span data-en="Philosophy">Filosofie</span></a></li>
+        <li><a href="academy.html">THP Academy</a></li>
+        <li><a href="lifestyle.html">THP Lifestyle</a></li>
+        <li><a href="movement.html">THP Movement</a></li>
+        <li><a href="apparel.html">THP Apparel</a></li>
+        <li><a href="diensten.html"><span data-en="Offerings">Diensten</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label" data-en="Members">Leden</p>
+      <ul class="footer-links">
+        <li><a href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a></li>
+        <li><a href="diensten.html#aanvraag" data-en="Become a member">Word lid</a></li>
+        <li><a href="https://www.instagram.com/projectthp/">Instagram @projectthp</a></li>
+        <li><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></li>
+      </ul>
     </div>
   </div>
 </footer>
-<script src="config.js?v=5"></script>
-<script src="js/site.min.js?v=5" defer></script>
-<script src="js/lazy-supabase.min.js?v=5" defer></script>
-<script src="js/pulse.min.js?v=5" defer></script>
+<script src="config.js?v=6"></script>
+<script src="js/site.min.js?v=6" defer></script>
+<script src="js/lazy-supabase.min.js?v=6" defer></script>
+<script src="js/pulse.min.js?v=6" defer></script>
 </body>
 </html>

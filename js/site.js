@@ -67,7 +67,7 @@
         }
       });
       nav.addEventListener('click', function (e) {
-        if (e.target.closest('a') && window.matchMedia('(max-width: 979px)').matches) closeNav();
+        if (e.target.closest('a') && window.matchMedia('(max-width: 1099px)').matches) closeNav();
       });
     }
 

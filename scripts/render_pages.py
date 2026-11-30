@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "5"
+V = "6"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
@@ -42,6 +42,9 @@ def nav_html(current: str) -> str:
         parts.append(f'    <a href="{href}" data-nav="{key}"{current_attr}>{label}</a>')
     parts.append(
         '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>'
+    )
+    parts.append(
+        '    <a class="nav-join" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>'
     )
     return "\n".join(parts)
 
@@ -88,33 +91,52 @@ def render(meta: dict, body: str) -> str:
 <body data-title-nl="{meta['title_nl']}" data-title-en="{meta['title_en']}" data-page="{nav}">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="The Heart Pulse, home">
-    <span class="logo mark" aria-hidden="true"></span>
-    <span class="sr-only">The Heart Pulse</span>
-  </a>
-  <div class="top-actions">
-    <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
-    <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
-      <span class="nav-toggle-bars" aria-hidden="true"></span>
-      <span class="sr-only" data-en="Menu">Menu</span>
-    </button>
-  </div>
-  <nav id="site-nav" class="site-nav" data-en-label="Main menu" aria-label="Hoofdmenu">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html" aria-label="The Heart Pulse, home">
+      <span class="logo mark" aria-hidden="true"></span>
+      <span class="sr-only">The Heart Pulse</span>
+    </a>
+    <nav id="site-nav" class="site-nav" data-en-label="Main menu" aria-label="Hoofdmenu">
 {nav_html(nav)}
-  </nav>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-outline desk-only" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>
+      <a class="btn btn-primary desk-only" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
+      <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
+      <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only" data-en="Menu">Menu</span>
+      </button>
+    </div>
+  </div>
 </header>
 <main id="inhoud">
 {body}</main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div class="footer-brand">
       <span class="logo word-h footer-logo" role="img" aria-label="The Heart Pulse"></span>
       <p class="slogan">Live the Moment. Embrace the Shock. Feel the Pulse.</p>
     </div>
-    <div>
-      <p><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></p>
-      <p><a href="https://www.instagram.com/projectthp/">Instagram</a> @projectthp</p>
-      <p><a class="footer-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a></p>
+    <div class="footer-col">
+      <p class="footer-label">Platform</p>
+      <ul class="footer-links">
+        <li><a href="filosofie.html"><span data-en="Philosophy">Filosofie</span></a></li>
+        <li><a href="academy.html">THP Academy</a></li>
+        <li><a href="lifestyle.html">THP Lifestyle</a></li>
+        <li><a href="movement.html">THP Movement</a></li>
+        <li><a href="apparel.html">THP Apparel</a></li>
+        <li><a href="diensten.html"><span data-en="Offerings">Diensten</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label" data-en="Members">Leden</p>
+      <ul class="footer-links">
+        <li><a href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a></li>
+        <li><a href="diensten.html#aanvraag" data-en="Become a member">Word lid</a></li>
+        <li><a href="https://www.instagram.com/projectthp/">Instagram @projectthp</a></li>
+        <li><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></li>
+      </ul>
     </div>
   </div>
 </footer>
