@@ -32,7 +32,7 @@
     if (foot) {
       var theme = data.theme ? String(data.theme) : 'Daily Pulse';
       var count = (typeof data.no === 'number' && typeof data.total === 'number')
-        ? ' · ' + data.no + '/' + data.total
+        ? (lang() === 'en' ? '. ' + data.no + ' of ' + data.total : '. ' + data.no + ' van ' + data.total)
         : '';
       foot.textContent = theme + count;
     }

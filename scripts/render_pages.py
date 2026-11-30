@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "4"
+V = "5"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
@@ -41,7 +41,7 @@ def nav_html(current: str) -> str:
             label = f'<span data-en="{en}">{nl}</span>'
         parts.append(f'    <a href="{href}" data-nav="{key}"{current_attr}>{label}</a>')
     parts.append(
-        '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in for members">Log in voor leden</a>'
+        '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>'
     )
     return "\n".join(parts)
 
@@ -93,7 +93,6 @@ def render(meta: dict, body: str) -> str:
     <span class="sr-only">The Heart Pulse</span>
   </a>
   <div class="top-actions">
-    <a class="tool leden-link" href="https://truziqscripting.github.io/thp-members/" data-en-label="Log in for members" aria-label="Log in voor leden"><span data-en="Members">Leden</span></a>
     <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
     <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -114,7 +113,8 @@ def render(meta: dict, body: str) -> str:
     </div>
     <div>
       <p><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></p>
-      <p><a href="https://www.instagram.com/projectthp/">Instagram</a> · @projectthp</p>
+      <p><a href="https://www.instagram.com/projectthp/">Instagram</a> @projectthp</p>
+      <p><a class="footer-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a></p>
     </div>
   </div>
 </footer>

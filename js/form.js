@@ -76,7 +76,7 @@
       'Naam: ' + data.name,
       'E-mail: ' + data.email,
       'Dienst: ' + data.service,
-      'Voorkeursdatum: ' + (data.preferred_date || '—'),
+      'Voorkeursdatum: ' + (data.preferred_date || 'geen'),
       '',
       data.message
     ].join('\n');
