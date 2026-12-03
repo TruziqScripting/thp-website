@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "9"
+V = "10"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
@@ -75,24 +75,26 @@ def members_enabled():
 
 def members_features() -> str:
     from html import escape
-    parts = []
-    for i, screen in enumerate(members_enabled()):
-        reverse = " feature-reverse" if i % 2 else ""
-        band = " band" if i % 2 else ""
-        lines = []
-        for nl, en in zip(screen["headline_nl"], screen["headline_en"]):
-            lines.append(f'<span data-en="{escape(en, quote=True)}">{escape(nl)}</span>')
+    cards = []
+    for screen in members_enabled():
         caption = escape(screen["caption_nl"])
         caption_en = escape(screen["caption_en"], quote=True)
-        parts.append(
-            f'<section class="section feature-row{band}{reverse}">'
-            '<div class="wrap feature-split">'
-            f'<div class="feature-copy"><h2>{"".join(lines)}</h2>'
-            f'<p class="lede" data-en="{caption_en}">{caption}</p></div>'
-            f'<div class="feature-visual">{members_picture(screen)}</div>'
-            "</div></section>"
+        cards.append(
+            '<article class="card feature showcase-card">'
+            + members_picture(screen)
+            + f'<p class="caption" data-en="{caption_en}">{caption}</p></article>'
         )
-    return "\n".join(parts)
+    return (
+        '<section class="section">'
+        '<div class="wrap">'
+        '<div class="section-head">'
+        '<h2><span data-en="Three screens.">Drie schermen.</span>'
+        '<span data-en="One members app.">Eén ledenapp.</span></h2>'
+        '<p class="prose" data-en="Courses, the feed and the tools.">Courses, de feed en de tools.</p>'
+        '</div>'
+        f'<div class="showcase">{"".join(cards)}</div>'
+        '</div></section>'
+    )
 
 
 def render(meta: dict, body: str) -> str:
