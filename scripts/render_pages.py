@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "9"
+V = "10"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
@@ -41,57 +41,11 @@ def nav_html(current: str) -> str:
             label = f'<span data-en="{en}">{nl}</span>'
         parts.append(f'    <a href="{href}" data-nav="{key}"{current_attr}>{label}</a>')
     parts.append(
-        '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>'
+        '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a>'
     )
     parts.append(
         '    <a class="nav-join" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>'
     )
-    return "\n".join(parts)
-
-
-def members_spec():
-    import json
-    return json.loads((ROOT / "assets" / "members" / "manifest.json").read_text(encoding="utf-8"))
-
-
-def members_picture(screen: dict, eager: bool = False) -> str:
-    from html import escape
-    sid = screen["id"]
-    alt = escape(screen["alt_nl"], quote=True)
-    alt_en = escape(screen["alt_en"], quote=True)
-    extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    return (
-        f'<picture class="phone-frame">'
-        f'<source type="image/avif" srcset="assets/members/{sid}-390.avif 390w, assets/members/{sid}-780.avif 780w" sizes="220px">'
-        f'<source type="image/webp" srcset="assets/members/{sid}-390.webp 390w, assets/members/{sid}-780.webp 780w" sizes="220px">'
-        f'<img src="assets/members/{sid}-780.webp" width="390" height="844" alt="{alt}" data-en-alt="{alt_en}" decoding="async"{extra}>'
-        f'</picture>'
-    )
-
-
-def members_enabled():
-    return [s for s in members_spec()["screens"] if s.get("enabled") is not False]
-
-
-def members_features() -> str:
-    from html import escape
-    parts = []
-    for i, screen in enumerate(members_enabled()):
-        reverse = " feature-reverse" if i % 2 else ""
-        band = " band" if i % 2 else ""
-        lines = []
-        for nl, en in zip(screen["headline_nl"], screen["headline_en"]):
-            lines.append(f'<span data-en="{escape(en, quote=True)}">{escape(nl)}</span>')
-        caption = escape(screen["caption_nl"])
-        caption_en = escape(screen["caption_en"], quote=True)
-        parts.append(
-            f'<section class="section feature-row{band}{reverse}">'
-            '<div class="wrap feature-split">'
-            f'<div class="feature-copy"><h2>{"".join(lines)}</h2>'
-            f'<p class="lede" data-en="{caption_en}">{caption}</p></div>'
-            f'<div class="feature-visual">{members_picture(screen)}</div>'
-            "</div></section>"
-        )
     return "\n".join(parts)
 
 
@@ -107,8 +61,6 @@ def render(meta: dict, body: str) -> str:
     if "form" in names:
         parts.append(f'<script src="js/form.min.js?v={V}" defer></script>')
     extra = ("\n".join(parts) + "\n") if parts else ""
-    if "@@MEMBERS_FEATURES@@" in body:
-        body = body.replace("@@MEMBERS_FEATURES@@", members_features())
     canonical = BASE + "/" if meta["file"] == "index.html" else f"{BASE}/{meta['file']}"
     return f"""<!doctype html>
 <html lang="nl">
@@ -148,9 +100,9 @@ def render(meta: dict, body: str) -> str:
 {nav_html(nav)}
     </nav>
     <div class="top-actions">
-      <a class="btn btn-outline desk-only" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>
+      <a class="btn btn-outline desk-only" href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a>
       <a class="btn btn-primary desk-only" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
-      <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
+      <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="EN. Switch to English">EN</button>
       <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="sr-only" data-en="Menu">Menu</span>
@@ -180,9 +132,9 @@ def render(meta: dict, body: str) -> str:
     <div class="footer-col">
       <p class="footer-label" data-en="Members">Leden</p>
       <ul class="footer-links">
-        <li><a href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a></li>
+        <li><a href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a></li>
         <li><a href="diensten.html#aanvraag" data-en="Become a member">Word lid</a></li>
-        <li><a href="https://www.instagram.com/projectthp/">Instagram @projectthp</a></li>
+        <li><a href="https://www.instagram.com/projectthp/" rel="noopener noreferrer">Instagram @projectthp</a></li>
         <li><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></li>
       </ul>
     </div>
