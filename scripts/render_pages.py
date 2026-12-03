@@ -5,15 +5,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "10"
+V = "11"
+MEMBERS = "https://truziqscripting.github.io/thp-members/"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
     ("filosofie", "filosofie.html", "Filosofie", "Philosophy"),
-    ("academy", "academy.html", "THP Academy", "THP Academy"),
-    ("lifestyle", "lifestyle.html", "THP Lifestyle", "THP Lifestyle"),
-    ("movement", "movement.html", "THP Movement", "THP Movement"),
-    ("apparel", "apparel.html", "THP Apparel", "THP Apparel"),
+    ("academy", "academy.html", "Academy", "Academy"),
+    ("lifestyle", "lifestyle.html", "Lifestyle", "Lifestyle"),
+    ("movement", "movement.html", "Movement", "Movement"),
+    ("apparel", "apparel.html", "Apparel", "Apparel"),
     ("diensten", "diensten.html", "Diensten", "Offerings"),
 ]
 
@@ -41,10 +42,10 @@ def nav_html(current: str) -> str:
             label = f'<span data-en="{en}">{nl}</span>'
         parts.append(f'    <a href="{href}" data-nav="{key}"{current_attr}>{label}</a>')
     parts.append(
-        '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a>'
+        f'    <a class="nav-login" href="{MEMBERS}" rel="noopener noreferrer" data-en="Log in">Inloggen</a>'
     )
     parts.append(
-        '    <a class="nav-join" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>'
+        f'    <a class="nav-join" href="{MEMBERS}" rel="noopener noreferrer" data-en="Become a member">Word lid</a>'
     )
     return "\n".join(parts)
 
@@ -69,8 +70,8 @@ def render(meta: dict, body: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#FFFFFF">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="{meta['desc_nl']}">
 <meta property="og:site_name" content="Project THP">
 <meta property="og:title" content="{meta['title_nl']}">
@@ -91,7 +92,7 @@ def render(meta: dict, body: str) -> str:
 <body data-title-nl="{meta['title_nl']}" data-title-en="{meta['title_en']}" data-page="{nav}">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
 <header class="topbar">
-  <div class="wrap nav-row">
+  <div class="nav-row">
     <a class="brand" href="index.html" aria-label="The Heart Pulse, home">
       <span class="logo mark" aria-hidden="true"></span>
       <span class="sr-only">The Heart Pulse</span>
@@ -100,10 +101,14 @@ def render(meta: dict, body: str) -> str:
 {nav_html(nav)}
     </nav>
     <div class="top-actions">
-      <a class="btn btn-outline desk-only" href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a>
-      <a class="btn btn-primary desk-only" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
-      <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="EN. Switch to English">EN</button>
-      <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
+      <a class="text-link desk-only" href="{MEMBERS}" rel="noopener noreferrer" data-en="Log in">Inloggen</a>
+      <a class="btn btn-primary desk-only" href="{MEMBERS}" rel="noopener noreferrer" data-en="Become a member">Word lid</a>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-pressed="false" aria-label="NL / EN. Switch to English">
+        <span class="lang-nl">NL</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class="lang-en">EN</span>
+      </button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="sr-only" data-en="Menu">Menu</span>
       </button>
@@ -121,6 +126,7 @@ def render(meta: dict, body: str) -> str:
     <div class="footer-col">
       <p class="footer-label">Platform</p>
       <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
         <li><a href="filosofie.html"><span data-en="Philosophy">Filosofie</span></a></li>
         <li><a href="academy.html">THP Academy</a></li>
         <li><a href="lifestyle.html">THP Lifestyle</a></li>
@@ -132,8 +138,8 @@ def render(meta: dict, body: str) -> str:
     <div class="footer-col">
       <p class="footer-label" data-en="Members">Leden</p>
       <ul class="footer-links">
-        <li><a href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a></li>
-        <li><a href="diensten.html#aanvraag" data-en="Become a member">Word lid</a></li>
+        <li><a href="{MEMBERS}" rel="noopener noreferrer" data-en="Log in">Inloggen</a></li>
+        <li><a href="{MEMBERS}" rel="noopener noreferrer" data-en="Become a member">Word lid</a></li>
         <li><a href="https://www.instagram.com/projectthp/" rel="noopener noreferrer">Instagram @projectthp</a></li>
         <li><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></li>
       </ul>

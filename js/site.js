@@ -5,6 +5,12 @@
     return root.lang === 'en' ? 'en' : 'nl';
   }
 
+  function menuLabel(open) {
+    var en = lang() === 'en';
+    if (open) return en ? 'Close menu' : 'Sluit menu';
+    return 'Open menu';
+  }
+
   function apply(next) {
     root.lang = next === 'en' ? 'en' : 'nl';
     try { localStorage.setItem('thp-lang', root.lang); } catch (e) {}
@@ -28,6 +34,7 @@
       if (el.getAttribute('alt') !== nextAlt) el.setAttribute('alt', nextAlt);
     });
     document.querySelectorAll('[data-en-label]').forEach(function (el) {
+      if (el.id === 'nav-toggle') return;
       if (!el.hasAttribute('data-nl-label')) el.setAttribute('data-nl-label', el.getAttribute('aria-label') || '');
       el.setAttribute('aria-label', en ? el.getAttribute('data-en-label') : el.getAttribute('data-nl-label'));
     });
@@ -36,9 +43,13 @@
     }
     var langBtn = document.getElementById('lang-toggle');
     if (langBtn) {
-      langBtn.textContent = en ? 'NL' : 'EN';
       langBtn.setAttribute('aria-pressed', en ? 'true' : 'false');
-      langBtn.setAttribute('aria-label', en ? 'NL. Schakel naar Nederlands' : 'EN. Switch to English');
+      langBtn.setAttribute('aria-label', en ? 'NL / EN. Schakel naar Nederlands' : 'NL / EN. Switch to English');
+    }
+    var toggle = document.getElementById('nav-toggle');
+    if (toggle) {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-label', menuLabel(open));
     }
     document.dispatchEvent(new CustomEvent('thp-lang', { detail: root.lang }));
   }
@@ -95,6 +106,7 @@
       if (!nav || !toggle) return;
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', menuLabel(open));
       if (mobileNav()) nav.setAttribute('aria-hidden', open ? 'false' : 'true');
       else nav.removeAttribute('aria-hidden');
       setPageInert(open && mobileNav());
@@ -134,6 +146,45 @@
         if (!mobileNav()) nav.removeAttribute('aria-hidden');
         else if (!nav.classList.contains('is-open')) nav.setAttribute('aria-hidden', 'true');
       });
+    }
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.courses [role="tab"]'));
+    function selectTab(tab) {
+      tabs.forEach(function (item) {
+        var on = item === tab;
+        item.setAttribute('aria-selected', on ? 'true' : 'false');
+        item.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(item.getAttribute('aria-controls'));
+        if (panel) panel.classList.toggle('is-on', on);
+      });
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { selectTab(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = index;
+        if (e.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        tabs[next].focus();
+        selectTab(tabs[next]);
+      });
+    });
+
+    var reveals = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
     }
 
     var cfg = window.THP_CONFIG || {};
