@@ -28,7 +28,7 @@ Leden loggen in via https://truziqscripting.github.io/thp-members/
 
 ## Schermen van het ledenplatform
 
-De home toont drie echte schermen uit de ledenapp: courses, feed en tools. De bron-PNG's staan in `assets/members-src/`. `assets/members/manifest.json` noemt per scherm het bestand, de alt-tekst en het bijschrift.
+De home toont drie echte schermen uit de ledenapp: courses, feed en tools, samen in één compact raster. Op een breed scherm staan ze naast elkaar, op een smal scherm in een veegbare rij. De bron-PNG's staan in `assets/members-src/`. `assets/members/manifest.json` noemt per scherm het bestand, de alt-tekst, de kop en het bijschrift. Alleen de schermen in de manifest komen op de pagina.
 
 Een nieuw scherm is een bestandsvervanging:
 

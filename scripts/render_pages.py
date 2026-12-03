@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "9"
+V = "10"
 
 NAV = [
     ("home", "index.html", "Home", "Home"),
@@ -41,7 +41,7 @@ def nav_html(current: str) -> str:
             label = f'<span data-en="{en}">{nl}</span>'
         parts.append(f'    <a href="{href}" data-nav="{key}"{current_attr}>{label}</a>')
     parts.append(
-        '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>'
+        '    <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a>'
     )
     parts.append(
         '    <a class="nav-join" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>'
@@ -54,17 +54,17 @@ def members_spec():
     return json.loads((ROOT / "assets" / "members" / "manifest.json").read_text(encoding="utf-8"))
 
 
-def members_picture(screen: dict, eager: bool = False) -> str:
+def members_picture(screen: dict) -> str:
     from html import escape
     sid = screen["id"]
     alt = escape(screen["alt_nl"], quote=True)
     alt_en = escape(screen["alt_en"], quote=True)
-    extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    sizes = "(max-width:767px) 168px, 176px"
     return (
         f'<picture class="phone-frame">'
-        f'<source type="image/avif" srcset="assets/members/{sid}-390.avif 390w, assets/members/{sid}-780.avif 780w" sizes="220px">'
-        f'<source type="image/webp" srcset="assets/members/{sid}-390.webp 390w, assets/members/{sid}-780.webp 780w" sizes="220px">'
-        f'<img src="assets/members/{sid}-780.webp" width="390" height="844" alt="{alt}" data-en-alt="{alt_en}" decoding="async"{extra}>'
+        f'<source type="image/avif" srcset="assets/members/{sid}-390.avif 390w, assets/members/{sid}-780.avif 780w" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="assets/members/{sid}-390.webp 390w, assets/members/{sid}-780.webp 780w" sizes="{sizes}">'
+        f'<img src="assets/members/{sid}-390.webp" width="390" height="844" alt="{alt}" data-en-alt="{alt_en}" decoding="async" loading="lazy">'
         f'</picture>'
     )
 
@@ -74,25 +74,36 @@ def members_enabled():
 
 
 def members_features() -> str:
+    """One compact showcase. Screens, alts and captions come from the manifest."""
     from html import escape
-    parts = []
-    for i, screen in enumerate(members_enabled()):
-        reverse = " feature-reverse" if i % 2 else ""
-        band = " band" if i % 2 else ""
+    cards = []
+    for screen in members_enabled():
         lines = []
         for nl, en in zip(screen["headline_nl"], screen["headline_en"]):
             lines.append(f'<span data-en="{escape(en, quote=True)}">{escape(nl)}</span>')
         caption = escape(screen["caption_nl"])
         caption_en = escape(screen["caption_en"], quote=True)
-        parts.append(
-            f'<section class="section feature-row{band}{reverse}">'
-            '<div class="wrap feature-split">'
-            f'<div class="feature-copy"><h2>{"".join(lines)}</h2>'
-            f'<p class="lede" data-en="{caption_en}">{caption}</p></div>'
-            f'<div class="feature-visual">{members_picture(screen)}</div>'
-            "</div></section>"
+        cards.append(
+            '<article class="shot-card">'
+            f'{members_picture(screen)}'
+            f'<div class="caption"><h3>{"".join(lines)}</h3>'
+            f'<p data-en="{caption_en}">{caption}</p></div>'
+            "</article>"
         )
-    return "\n".join(parts)
+    return (
+        '<section class="section band" id="platform">'
+        '<div class="wrap">'
+        '<div class="section-head">'
+        '<span class="eyebrow" data-en="Members platform">Ledenplatform</span>'
+        '<h2><span data-en="Three screens.">Drie schermen.</span>'
+        '<span data-en="One members app.">Eén ledenapp.</span></h2>'
+        '<p class="prose" data-en="Courses, the feed and the tools, as they appear in the members platform.">'
+        "Courses, de feed en de tools, zoals ze in het ledenplatform staan.</p>"
+        "</div>"
+        '<div class="showcase" role="region" data-en-label="Members platform screens" aria-label="Schermen van het ledenplatform">'
+        + "".join(cards)
+        + "</div></div></section>"
+    )
 
 
 def render(meta: dict, body: str) -> str:
@@ -148,9 +159,9 @@ def render(meta: dict, body: str) -> str:
 {nav_html(nav)}
     </nav>
     <div class="top-actions">
-      <a class="btn btn-outline desk-only" href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a>
+      <a class="btn btn-outline desk-only" href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a>
       <a class="btn btn-primary desk-only" href="diensten.html#aanvraag" data-en="Become a member">Word lid</a>
-      <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="Switch to English">EN</button>
+      <button type="button" class="tool" id="lang-toggle" aria-pressed="false" aria-label="EN. Switch to English">EN</button>
       <button type="button" class="tool nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-en-label="Open menu" aria-label="Open menu">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="sr-only" data-en="Menu">Menu</span>
@@ -180,9 +191,9 @@ def render(meta: dict, body: str) -> str:
     <div class="footer-col">
       <p class="footer-label" data-en="Members">Leden</p>
       <ul class="footer-links">
-        <li><a href="https://truziqscripting.github.io/thp-members/" data-en="Log in">Inloggen</a></li>
+        <li><a href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a></li>
         <li><a href="diensten.html#aanvraag" data-en="Become a member">Word lid</a></li>
-        <li><a href="https://www.instagram.com/projectthp/">Instagram @projectthp</a></li>
+        <li><a href="https://www.instagram.com/projectthp/" rel="noopener noreferrer">Instagram @projectthp</a></li>
         <li><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></li>
       </ul>
     </div>
