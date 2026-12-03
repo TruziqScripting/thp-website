@@ -28,14 +28,7 @@ Leden loggen in via https://truziqscripting.github.io/thp-members/
 
 ## Schermen van het ledenplatform
 
-De home toont drie echte schermen uit de ledenapp: courses, feed en tools, samen in één compact raster. Op een breed scherm staan ze naast elkaar, op een smal scherm in een veegbare rij. De bron-PNG's staan in `assets/members-src/`. `assets/members/manifest.json` noemt per scherm het bestand, de alt-tekst, de kop en het bijschrift. Alleen de schermen in de manifest komen op de pagina.
-
-Een nieuw scherm is een bestandsvervanging:
-
-1. Vervang de PNG in `assets/members-src/` en houd dezelfde bestandsnaam.
-2. Draai `python3 scripts/render_pages.py`.
-
-Het script snijdt hoge schermen bovenaan af tot 1688 px, en schrijft WebP en AVIF op 390 en 780 px naar `assets/members/`. De site laadt die via srcset. Alleen lichte schermen. Alleen de drie schermen in de manifest komen op de pagina.
+De publieke site toont geen app-schermen. De bron-PNG's blijven in `assets/members-src/`. `assets/members/manifest.json` noemt per scherm het bestand, de alt-tekst, de kop en het bijschrift. `python3 scripts/render_pages.py` kan die PNG's nog steeds naar WebP en AVIF schrijven, maar plaatst ze niet op een pagina.
 
 ## config.js
 
