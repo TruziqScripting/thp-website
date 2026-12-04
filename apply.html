@@ -7,22 +7,22 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Meld je aan bij Project THP. Apply Now voor Academy, Lifestyle, Movement en Apparel. Er is geen prijslijst.">
+<meta name="description" content="Meld je aan bij Project THP. Apply Now voor Academy, Lifestyle en Movement. Er is geen prijslijst.">
 <meta property="og:site_name" content="Project THP">
 <meta property="og:title" content="Apply Now, Project THP">
-<meta property="og:description" content="Meld je aan bij Project THP. Apply Now voor Academy, Lifestyle, Movement en Apparel. Er is geen prijslijst.">
+<meta property="og:description" content="Meld je aan bij Project THP. Apply Now voor Academy, Lifestyle en Movement. Er is geen prijslijst.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://truziqscripting.github.io/thp-website/apply.html">
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/apply.html">
 <title>Apply Now, Project THP</title>
-<link rel="icon" href="assets/brand/thp-mark.svg?v=13" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=13">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=13" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=13" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.min.css?v=13">
-<link rel="stylesheet" href="styles.min.css?v=13">
-<script src="js/boot.min.js?v=13"></script>
+<link rel="icon" href="assets/brand/thp-mark.svg?v=15" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=15">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=15" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=15" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.min.css?v=15">
+<link rel="stylesheet" href="styles.min.css?v=15">
+<script src="js/boot.min.js?v=15"></script>
 </head>
 <body data-title-nl="Apply Now, Project THP" data-title-en="Apply Now, Project THP" data-page="apply">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -38,8 +38,8 @@
     <a href="academy.html" data-nav="academy">Academy</a>
     <a href="lifestyle.html" data-nav="lifestyle">Lifestyle</a>
     <a href="movement.html" data-nav="movement">Movement</a>
-    <a href="apparel.html" data-nav="apparel">Apparel</a>
     <a href="diensten.html" data-nav="diensten"><span data-en="Offerings">Diensten</span></a>
+    <a href="apparel.html" data-nav="apparel" class="nav-fashion">Apparel<small data-en="Fashion line">Fashion-lijn</small></a>
     <a class="nav-login" href="https://truziqscripting.github.io/thp-members/" rel="noopener noreferrer" data-en="Log in">Inloggen</a>
     <a class="nav-apply" href="apply.html">Apply Now</a>
     </nav>
@@ -65,7 +65,7 @@
       <p class="crumbs"><a href="index.html">Home</a>, Apply Now</p>
       <span class="eyebrow" data-en="Join">Aanmelden</span>
       <h1><span>Apply Now.</span><span data-en="Why you want to join.">Waarom je wilt meedoen.</span></h1>
-      <p class="prose" data-en="Apply for a program or a pillar of Project THP. There is no price list.">Meld je aan voor een programma of een pijler van Project THP. Er is geen prijslijst.</p>
+      <p class="prose" data-en="Apply for a program in Academy, Lifestyle or Movement. There is no price list.">Meld je aan voor een programma van Academy, Lifestyle of Movement. Er is geen prijslijst.</p>
     </div>
     <div class="form-panel">
       <div id="config-banner" class="form-note warn" role="status"></div>
@@ -107,22 +107,80 @@
             <p class="field-error" data-error-for="city"></p>
           </label>
         </div>
-        <label class="fl">
-          <span data-en="What do you want to apply for?">Waar wil je je voor aanmelden?</span>
-          <select id="goal" name="goal" required>
-            <option value="" data-en="Choose">Kies</option>
-            <option value="intro-protocol">Intro Protocol, THP Academy</option>
-            <option value="the-pulse-within">The Pulse Within, THP Academy</option>
-            <option value="thp-experience">THP Experience, THP Academy</option>
-            <option value="coaching">Coaching</option>
-            <option value="lifestyle">THP Lifestyle</option>
-            <option value="events-meetups" data-en="Events and meetups, THP Movement">Events en meetups, THP Movement</option>
-            <option value="community">THP Community, THP Movement</option>
-            <option value="apparel">THP Apparel</option>
-            <option value="pulse">PULSE, THP Apparel</option>
-          </select>
-          <p class="field-error" data-error-for="goal"></p>
-        </label>
+        <fieldset class="goal-set">
+          <legend data-en="What do you want to apply for?">Waar wil je je voor aanmelden?</legend>
+          <fieldset class="goal-pillar-set">
+            <legend>THP Academy</legend>
+            <div class="goal-grid">
+              <label class="goal-card">
+                <input type="radio" name="goal" value="intro-protocol" required aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Intro Protocol</span>
+                  <span class="goal-meta" data-en="Duration: 3 days.">Duur: 3 dagen.</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="the-pulse-within" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">The Pulse Within</span>
+                  <span class="goal-meta" data-en="Duration: 8 weeks.">Duur: 8 weken.</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="thp-experience" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">THP Experience</span>
+                  <span class="goal-meta" data-en="Duration: 5 weeks plus a bonus module.">Duur: 5 weken plus een bonusmodule.</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="coaching" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Coaching</span>
+                  <span class="goal-meta" data-en="Coming soon">Binnenkort</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="goal-pillar-set">
+            <legend>THP Lifestyle</legend>
+            <div class="goal-grid">
+              <label class="goal-card">
+                <input type="radio" name="goal" value="lifestyle" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Lifestyle</span>
+                  <span class="goal-meta" data-en="THP Daily, THP Quotes and THP Insights.">THP Daily, THP Quotes en THP Insights.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="goal-pillar-set">
+            <legend>THP Movement</legend>
+            <div class="goal-grid">
+              <label class="goal-card">
+                <input type="radio" name="goal" value="events-meetups" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name" data-en="Events and meetups">Events en meetups</span>
+                  <span class="goal-meta" data-en="Coming soon">Binnenkort</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="community" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Community</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="field-error" id="goal-error" data-error-for="goal"></p>
+        </fieldset>
         <label class="fl">
           <span data-en="Why do you want to join?">Waarom wil je meedoen?</span>
           <textarea id="motivation" name="motivation" required minlength="10" maxlength="2000" data-en-placeholder="Why do you want to join?" placeholder="Waarom wil je meedoen?"></textarea>
@@ -152,14 +210,20 @@
       <p class="slogan">Live the Moment. Embrace the Shock. Feel the Pulse.</p>
     </div>
     <div class="footer-col">
-      <p class="footer-label">Platform</p>
+      <p class="footer-label" data-en="Three pillars">Drie pijlers</p>
       <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="filosofie.html"><span data-en="Philosophy">Filosofie</span></a></li>
         <li><a href="academy.html">THP Academy</a></li>
         <li><a href="lifestyle.html">THP Lifestyle</a></li>
         <li><a href="movement.html">THP Movement</a></li>
+      </ul>
+      <p class="footer-label footer-label-next" data-en="Fashion line">Fashion-lijn</p>
+      <ul class="footer-links">
         <li><a href="apparel.html">THP Apparel</a></li>
+      </ul>
+      <p class="footer-label footer-label-next">Platform</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="filosofie.html"><span data-en="Philosophy">Filosofie</span></a></li>
         <li><a href="diensten.html"><span data-en="Offerings">Diensten</span></a></li>
       </ul>
     </div>
@@ -174,9 +238,9 @@
     </div>
   </div>
 </footer>
-<script src="config.js?v=13"></script>
-<script src="js/site.min.js?v=13" defer></script>
-<script src="js/lazy-supabase.min.js?v=13" defer></script>
-<script src="js/form.min.js?v=13" defer></script>
+<script src="config.js?v=15"></script>
+<script src="js/site.min.js?v=15" defer></script>
+<script src="js/lazy-supabase.min.js?v=15" defer></script>
+<script src="js/form.min.js?v=15" defer></script>
 </body>
 </html>

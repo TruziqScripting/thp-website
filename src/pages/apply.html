@@ -4,8 +4,8 @@ nav: apply
 scripts: form
 title_nl: Apply Now, Project THP
 title_en: Apply Now, Project THP
-desc_nl: Meld je aan bij Project THP. Apply Now voor Academy, Lifestyle, Movement en Apparel. Er is geen prijslijst.
-desc_en: Apply to Project THP. Apply Now for Academy, Lifestyle, Movement and Apparel. There is no price list.
+desc_nl: Meld je aan bij Project THP. Apply Now voor Academy, Lifestyle en Movement. Er is geen prijslijst.
+desc_en: Apply to Project THP. Apply Now for Academy, Lifestyle and Movement. There is no price list.
 ---
 <section class="section page-hero">
   <div class="wrap">
@@ -13,7 +13,7 @@ desc_en: Apply to Project THP. Apply Now for Academy, Lifestyle, Movement and Ap
       <p class="crumbs"><a href="index.html">Home</a>, Apply Now</p>
       <span class="eyebrow" data-en="Join">Aanmelden</span>
       <h1><span>Apply Now.</span><span data-en="Why you want to join.">Waarom je wilt meedoen.</span></h1>
-      <p class="prose" data-en="Apply for a program or a pillar of Project THP. There is no price list.">Meld je aan voor een programma of een pijler van Project THP. Er is geen prijslijst.</p>
+      <p class="prose" data-en="Apply for a program in Academy, Lifestyle or Movement. There is no price list.">Meld je aan voor een programma van Academy, Lifestyle of Movement. Er is geen prijslijst.</p>
     </div>
     <div class="form-panel">
       <div id="config-banner" class="form-note warn" role="status"></div>
@@ -55,22 +55,80 @@ desc_en: Apply to Project THP. Apply Now for Academy, Lifestyle, Movement and Ap
             <p class="field-error" data-error-for="city"></p>
           </label>
         </div>
-        <label class="fl">
-          <span data-en="What do you want to apply for?">Waar wil je je voor aanmelden?</span>
-          <select id="goal" name="goal" required>
-            <option value="" data-en="Choose">Kies</option>
-            <option value="intro-protocol">Intro Protocol, THP Academy</option>
-            <option value="the-pulse-within">The Pulse Within, THP Academy</option>
-            <option value="thp-experience">THP Experience, THP Academy</option>
-            <option value="coaching">Coaching</option>
-            <option value="lifestyle">THP Lifestyle</option>
-            <option value="events-meetups" data-en="Events and meetups, THP Movement">Events en meetups, THP Movement</option>
-            <option value="community">THP Community, THP Movement</option>
-            <option value="apparel">THP Apparel</option>
-            <option value="pulse">PULSE, THP Apparel</option>
-          </select>
-          <p class="field-error" data-error-for="goal"></p>
-        </label>
+        <fieldset class="goal-set">
+          <legend data-en="What do you want to apply for?">Waar wil je je voor aanmelden?</legend>
+          <fieldset class="goal-pillar-set">
+            <legend>THP Academy</legend>
+            <div class="goal-grid">
+              <label class="goal-card">
+                <input type="radio" name="goal" value="intro-protocol" required aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Intro Protocol</span>
+                  <span class="goal-meta" data-en="Duration: 3 days.">Duur: 3 dagen.</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="the-pulse-within" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">The Pulse Within</span>
+                  <span class="goal-meta" data-en="Duration: 8 weeks.">Duur: 8 weken.</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="thp-experience" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">THP Experience</span>
+                  <span class="goal-meta" data-en="Duration: 5 weeks plus a bonus module.">Duur: 5 weken plus een bonusmodule.</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="coaching" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Coaching</span>
+                  <span class="goal-meta" data-en="Coming soon">Binnenkort</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="goal-pillar-set">
+            <legend>THP Lifestyle</legend>
+            <div class="goal-grid">
+              <label class="goal-card">
+                <input type="radio" name="goal" value="lifestyle" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Lifestyle</span>
+                  <span class="goal-meta" data-en="THP Daily, THP Quotes and THP Insights.">THP Daily, THP Quotes en THP Insights.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="goal-pillar-set">
+            <legend>THP Movement</legend>
+            <div class="goal-grid">
+              <label class="goal-card">
+                <input type="radio" name="goal" value="events-meetups" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name" data-en="Events and meetups">Events en meetups</span>
+                  <span class="goal-meta" data-en="Coming soon">Binnenkort</span>
+                </span>
+              </label>
+              <label class="goal-card">
+                <input type="radio" name="goal" value="community" aria-describedby="goal-error">
+                <span class="goal-dot" aria-hidden="true"></span>
+                <span class="goal-copy">
+                  <span class="goal-name">Community</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="field-error" id="goal-error" data-error-for="goal"></p>
+        </fieldset>
         <label class="fl">
           <span data-en="Why do you want to join?">Waarom wil je meedoen?</span>
           <textarea id="motivation" name="motivation" required minlength="10" maxlength="2000" data-en-placeholder="Why do you want to join?" placeholder="Waarom wil je meedoen?"></textarea>

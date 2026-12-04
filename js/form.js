@@ -1,6 +1,6 @@
 (function () {
-  // Offering slugs stored in applications.goal. thp-experiences is only a
-  // legacy query alias for the Academy page slug thp-experience.
+  // Offering slugs stored in applications.goal. thp-experiences is only an
+  // older query alias for the Academy page slug thp-experience.
   var GOALS = [
     'intro-protocol',
     'the-pulse-within',
@@ -8,9 +8,7 @@
     'coaching',
     'lifestyle',
     'events-meetups',
-    'community',
-    'apparel',
-    'pulse'
+    'community'
   ];
   var GOAL_ALIAS = { 'thp-experiences': 'thp-experience' };
 
@@ -132,10 +130,16 @@
       var el = form.querySelector('[data-error-for="' + name + '"]');
       var input = form.elements[name];
       if (el) el.textContent = msg || '';
-      if (input && input.setAttribute) {
-        if (msg) input.setAttribute('aria-invalid', 'true');
-        else input.removeAttribute('aria-invalid');
+      var nodes = [];
+      if (input && typeof input.setAttribute === 'function') nodes = [input];
+      else if (input && typeof input.length === 'number') {
+        for (var i = 0; i < input.length; i++) nodes.push(input[i]);
       }
+      nodes.forEach(function (node) {
+        if (!node || typeof node.setAttribute !== 'function') return;
+        if (msg) node.setAttribute('aria-invalid', 'true');
+        else node.removeAttribute('aria-invalid');
+      });
     }
 
     function read() {
