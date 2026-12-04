@@ -16,13 +16,13 @@ De pagina's zijn statisch. `src/pages/` bevat de inhoud; `python3 scripts/render
 
 ## Pagina's
 
-- Home — slogan, purpose, mission, vision, filosofie, vier pijlers
+- Home — slogan, visie, fundament, drie pijlers, THP Apparel als fashion-lijn
 - Filosofie — Moment, Shock, Pulse, fundamentals, core values
 - THP Academy — courses, levels, tools
 - THP Lifestyle — THP Daily, THP Quotes, THP Insights
 - THP Movement — community, events, experiences
-- THP Apparel — fashion en PULSE
-- Diensten — aanbod uit de vier pijlers, zonder prijslijst
+- THP Apparel — fashion- en merchandise-lijn, PULSE is de collectie
+- Diensten — aanbod van Academy, Lifestyle en Movement, zonder prijslijst
 - Apply Now — aanmeldformulier (`apply.html`)
 
 Leden loggen in via https://truziqscripting.github.io/thp-members/

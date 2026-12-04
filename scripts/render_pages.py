@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "13"
+V = "14"
 MEMBERS = "https://truziqscripting.github.io/thp-members/"
 
 NAV = [
@@ -14,8 +14,8 @@ NAV = [
     ("academy", "academy.html", "Academy", "Academy"),
     ("lifestyle", "lifestyle.html", "Lifestyle", "Lifestyle"),
     ("movement", "movement.html", "Movement", "Movement"),
-    ("apparel", "apparel.html", "Apparel", "Apparel"),
     ("diensten", "diensten.html", "Diensten", "Offerings"),
+    ("apparel", "apparel.html", "Apparel", "Apparel"),
 ]
 
 
@@ -36,11 +36,15 @@ def nav_html(current: str) -> str:
     parts = []
     for key, href, nl, en in NAV:
         current_attr = ' aria-current="page"' if key == current else ""
-        if nl == en:
+        extra = ""
+        if key == "apparel":
+            extra = ' class="nav-fashion"'
+            label = 'Apparel<small data-en="Fashion line">Fashion-lijn</small>'
+        elif nl == en:
             label = nl
         else:
             label = f'<span data-en="{en}">{nl}</span>'
-        parts.append(f'    <a href="{href}" data-nav="{key}"{current_attr}>{label}</a>')
+        parts.append(f'    <a href="{href}" data-nav="{key}"{extra}{current_attr}>{label}</a>')
     parts.append(
         f'    <a class="nav-login" href="{MEMBERS}" rel="noopener noreferrer" data-en="Log in">Inloggen</a>'
     )
@@ -124,14 +128,20 @@ def render(meta: dict, body: str) -> str:
       <p class="slogan">Live the Moment. Embrace the Shock. Feel the Pulse.</p>
     </div>
     <div class="footer-col">
-      <p class="footer-label">Platform</p>
+      <p class="footer-label" data-en="Three pillars">Drie pijlers</p>
       <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="filosofie.html"><span data-en="Philosophy">Filosofie</span></a></li>
         <li><a href="academy.html">THP Academy</a></li>
         <li><a href="lifestyle.html">THP Lifestyle</a></li>
         <li><a href="movement.html">THP Movement</a></li>
+      </ul>
+      <p class="footer-label footer-label-next" data-en="Fashion line">Fashion-lijn</p>
+      <ul class="footer-links">
         <li><a href="apparel.html">THP Apparel</a></li>
+      </ul>
+      <p class="footer-label footer-label-next">Platform</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="filosofie.html"><span data-en="Philosophy">Filosofie</span></a></li>
         <li><a href="diensten.html"><span data-en="Offerings">Diensten</span></a></li>
       </ul>
     </div>

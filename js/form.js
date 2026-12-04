@@ -1,6 +1,6 @@
 (function () {
-  // Offering slugs stored in applications.goal. thp-experiences is only a
-  // legacy query alias for the Academy page slug thp-experience.
+  // Offering slugs stored in applications.goal. thp-experiences is only an
+  // older query alias for the Academy page slug thp-experience.
   var GOALS = [
     'intro-protocol',
     'the-pulse-within',
@@ -8,9 +8,7 @@
     'coaching',
     'lifestyle',
     'events-meetups',
-    'community',
-    'apparel',
-    'pulse'
+    'community'
   ];
   var GOAL_ALIAS = { 'thp-experiences': 'thp-experience' };
 
