@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "14"
+V = "15"
 MEMBERS = "https://truziqscripting.github.io/thp-members/"
 
 NAV = [

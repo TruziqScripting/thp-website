@@ -130,10 +130,16 @@
       var el = form.querySelector('[data-error-for="' + name + '"]');
       var input = form.elements[name];
       if (el) el.textContent = msg || '';
-      if (input && input.setAttribute) {
-        if (msg) input.setAttribute('aria-invalid', 'true');
-        else input.removeAttribute('aria-invalid');
+      var nodes = [];
+      if (input && typeof input.setAttribute === 'function') nodes = [input];
+      else if (input && typeof input.length === 'number') {
+        for (var i = 0; i < input.length; i++) nodes.push(input[i]);
       }
+      nodes.forEach(function (node) {
+        if (!node || typeof node.setAttribute !== 'function') return;
+        if (msg) node.setAttribute('aria-invalid', 'true');
+        else node.removeAttribute('aria-invalid');
+      });
     }
 
     function read() {
