@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "11"
+V = "12"
 MEMBERS = "https://truziqscripting.github.io/thp-members/"
 
 NAV = [
@@ -45,7 +45,7 @@ def nav_html(current: str) -> str:
         f'    <a class="nav-login" href="{MEMBERS}" rel="noopener noreferrer" data-en="Log in">Inloggen</a>'
     )
     parts.append(
-        f'    <a class="nav-join" href="{MEMBERS}" rel="noopener noreferrer" data-en="Become a member">Word lid</a>'
+        '    <a class="nav-apply" href="apply.html">Apply Now</a>'
     )
     return "\n".join(parts)
 
@@ -102,7 +102,7 @@ def render(meta: dict, body: str) -> str:
     </nav>
     <div class="top-actions">
       <a class="text-link desk-only" href="{MEMBERS}" rel="noopener noreferrer" data-en="Log in">Inloggen</a>
-      <a class="btn btn-primary desk-only" href="{MEMBERS}" rel="noopener noreferrer" data-en="Become a member">Word lid</a>
+      <a class="btn btn-primary top-apply" href="apply.html">Apply Now</a>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-pressed="false" aria-label="NL / EN. Switch to English">
         <span class="lang-nl">NL</span>
         <span class="lang-sep" aria-hidden="true">/</span>
@@ -139,9 +139,9 @@ def render(meta: dict, body: str) -> str:
       <p class="footer-label" data-en="Members">Leden</p>
       <ul class="footer-links">
         <li><a href="{MEMBERS}" rel="noopener noreferrer" data-en="Log in">Inloggen</a></li>
-        <li><a href="{MEMBERS}" rel="noopener noreferrer" data-en="Become a member">Word lid</a></li>
+        <li><a href="apply.html">Apply Now</a></li>
         <li><a href="https://www.instagram.com/projectthp/" rel="noopener noreferrer">Instagram @projectthp</a></li>
-        <li><span data-en="Contact">Contact</span>: <span data-contact-slot data-en="on request">op aanvraag</span></li>
+        <li><span data-en="Contact">Contact</span>: <span data-contact-slot><a href="apply.html">Apply Now</a></span></li>
       </ul>
     </div>
   </div>

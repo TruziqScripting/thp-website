@@ -1,6 +1,7 @@
 (function () {
-  // Live check constraint on service_requests.service. Do not send thp-experiences.
-  var SERVICES = [
+  // Offering slugs stored in applications.goal. thp-experiences is only a
+  // legacy query alias for the Academy page slug thp-experience.
+  var GOALS = [
     'intro-protocol',
     'the-pulse-within',
     'thp-experience',
@@ -11,6 +12,7 @@
     'apparel',
     'pulse'
   ];
+  var GOAL_ALIAS = { 'thp-experiences': 'thp-experience' };
 
   function t(nl, en) {
     return document.documentElement.lang === 'en' ? en : nl;
@@ -46,8 +48,8 @@
 
   function notConfiguredText() {
     return t(
-      'Het aanvraagformulier is nog niet gekoppeld. Vul in config.js de Supabase project-URL en de publieke anon key in. Tot die tijd wordt er niets opgeslagen.',
-      'The request form is not connected yet. Add the Supabase project URL and the public anon key in config.js. Nothing is stored until then.'
+      'Het aanmeldformulier is nog niet gekoppeld. Vul in config.js de Supabase project-URL en de publieke anon key in. Tot die tijd wordt er niets opgeslagen.',
+      'The application form is not connected yet. Add the Supabase project URL and the public anon key in config.js. Nothing is stored until then.'
     );
   }
 
@@ -68,36 +70,49 @@
     }
   }
 
+  function goalFromQuery(value) {
+    if (GOALS.indexOf(value) !== -1) return value;
+    return GOAL_ALIAS[value] || '';
+  }
+
+  function sourceFromQuery(value) {
+    if (GOALS.indexOf(value) !== -1 || GOAL_ALIAS[value]) {
+      var source = 'website:' + value;
+      if (source.length <= 40) return source;
+    }
+    return 'website';
+  }
+
   function mailtoFor(data) {
     var email = contactEmail();
     if (!email) return '';
-    var subject = 'THP aanvraag: ' + data.service;
+    var subject = 'THP Apply Now: ' + data.goal;
     var body = [
-      'Naam: ' + data.name,
+      'Naam: ' + data.full_name,
       'E-mail: ' + data.email,
-      'Dienst: ' + data.service,
-      'Voorkeursdatum: ' + (data.preferred_date || 'geen'),
+      'Instagram: ' + (data.instagram || ''),
+      'Telefoon: ' + (data.phone || ''),
+      'Leeftijd: ' + (data.age == null ? '' : data.age),
+      'Stad: ' + (data.city || ''),
+      'Aanmelding: ' + data.goal,
+      'Bron: ' + data.source,
       '',
-      data.message
+      data.motivation
     ].join('\n');
     return 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var form = document.getElementById('request-form');
+    var form = document.getElementById('apply-form');
     if (!form) return;
     var note = document.getElementById('form-note');
     var banner = document.getElementById('config-banner');
     var params = new URLSearchParams(location.search);
-    var pre = params.get('service') || params.get('dienst') || '';
-    if (SERVICES.indexOf(pre) !== -1 && form.elements.service) form.elements.service.value = pre;
-
-    var dateInput = form.elements.preferred_date;
-    if (dateInput) {
-      var now = new Date();
-      var iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-      dateInput.min = iso;
-    }
+    var queryService = params.get('service') || params.get('dienst') || '';
+    var pre = goalFromQuery(queryService);
+    var sourceValue = sourceFromQuery(queryService);
+    if (pre && form.elements.goal) form.elements.goal.value = pre;
+    if (form.elements.source) form.elements.source.value = sourceValue;
 
     function renderBanner() {
       if (!banner) return;
@@ -123,85 +138,140 @@
       }
     }
 
+    function read() {
+      var ageRaw = (form.elements.age.value || '').trim();
+      var age = null;
+      if (ageRaw) {
+        if (/^\d{1,2}$/.test(ageRaw)) age = Number(ageRaw);
+        else age = NaN;
+      }
+      return {
+        full_name: form.elements.full_name.value.trim(),
+        email: form.elements.email.value.trim(),
+        instagram: form.elements.instagram.value.trim(),
+        phone: form.elements.phone.value.trim(),
+        age: age,
+        ageRaw: ageRaw,
+        city: form.elements.city.value.trim(),
+        goal: form.elements.goal.value,
+        motivation: form.elements.motivation.value.trim(),
+        consent: !!(form.elements.consent && form.elements.consent.checked),
+        source: sourceValue,
+        company: form.elements.company ? form.elements.company.value : ''
+      };
+    }
+
     function validate(data) {
       var ok = true;
-      ['name', 'email', 'service', 'preferred_date', 'message'].forEach(function (n) { fieldError(n, ''); });
-      var name = data.name.trim();
-      if (name.length < 1 || name.length > 120) {
-        fieldError('name', t('Vul je naam in (maximaal 120 tekens).', 'Enter your name (120 characters maximum).'));
+      ['full_name', 'email', 'instagram', 'phone', 'age', 'city', 'goal', 'motivation', 'consent'].forEach(function (n) {
+        fieldError(n, '');
+      });
+      if (data.full_name.length < 2 || data.full_name.length > 120) {
+        fieldError('full_name', t('Vul je volledige naam in (2 tot 120 tekens).', 'Enter your full name (2 to 120 characters).'));
         ok = false;
       }
-      var email = data.email.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email) || data.email.length > 200) {
         fieldError('email', t('Vul een geldig e-mailadres in.', 'Enter a valid email address.'));
         ok = false;
       }
-      if (SERVICES.indexOf(data.service) === -1) {
-        fieldError('service', t('Kies een dienst.', 'Choose a service.'));
+      if (data.instagram.length > 60) {
+        fieldError('instagram', t('Instagram mag maximaal 60 tekens zijn.', 'Instagram can be at most 60 characters.'));
         ok = false;
       }
-      if (data.preferred_date) {
-        var today = new Date();
-        var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(data.preferred_date) || data.preferred_date < iso) {
-          fieldError('preferred_date', t('Kies vandaag of een latere datum, of laat het veld leeg.', 'Choose today or a later date, or leave the field empty.'));
-          ok = false;
-        }
+      if (data.phone.length > 40) {
+        fieldError('phone', t('Telefoon mag maximaal 40 tekens zijn.', 'Phone can be at most 40 characters.'));
+        ok = false;
       }
-      var message = data.message.trim();
-      if (message.length < 1 || message.length > 4000) {
-        fieldError('message', t('Schrijf een bericht (maximaal 4000 tekens).', 'Write a message (4000 characters maximum).'));
+      if (data.ageRaw && (typeof data.age !== 'number' || !isFinite(data.age) || data.age < 12 || data.age > 99)) {
+        fieldError('age', t('Leeftijd is een geheel getal van 12 tot 99, of laat het veld leeg.', 'Age is a whole number from 12 to 99, or leave the field empty.'));
+        ok = false;
+      }
+      if (data.city.length > 80) {
+        fieldError('city', t('Stad mag maximaal 80 tekens zijn.', 'City can be at most 80 characters.'));
+        ok = false;
+      }
+      if (GOALS.indexOf(data.goal) === -1) {
+        fieldError('goal', t('Kies waar je je voor aanmeldt.', 'Choose what you are applying for.'));
+        ok = false;
+      }
+      if (data.motivation.length < 10 || data.motivation.length > 2000) {
+        fieldError('motivation', t('Schrijf waarom je wilt meedoen (minimaal 10 en maximaal 2000 tekens).', 'Write why you want to join (at least 10 and at most 2000 characters).'));
+        ok = false;
+      }
+      if (!data.consent) {
+        fieldError('consent', t('Vink aan dat Project THP je gegevens mag gebruiken om je aanmelding te beoordelen.', 'Confirm that Project THP may use your details to review your application.'));
         ok = false;
       }
       if ((data.company || '').trim()) {
-        fieldError('message', t('De aanvraag kon niet worden verstuurd.', 'The request could not be sent.'));
+        fieldError('motivation', t('De aanmelding kon niet worden verstuurd.', 'The application could not be sent.'));
         ok = false;
       }
       return ok;
     }
 
+    function payloadFrom(data) {
+      var payload = {
+        full_name: data.full_name,
+        email: data.email,
+        motivation: data.motivation,
+        consent: true,
+        goal: data.goal,
+        source: data.source
+      };
+      if (data.phone) payload.phone = data.phone;
+      if (data.instagram) payload.instagram = data.instagram;
+      if (data.city) payload.city = data.city;
+      if (typeof data.age === 'number' && isFinite(data.age)) payload.age = data.age;
+      return payload;
+    }
+
+    var lastNote = null;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = {
-        name: form.elements.name.value,
-        email: form.elements.email.value,
-        service: form.elements.service.value,
-        preferred_date: form.elements.preferred_date.value,
-        message: form.elements.message.value,
-        company: form.elements.company ? form.elements.company.value : ''
-      };
+      var data = read();
       if (!validate(data)) {
-        fillNote(note, 'err', t('Controleer de gemarkeerde velden.', 'Check the highlighted fields.'), '');
+        var check = {
+          kind: 'err',
+          nl: 'Controleer de gemarkeerde velden.',
+          en: 'Check the highlighted fields.',
+          mailto: false
+        };
+        lastNote = check;
+        fillNote(note, 'err', t(check.nl, check.en), '');
         var bad = form.querySelector('[aria-invalid="true"]');
-        if (bad) bad.focus();
+        if (bad && bad.focus) bad.focus();
         return;
       }
-      var locale = document.documentElement.lang === 'en' ? 'en' : 'nl';
-      var payload = {
-        name: data.name.trim(),
-        email: data.email.trim(),
-        service: data.service,
-        preferred_date: data.preferred_date || null,
-        message: data.message.trim(),
-        locale: locale
-      };
-      if (payload.name.length < 1 || payload.name.length > 120 ||
-          payload.message.length < 1 || payload.message.length > 4000 ||
-          (locale !== 'nl' && locale !== 'en') ||
-          SERVICES.indexOf(payload.service) === -1) {
+      var payload = payloadFrom(data);
+      if (payload.full_name.length < 2 || payload.full_name.length > 120 ||
+          payload.motivation.length < 10 || payload.motivation.length > 2000 ||
+          payload.consent !== true ||
+          payload.source.length > 40 ||
+          GOALS.indexOf(payload.goal) === -1) {
         fillNote(note, 'err', t('Controleer de gemarkeerde velden.', 'Check the highlighted fields.'), '');
         return;
       }
       var mail = mailtoFor(payload);
       if (!supabaseReady()) {
-        var tail = mail
-          ? ' ' + t('Je kunt de aanvraag ook mailen.', 'You can also email the request.')
-          : ' ' + t('Er is ook nog geen contactadres ingesteld.', 'No contact address is configured either.');
-        fillNote(note, 'warn', notConfiguredText() + tail, mail);
+        var tailNl = mail
+          ? ' Je kunt de aanmelding ook mailen.'
+          : ' Er is ook nog geen contactadres ingesteld.';
+        var tailEn = mail
+          ? ' You can also email the application.'
+          : ' No contact address is configured either.';
+        lastNote = { kind: 'warn', nl: notConfiguredStore().nl + tailNl, en: notConfiguredStore().en + tailEn, mailto: !!mail };
+        fillNote(note, 'warn', t(lastNote.nl, lastNote.en), mail);
         return;
       }
       if (typeof window.thpLoadSupabase !== 'function') {
-        fillNote(note, 'err', t('De Supabase-client kon niet laden.', 'The Supabase client could not load.'), mail);
+        lastNote = {
+          kind: 'err',
+          nl: 'De Supabase-client kon niet laden.',
+          en: 'The Supabase client could not load.',
+          mailto: !!mail
+        };
+        fillNote(note, 'err', t(lastNote.nl, lastNote.en), mail);
         return;
       }
       var btn = form.querySelector('[type="submit"]');
@@ -209,46 +279,54 @@
       window.thpLoadSupabase().then(function () {
         return window.supabase.createClient(String(cfg().supabaseUrl).trim(), String(cfg().supabaseKey).trim(), {
           auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-        }).from('service_requests').insert(payload).setHeader('Prefer', 'return=minimal');
+        }).from('applications').insert(payload).setHeader('Prefer', 'return=minimal');
       }).then(function (result) {
         btn.disabled = false;
         if (result && result.error) {
-          fillNote(note, 'err', t('Opslaan is niet gelukt. Probeer het later opnieuw.', 'Saving did not work. Try again later.'), mail);
+          lastNote = {
+            kind: 'err',
+            nl: 'Opslaan is niet gelukt. Probeer het later opnieuw.',
+            en: 'Saving did not work. Try again later.',
+            mailto: !!mail
+          };
+          fillNote(note, 'err', t(lastNote.nl, lastNote.en), mail);
           return;
         }
         form.reset();
-        if (dateInput) dateInput.min = dateInput.min;
-        fillNote(note, 'ok', t(
-          'Je aanvraag is verstuurd. Deze site stuurt geen automatische e-mailbevestiging; dat staat niet in de projectdocumentatie.',
-          'Your request has been sent. This site does not send an automatic email confirmation; that is not in the project documents.'
-        ), '');
+        if (pre && form.elements.goal) form.elements.goal.value = pre;
+        if (form.elements.source) form.elements.source.value = sourceValue;
+        lastNote = {
+          kind: 'ok',
+          nl: 'Je aanmelding is verstuurd. Deze site stuurt geen automatische e-mailbevestiging.',
+          en: 'Your application has been sent. This site does not send an automatic email confirmation.',
+          mailto: false
+        };
+        fillNote(note, 'ok', t(lastNote.nl, lastNote.en), '');
       }, function () {
         btn.disabled = false;
-        fillNote(note, 'err', t('Opslaan is niet gelukt. Probeer het later opnieuw.', 'Saving did not work. Try again later.'), mail);
+        lastNote = {
+          kind: 'err',
+          nl: 'Opslaan is niet gelukt. Probeer het later opnieuw.',
+          en: 'Saving did not work. Try again later.',
+          mailto: !!mail
+        };
+        fillNote(note, 'err', t(lastNote.nl, lastNote.en), mail);
       });
     });
 
-    var lastNote = null;
-    var originalFill = fillNote;
-    fillNote = function (el, kind, text, mailto) {
-      if (el === note) lastNote = { kind: kind, text: text, mailto: mailto, replay: true };
-      originalFill(el, kind, text, mailto);
-    };
+    function notConfiguredStore() {
+      return {
+        nl: 'Het aanmeldformulier is nog niet gekoppeld. Vul in config.js de Supabase project-URL en de publieke anon key in. Tot die tijd wordt er niets opgeslagen.',
+        en: 'The application form is not connected yet. Add the Supabase project URL and the public anon key in config.js. Nothing is stored until then.'
+      };
+    }
+
     document.addEventListener('thp-lang', function () {
       renderBanner();
       if (!lastNote) return;
-      var mail = lastNote.mailto ? mailtoFor({
-        name: form.elements.name.value.trim(),
-        email: form.elements.email.value.trim(),
-        service: form.elements.service.value,
-        preferred_date: form.elements.preferred_date.value,
-        message: form.elements.message.value.trim()
-      }) : '';
-      if (lastNote.kind === 'warn' && !supabaseReady()) {
-        originalFill(note, 'warn', notConfiguredText() + (mail
-          ? ' ' + t('Je kunt de aanvraag ook mailen.', 'You can also email the request.')
-          : ' ' + t('Er is ook nog geen contactadres ingesteld.', 'No contact address is configured either.')), mail);
-      }
+      var data = read();
+      var mail = lastNote.mailto ? mailtoFor(payloadFrom(data)) : '';
+      fillNote(note, lastNote.kind, t(lastNote.nl, lastNote.en), mail);
     });
   });
 })();

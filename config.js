@@ -2,7 +2,7 @@
    data wordt beperkt met RLS. Zet hier NOOIT een service-role of secret key.
 
    supabaseUrl   Supabase-project thp-command-center
-   supabaseKey   publishable key (sb_publishable_…); anon mag alleen INSERT op service_requests
+   supabaseKey   publishable key (sb_publishable_…); anon mag alleen INSERT op applications
    contactEmail  optioneel, voor de mailto-fallback als Supabase niet bereikbaar is
 */
 window.THP_CONFIG = {

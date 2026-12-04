@@ -22,9 +22,12 @@ De pagina's zijn statisch. `src/pages/` bevat de inhoud; `python3 scripts/render
 - THP Lifestyle — THP Daily, THP Quotes, THP Insights
 - THP Movement — community, events, experiences
 - THP Apparel — fashion en PULSE
-- Diensten — aanbod en aanvraagformulier
+- Diensten — aanbod uit de vier pijlers, zonder prijslijst
+- Apply Now — aanmeldformulier (`apply.html`)
 
 Leden loggen in via https://truziqscripting.github.io/thp-members/
+
+Nieuwe mensen melden zich aan via Apply Now. Die pagina schrijft naar de live tabel `public.applications` in het Supabase-project uit `config.js`. `anon` mag alleen INSERT op `full_name`, `email`, `motivation`, `consent` en de optionele velden `phone`, `instagram`, `age`, `city`, `goal` en `source`. Er is geen SELECT voor `anon`. De insert gebruikt `return=minimal` en stuurt geen `status`, `reviewed_by`, `reviewed_at` of `admin_notes`. Voor die tabel staat geen migratie in deze repo.
 
 ## Schermen van het ledenplatform
 
@@ -42,15 +45,13 @@ Laat de waarden leeg tot je ze invult. Een lege config toont een melding en slaa
 
 Zet nooit een service-role of secret key in dit bestand.
 
-Het ledenplatform gebruikt al een Supabase-project. Alleen als deze site op hetzelfde project moet schrijven, kun je URL en publishable key daaruit overnemen. Doe dat pas nadat de migratie hieronder op dat project is toegepast.
+Het ledenplatform gebruikt al een Supabase-project. De URL en publishable key in `config.js` horen bij dat project. Apply Now schrijft daar naar `public.applications`.
 
-## Migratie
+## Oudere service_requests-migraties
 
-Bestand: `supabase/migrations/20261130195000_create_service_requests.sql`
+De bestanden onder `supabase/migrations/` beschrijven `public.service_requests`. De publieke site schrijft daar niet meer naartoe. Die bestanden blijven ongewijzigd in de repo en zijn niet het schema van Apply Now.
 
-Dit bestand is niet uitgevoerd. Pas het zelf toe in de SQL-editor van het Supabase-project, of met `supabase db push`.
-
-De tabel `public.service_requests` krijgt RLS. `anon` mag alleen INSERT. `anon` heeft geen SELECT. Als `private.is_admin()` al bestaat, mogen ingelogde admins lezen via die helper. Anders wordt `public.is_admin()` gebruikt als die bestaat (zoals in het ledenplatform). Bestaat geen van beide, dan maakt de migratie geen lees-policy en kun je die later toevoegen:
+`20261130195000_create_service_requests.sql` zet RLS op `public.service_requests`. `anon` mag daar alleen INSERT. `anon` heeft geen SELECT. Als `private.is_admin()` al bestaat, mogen ingelogde admins lezen via die helper. Anders wordt `public.is_admin()` gebruikt als die bestaat (zoals in het ledenplatform). Bestaat geen van beide, dan maakt de migratie geen lees-policy en kun je die later toevoegen:
 
 ```sql
 create policy service_requests_admin_read
