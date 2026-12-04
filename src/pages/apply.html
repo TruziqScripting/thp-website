@@ -57,76 +57,41 @@ desc_en: Apply to Project THP. Apply Now for Academy, Lifestyle and Movement. Th
         </div>
         <fieldset class="goal-set">
           <legend data-en="What do you want to apply for?">Waar wil je je voor aanmelden?</legend>
-          <fieldset class="goal-pillar-set">
-            <legend>THP Academy</legend>
-            <div class="goal-grid">
-              <label class="goal-card">
-                <input type="radio" name="goal" value="intro-protocol" required aria-describedby="goal-error">
-                <span class="goal-dot" aria-hidden="true"></span>
-                <span class="goal-copy">
-                  <span class="goal-name">Intro Protocol</span>
-                  <span class="goal-meta" data-en="Duration: 3 days.">Duur: 3 dagen.</span>
-                </span>
-              </label>
-              <label class="goal-card">
-                <input type="radio" name="goal" value="the-pulse-within" aria-describedby="goal-error">
-                <span class="goal-dot" aria-hidden="true"></span>
-                <span class="goal-copy">
-                  <span class="goal-name">The Pulse Within</span>
-                  <span class="goal-meta" data-en="Duration: 8 weeks.">Duur: 8 weken.</span>
-                </span>
-              </label>
-              <label class="goal-card">
-                <input type="radio" name="goal" value="thp-experience" aria-describedby="goal-error">
-                <span class="goal-dot" aria-hidden="true"></span>
-                <span class="goal-copy">
-                  <span class="goal-name">THP Experience</span>
-                  <span class="goal-meta" data-en="Duration: 5 weeks plus a bonus module.">Duur: 5 weken plus een bonusmodule.</span>
-                </span>
-              </label>
-              <label class="goal-card">
-                <input type="radio" name="goal" value="coaching" aria-describedby="goal-error">
-                <span class="goal-dot" aria-hidden="true"></span>
-                <span class="goal-copy">
-                  <span class="goal-name">Coaching</span>
-                  <span class="goal-meta" data-en="Coming soon">Binnenkort</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-          <fieldset class="goal-pillar-set">
-            <legend>THP Lifestyle</legend>
-            <div class="goal-grid">
-              <label class="goal-card">
-                <input type="radio" name="goal" value="lifestyle" aria-describedby="goal-error">
-                <span class="goal-dot" aria-hidden="true"></span>
-                <span class="goal-copy">
-                  <span class="goal-name">Lifestyle</span>
-                  <span class="goal-meta" data-en="THP Daily, THP Quotes and THP Insights.">THP Daily, THP Quotes en THP Insights.</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-          <fieldset class="goal-pillar-set">
-            <legend>THP Movement</legend>
-            <div class="goal-grid">
-              <label class="goal-card">
-                <input type="radio" name="goal" value="events-meetups" aria-describedby="goal-error">
-                <span class="goal-dot" aria-hidden="true"></span>
-                <span class="goal-copy">
-                  <span class="goal-name" data-en="Events and meetups">Events en meetups</span>
-                  <span class="goal-meta" data-en="Coming soon">Binnenkort</span>
-                </span>
-              </label>
-              <label class="goal-card">
-                <input type="radio" name="goal" value="community" aria-describedby="goal-error">
-                <span class="goal-dot" aria-hidden="true"></span>
-                <span class="goal-copy">
-                  <span class="goal-name">Community</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
+          <div class="goal-grid">
+            <label class="goal-card">
+              <input type="radio" name="goal" value="academy" required aria-describedby="goal-error">
+              <span class="goal-dot" aria-hidden="true"></span>
+              <span class="goal-copy">
+                <span class="goal-name">THP Academy</span>
+                <span class="goal-meta" data-en="Intro Protocol, The Pulse Within and THP Experience.">Intro Protocol, The Pulse Within en THP Experience.</span>
+              </span>
+            </label>
+            <label class="goal-card">
+              <input type="radio" name="goal" value="lifestyle" aria-describedby="goal-error">
+              <span class="goal-dot" aria-hidden="true"></span>
+              <span class="goal-copy">
+                <span class="goal-name">THP Lifestyle</span>
+                <span class="goal-meta" data-en="THP Daily, THP Quotes and THP Insights.">THP Daily, THP Quotes en THP Insights.</span>
+              </span>
+            </label>
+            <label class="goal-card">
+              <input type="radio" name="goal" value="movement" aria-describedby="goal-error">
+              <span class="goal-dot" aria-hidden="true"></span>
+              <span class="goal-copy">
+                <span class="goal-name">THP Movement</span>
+                <span class="goal-meta" data-en="Events, meetups and community.">Events, meetups en community.</span>
+              </span>
+            </label>
+            <label class="goal-card">
+              <input type="radio" name="goal" value="coaching" aria-describedby="goal-error">
+              <span class="goal-dot" aria-hidden="true"></span>
+              <span class="goal-copy">
+                <span class="goal-name">Coaching</span>
+                <span class="goal-meta" data-en="Personal guidance">Persoonlijke begeleiding</span>
+                <span class="goal-meta" data-en="Coming soon">Binnenkort</span>
+              </span>
+            </label>
+          </div>
           <p class="field-error" id="goal-error" data-error-for="goal"></p>
         </fieldset>
         <label class="fl">
