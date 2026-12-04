@@ -75,8 +75,8 @@ h1,h2,h3{overflow-wrap:normal}
   padding-right:var(--pad-r);
 }
 .logo{display:inline-block;background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
-.mark{--src:url(assets/brand/thp-mark.svg?v=11);width:34px;height:16px}
-.word-h{--src:url(assets/brand/thp-wordmark-horizontal.svg?v=11);width:168px;height:9px}
+.mark{--src:url(assets/brand/thp-mark.svg?v=12);width:34px;height:16px}
+.word-h{--src:url(assets/brand/thp-wordmark-horizontal.svg?v=12);width:168px;height:9px}
 
 .topbar{
   position:sticky;top:0;z-index:40;
@@ -156,7 +156,7 @@ html[lang="en"] .lang-nl{color:var(--muted);font-weight:500}
   margin-top:auto;
   font-family:var(--body);font-size:16px;font-weight:550;letter-spacing:0;color:var(--sec);
 }
-.site-nav a.nav-join{
+.site-nav a.nav-apply{
   margin-top:8px;justify-content:center;
   min-height:52px;border-radius:999px;
   background:#fff;color:#000;
@@ -169,6 +169,7 @@ html[lang="en"] .lang-nl{color:var(--muted);font-weight:500}
   .text-link,.desk-only{display:inline-flex}
   .top-actions{margin-left:0;gap:4px}
   .top-actions .btn{min-height:44px;height:44px;padding:0 16px;font-size:14px}
+  .top-actions .top-apply{padding:0 16px;margin-right:0}
   .site-nav{
     position:static;inset:auto;z-index:auto;
     flex-direction:row;align-items:center;justify-content:center;
@@ -181,7 +182,7 @@ html[lang="en"] .lang-nl{color:var(--muted);font-weight:500}
     color:#D2D2D7;white-space:nowrap;
   }
   .site-nav a[aria-current="page"]{color:#fff}
-  .site-nav a.nav-login,.site-nav a.nav-join{display:none}
+  .site-nav a.nav-login,.site-nav a.nav-apply{display:none}
 }
 
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-0.034em;line-height:1.02;text-wrap:balance;margin:0;color:#fff}
@@ -443,6 +444,10 @@ h3,.card h3{font-size:clamp(18px,1.6vw,22px);line-height:1.2;letter-spacing:-0.0
   text-decoration:none;border:1px solid transparent;white-space:normal;
 }
 .btn-primary{background:#fff;color:#000;border-color:#fff}
+.top-actions .top-apply{
+  min-height:44px;height:44px;padding:0 12px;margin-right:2px;
+  font-size:14px;white-space:nowrap;
+}
 .btn-ghost,.btn-outline{background:transparent;color:#fff;border-color:var(--line-strong)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .soon{
@@ -480,6 +485,14 @@ h3,.card h3{font-size:clamp(18px,1.6vw,22px);line-height:1.2;letter-spacing:-0.0
   width:100%;max-width:100%;border:1px solid rgba(255,255,255,0.14);border-radius:14px;
   background:#000;color:#fff;min-height:48px;padding:12px 14px;font-size:16px;line-height:1.4;
 }
+.consent{flex-direction:row;align-items:flex-start;gap:12px;min-height:48px;cursor:pointer}
+.consent input[type="checkbox"]{
+  appearance:auto;
+  width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;flex:none;
+  accent-color:#fff;border:1px solid rgba(255,255,255,0.24);border-radius:8px;background:#000;
+}
+.consent-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:10px}
+.consent-copy > span{font-size:16px;font-weight:500;line-height:1.45;color:#fff}
 .fl textarea{min-height:140px;resize:vertical}
 .fl input::placeholder,.fl textarea::placeholder{color:var(--muted)}
 .fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}

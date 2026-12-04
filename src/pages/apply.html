@@ -1,0 +1,94 @@
+---
+file: apply.html
+nav: apply
+scripts: form
+title_nl: Apply Now, Project THP
+title_en: Apply Now, Project THP
+desc_nl: Meld je aan bij Project THP. Apply Now voor Academy, Lifestyle, Movement en Apparel. Er is geen prijslijst.
+desc_en: Apply to Project THP. Apply Now for Academy, Lifestyle, Movement and Apparel. There is no price list.
+---
+<section class="section page-hero">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="crumbs"><a href="index.html">Home</a>, Apply Now</p>
+      <span class="eyebrow" data-en="Join">Aanmelden</span>
+      <h1><span>Apply Now.</span><span data-en="Why you want to join.">Waarom je wilt meedoen.</span></h1>
+      <p class="prose" data-en="Apply for a program or a pillar of Project THP. There is no price list.">Meld je aan voor een programma of een pijler van Project THP. Er is geen prijslijst.</p>
+    </div>
+    <div class="form-panel">
+      <div id="config-banner" class="form-note warn" role="status"></div>
+      <div id="form-note" role="status" aria-live="polite"></div>
+      <form id="apply-form" class="form" novalidate>
+        <div class="fields two">
+          <label class="fl">
+            <span data-en="Full name">Volledige naam</span>
+            <input id="full_name" name="full_name" type="text" autocomplete="name" required maxlength="120">
+            <p class="field-error" data-error-for="full_name"></p>
+          </label>
+          <label class="fl">
+            <span>E-mail</span>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+            <p class="field-error" data-error-for="email"></p>
+          </label>
+        </div>
+        <div class="fields two">
+          <label class="fl">
+            <span data-en="Instagram (optional)">Instagram (optioneel)</span>
+            <input id="instagram" name="instagram" type="text" autocomplete="username" maxlength="60" placeholder="@" inputmode="text">
+            <p class="field-error" data-error-for="instagram"></p>
+          </label>
+          <label class="fl">
+            <span data-en="Phone (optional)">Telefoon (optioneel)</span>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+            <p class="field-error" data-error-for="phone"></p>
+          </label>
+        </div>
+        <div class="fields two">
+          <label class="fl">
+            <span data-en="Age (optional)">Leeftijd (optioneel)</span>
+            <input id="age" name="age" type="number" inputmode="numeric" min="12" max="99" step="1">
+            <p class="field-error" data-error-for="age"></p>
+          </label>
+          <label class="fl">
+            <span data-en="City (optional)">Stad (optioneel)</span>
+            <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="80">
+            <p class="field-error" data-error-for="city"></p>
+          </label>
+        </div>
+        <label class="fl">
+          <span data-en="What do you want to apply for?">Waar wil je je voor aanmelden?</span>
+          <select id="goal" name="goal" required>
+            <option value="" data-en="Choose">Kies</option>
+            <option value="intro-protocol">Intro Protocol, THP Academy</option>
+            <option value="the-pulse-within">The Pulse Within, THP Academy</option>
+            <option value="thp-experience">THP Experience, THP Academy</option>
+            <option value="coaching">Coaching</option>
+            <option value="lifestyle">THP Lifestyle</option>
+            <option value="events-meetups" data-en="Events and meetups, THP Movement">Events en meetups, THP Movement</option>
+            <option value="community">THP Community, THP Movement</option>
+            <option value="apparel">THP Apparel</option>
+            <option value="pulse">PULSE, THP Apparel</option>
+          </select>
+          <p class="field-error" data-error-for="goal"></p>
+        </label>
+        <label class="fl">
+          <span data-en="Why do you want to join?">Waarom wil je meedoen?</span>
+          <textarea id="motivation" name="motivation" required minlength="10" maxlength="2000" data-en-placeholder="Why do you want to join?" placeholder="Waarom wil je meedoen?"></textarea>
+          <p class="field-error" data-error-for="motivation"></p>
+        </label>
+        <input type="hidden" name="source" value="website">
+        <label class="fl consent">
+          <input id="consent" name="consent" type="checkbox" value="true" required>
+          <span class="consent-copy">
+            <span data-en="I agree that Project THP may use my details to review my application.">Ik ga akkoord dat Project THP mijn gegevens gebruikt om mijn aanmelding te beoordelen.</span>
+            <p class="field-error" data-error-for="consent"></p>
+          </span>
+        </label>
+        <div class="hp" aria-hidden="true">
+          <label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Apply Now</button>
+      </form>
+    </div>
+  </div>
+</section>
