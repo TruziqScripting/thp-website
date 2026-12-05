@@ -22,7 +22,23 @@ scripts: shop
       <button type="button" class="shop-filter" data-filter="pulse" aria-pressed="false">PULSE</button>
     </div>
     <p class="sr-only" id="shop-live" aria-live="polite"></p>
-    <div class="collection shop-grid" id="shop-grid"></div>
+    <div class="collection shop-grid" id="shop-grid">
+      <a class="garment-card shop-card" href="#oversized-hoodie">
+        <div class="garment-art" data-garment="hoodie">
+          <img class="shop-photo" src="assets/img/shop/apparel/hoodie.webp?v=21" width="1000" height="1000" alt="" decoding="sync" fetchpriority="high">
+        </div>
+        <div class="garment-meta">
+          <div class="shop-card-copy">
+            <p class="shop-collection">THP Apparel</p>
+            <h2>Oversized Hoodie</h2>
+          </div>
+          <div class="shop-flags">
+            <span class="soon soon-example" data-en="Example">Voorbeeld</span>
+            <span class="soon" data-en="Coming soon">Binnenkort</span>
+          </div>
+        </div>
+      </a>
+    </div>
     <p class="prose shop-note" id="shop-empty" hidden data-en="Nothing in this collection yet.">Nog niets in deze collectie.</p>
     <div class="shop-note" id="shop-error" hidden>
       <p class="prose" data-en="The showcase could not be loaded.">De vitrine kon niet laden.</p>

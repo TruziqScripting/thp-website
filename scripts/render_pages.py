@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "20"
+V = "21"
 MEMBERS = "https://truziqscripting.github.io/thp-members/"
 
 NAV = [
@@ -33,6 +33,20 @@ def parse(text: str):
         key, value = line.split(":", 1)
         meta[key.strip()] = value.strip()
     return meta, body.strip() + "\n"
+
+
+def shop_lcp() -> str:
+    import json
+    path = ROOT / "assets" / "shop-products.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    live = [row for row in rows if row.get("published") is not False and row.get("images")]
+    live.sort(key=lambda row: (row.get("sort") or 0, row.get("name") or ""))
+    if not live:
+        return ""
+    src = live[0]["images"][0]
+    if isinstance(src, str) and src.startswith("assets/") and "?" not in src:
+        return f"{src}?v={V}"
+    return src if isinstance(src, str) else ""
 
 
 def nav_html(current: str) -> str:
@@ -71,6 +85,15 @@ def render(meta: dict, body: str) -> str:
     if "shop" in names:
         parts.append(f'<script src="js/shop.min.js?v={V}" defer></script>')
     extra = ("\n".join(parts) + "\n") if parts else ""
+    lcp = meta.get("lcp", "")
+    if meta.get("file") == "shop.html" and not lcp:
+        lcp = shop_lcp()
+    lcp_attrs = ""
+    if meta.get("lcp_srcset"):
+        lcp_attrs += f' imagesrcset="{meta["lcp_srcset"]}"'
+    if meta.get("lcp_sizes"):
+        lcp_attrs += f' imagesizes="{meta["lcp_sizes"]}"'
+    lcp_tag = f'<link rel="preload" as="image" href="{lcp}"{lcp_attrs} fetchpriority="high">\n' if lcp else ""
     canonical = BASE + "/" if meta["file"] == "index.html" else f"{BASE}/{meta['file']}"
     boot = (ROOT / "js" / "boot.min.js").read_text(encoding="utf-8").strip()
     boot_hash = base64.b64encode(hashlib.sha256(boot.encode("utf-8")).digest()).decode("ascii")
@@ -95,7 +118,7 @@ def render(meta: dict, body: str) -> str:
 <link rel="icon" href="icons/favicon-32.png?v={V}" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/brand/thp-mark.svg?v={V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v={V}">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v={V}" as="font" type="font/woff2" crossorigin>
+{lcp_tag}<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v={V}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v={V}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ClashDisplay-500.woff2?v={V}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.min.css?v={V}">

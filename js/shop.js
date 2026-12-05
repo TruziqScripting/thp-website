@@ -1,6 +1,6 @@
 /* Shop showcase. Remote products when published rows exist, otherwise the local JSON. */
 (function () {
-  var ASSET = '20';
+  var ASSET = '21';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
@@ -220,6 +220,7 @@
     var key = artKey(p);
     var src = p.images[0];
     if (!src) return svgBox(key);
+    if (src.indexOf('assets/') === 0 && src.indexOf('?') === -1) src = src + '?v=' + ASSET;
     var box = el('div', 'garment-art');
     box.setAttribute('data-garment', key);
     var img = document.createElement('img');
@@ -237,8 +238,13 @@
         if (isEn()) img.alt = p.nameEn;
       }
     }
-    if (opts.eager) img.setAttribute('fetchpriority', 'high');
-    else img.loading = 'lazy';
+    if (opts.eager) {
+      img.setAttribute('fetchpriority', 'high');
+      img.decoding = 'sync';
+    } else {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    }
     img.addEventListener('error', function () {
       var root = box.closest('.shop-card, .shop-detail-layout');
       if (root) {
@@ -395,7 +401,15 @@
     });
     var items = visible();
     var grid = document.getElementById('shop-grid');
-    grid.replaceChildren.apply(grid, items.map(function (p) { return buildCard(p, {}); }));
+    var cards = items.map(function (p, i) { return buildCard(p, { eager: i === 0 }); });
+    var existing = grid.querySelector('.shop-photo');
+    var nextImg = cards[0] && cards[0].querySelector('.shop-photo');
+    if (existing && nextImg && existing.getAttribute('src') === nextImg.getAttribute('src')) {
+      var art = existing.closest('.garment-art');
+      var slot = nextImg.closest('.garment-art');
+      if (art && slot) slot.replaceWith(art);
+    }
+    grid.replaceChildren.apply(grid, cards);
     document.getElementById('shop-empty').hidden = items.length !== 0;
     paintLive(items.length);
     titles();
