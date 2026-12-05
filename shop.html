@@ -16,17 +16,18 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/shop.html">
 <title>Shop, Project THP</title>
-<link rel="icon" href="icons/favicon-32.png?v=20" type="image/png" sizes="32x32">
-<link rel="icon" href="assets/brand/thp-mark.svg?v=20" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=20" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=20" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-500.woff2?v=20" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.min.css?v=20">
+<link rel="icon" href="icons/favicon-32.png?v=21" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/brand/thp-mark.svg?v=21" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=21">
+<link rel="preload" as="image" href="assets/img/shop/apparel/hoodie.webp?v=21" fetchpriority="high">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=21" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=21" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-500.woff2?v=21" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.min.css?v=21">
 <script>!function(){document.documentElement.classList.add("js");try{localStorage.removeItem("thp-theme")}catch(t){}try{"en"===localStorage.getItem("thp-lang")&&(document.documentElement.lang="en")}catch(t){}}();</script>
-<script src="config.js?v=20" defer></script>
-<script src="js/site.min.js?v=20" defer></script>
-<script src="js/shop.min.js?v=20" defer></script>
+<script src="config.js?v=21" defer></script>
+<script src="js/site.min.js?v=21" defer></script>
+<script src="js/shop.min.js?v=21" defer></script>
 </head>
 <body data-title-nl="Shop, Project THP" data-title-en="Shop, Project THP" data-page="shop">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -79,7 +80,23 @@
       <button type="button" class="shop-filter" data-filter="pulse" aria-pressed="false">PULSE</button>
     </div>
     <p class="sr-only" id="shop-live" aria-live="polite"></p>
-    <div class="collection shop-grid" id="shop-grid"></div>
+    <div class="collection shop-grid" id="shop-grid">
+      <a class="garment-card shop-card" href="#oversized-hoodie">
+        <div class="garment-art" data-garment="hoodie">
+          <img class="shop-photo" src="assets/img/shop/apparel/hoodie.webp?v=21" width="1000" height="1000" alt="" decoding="sync" fetchpriority="high">
+        </div>
+        <div class="garment-meta">
+          <div class="shop-card-copy">
+            <p class="shop-collection">THP Apparel</p>
+            <h2>Oversized Hoodie</h2>
+          </div>
+          <div class="shop-flags">
+            <span class="soon soon-example" data-en="Example">Voorbeeld</span>
+            <span class="soon" data-en="Coming soon">Binnenkort</span>
+          </div>
+        </div>
+      </a>
+    </div>
     <p class="prose shop-note" id="shop-empty" hidden data-en="Nothing in this collection yet.">Nog niets in deze collectie.</p>
     <div class="shop-note" id="shop-error" hidden>
       <p class="prose" data-en="The showcase could not be loaded.">De vitrine kon niet laden.</p>
