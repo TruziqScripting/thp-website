@@ -22,12 +22,57 @@ De pagina's zijn statisch. `src/pages/` bevat de inhoud; `python3 scripts/render
 - THP Lifestyle — THP Daily, THP Quotes, THP Insights
 - THP Movement — community, events, experiences
 - THP Apparel — fashion- en merchandise-lijn, PULSE is de collectie
+- Shop — vitrine van THP Apparel en PULSE, zonder prijzen en zonder bestellen
 - Diensten — aanbod van Academy, Lifestyle en Movement, zonder prijslijst
 - Apply Now — aanmeldformulier (`apply.html`)
 
 Leden loggen in via https://truziqscripting.github.io/thp-members/
 
 Nieuwe mensen melden zich aan via Apply Now. Die pagina schrijft naar de live tabel `public.applications` in het Supabase-project uit `config.js`. `anon` mag alleen INSERT op `full_name`, `email`, `motivation`, `consent` en de optionele velden `phone`, `instagram`, `age`, `city`, `goal` en `source`. Er is geen SELECT voor `anon`. De insert gebruikt `return=minimal` en stuurt geen `status`, `reviewed_by`, `reviewed_at` of `admin_notes`. Voor die tabel staat geen migratie in deze repo.
+
+## Shop beheren
+
+`shop.html` is een vitrine. Geen winkelwagen, geen prijs op de pagina, geen bestellen. Elk product houdt het label Binnenkort. Op de productpagina is de knop **Volg de drop op Instagram** (`@projectthp`). Apply Now staat ernaast.
+
+De pagina leest `public.products` in het Supabase-project uit `config.js`:
+
+```
+GET /rest/v1/products?select=*&published=eq.true&order=sort.asc
+```
+
+De publishable key gaat mee als `apikey` en `Authorization`. `anon` ziet alleen rijen met `published = true`. De lees-policy voor `anon` is `using (published)` en roept `private.is_admin()` niet aan. Die functie mag `anon` niet uitvoeren; doet de policy dat wel, dan faalt de hele aanvraag en valt de shop terug op JSON.
+
+Lukt de aanroep niet, of komt er geen rij terug, dan laadt `assets/shop-products.json`. Zelfde velden. Zonder foto toont de pagina de SVG. PULSE blijft op die SVG tot er mockups zijn.
+
+`price_cents` mag gevuld zijn. De site toont het nooit.
+
+### Product of foto toevoegen
+
+In de tabel, of in de JSON als de tabel leeg is:
+
+| Veld | Wat je invult |
+|---|---|
+| `collection` | `apparel` (THP Apparel) of `pulse` (PULSE) |
+| `slug` | klein, cijfers en streepjes, uniek. De pagina is `shop.html#slug` |
+| `name` | naam |
+| `category` | korte tekst, bijvoorbeeld `t-shirt`, `hoodie` of `accessoire` |
+| `description` | tekst |
+| `sizes` | voor kleding `XS`, `S`, `M`, `L`, `XL`, `XXL`. Leeg voor een accessoire |
+| `colors` | namen. Elke naam wordt een chip. Leeg mag |
+| `images` | https-URL's, of een pad zoals `assets/img/shop/apparel/hoodie.webp`. De eerste foto telt. Leeg toont de SVG |
+| `price_cents` | leeg of een getal. Wordt niet getoond |
+| `published` | `true` om het product te tonen |
+| `sort` | lager getal staat eerder |
+
+Alleen in de JSON: `art` is `tee`, `hoodie` of `cap` als er geen foto is. `name_en` en `description_en` zijn de Engelse tekst voor de taalwisselaar. Een rij in de database heeft één naam en één beschrijving.
+
+Foto: leg een bestand neer en zet het pad vooraan in `images`, of gebruik een https-adres (een publieke Storage-URL mag). De shop zet `width` en `height` op de foto en een zwarte achtergrond, zodat er geen witte flits is. In het grid staat `loading="lazy"` op de foto's. Laadt de foto niet, dan komt de SVG terug.
+
+De JSON-fallback voor THP Apparel gebruikt twaalf voorbeeldfoto's in `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap, beanie en neck gaiter: Eén maat. Sokken: 39-42 en 43-46. Tassen, fles, shaker, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Die foto's krijgen het label Voorbeeld, naast Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
+
+Filters op de shop: Alles, THP Apparel, PULSE.
+
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=20`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 
