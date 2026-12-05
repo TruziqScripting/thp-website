@@ -76,8 +76,8 @@ h1,h2,h3{overflow-wrap:normal}
   padding-right:var(--pad-r);
 }
 .logo{display:inline-block;background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
-.mark{--src:url(assets/brand/thp-mark.svg?v=18);width:34px;height:16px}
-.word-h{--src:url(assets/brand/thp-wordmark-horizontal.svg?v=18);width:168px;height:9px}
+.mark{--src:url(assets/brand/thp-mark.svg?v=19);width:34px;height:16px}
+.word-h{--src:url(assets/brand/thp-wordmark-horizontal.svg?v=19);width:168px;height:9px}
 
 .topbar{
   position:sticky;top:0;z-index:40;
@@ -803,6 +803,10 @@ a.garment-card{color:inherit;text-decoration:none}
 .shop-card-copy{min-width:0}
 .shop-card h2{margin:0;font-size:clamp(20px,2vw,26px);overflow-wrap:break-word}
 .shop-card .soon{flex:none}
+.shop-flags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.shop-card .shop-flags{justify-content:flex-end;flex:none;max-width:100%}
+.garment-card{min-width:0}
+.garment-card h3{overflow-wrap:break-word}
 .shop-collection{
   margin:0 0 2px;color:var(--muted-2);
   font-size:12px;font-weight:650;letter-spacing:0.06em;text-transform:uppercase;
@@ -816,11 +820,28 @@ a.garment-card{color:inherit;text-decoration:none}
   padding:28px 16px 18px;
   background:
     radial-gradient(70% 60% at 50% 42%, rgba(255,255,255,0.07), transparent 62%),
-    var(--elev);
+    #000;
   border:1px solid var(--line);
   border-radius:22px;
 }
-.shop-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+.shop-card .garment-art:has(.shop-photo),
+.shop-detail-media .garment-art:has(.shop-photo){
+  width:100%;
+  margin:0;
+  padding:0;
+  background:#000;
+}
+.shop-detail-media .garment-art:has(.shop-photo){width:min(520px,100%);margin-inline:auto}
+.shop-photo{
+  display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#000;
+}
+.look-flatlay{
+  display:block;width:min(920px,100%);height:auto;margin-inline:auto;
+  background:#000;border-radius:22px;
+}
+.look-photo{
+  display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#000;
+}
 .shop-copy{text-align:left}
 .shop-copy h1{
   font-size:clamp(36px,8vw,64px);

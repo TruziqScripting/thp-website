@@ -1,6 +1,6 @@
 /* Shop showcase. Remote products when published rows exist, otherwise the local JSON. */
 (function () {
-  var ASSET = '18';
+  var ASSET = '19';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
@@ -210,7 +210,13 @@
     return box;
   }
 
-  function media(p, eager) {
+  function usesMockup(p) {
+    var src = p.images[0] || '';
+    return src.indexOf('assets/img/shop/apparel/') === 0;
+  }
+
+  function media(p, opts) {
+    opts = opts || {};
     var key = artKey(p);
     var src = p.images[0];
     if (!src) return svgBox(key);
@@ -219,18 +225,27 @@
     var img = document.createElement('img');
     img.className = 'shop-photo';
     img.src = src;
-    img.alt = p.name;
+    img.width = 1000;
+    img.height = 1000;
     img.decoding = 'async';
-    if (p.nameEn && p.nameEn !== p.name) {
-      img.setAttribute('data-nl-alt', p.name);
-      img.setAttribute('data-en-alt', p.nameEn);
-      if (isEn()) img.alt = p.nameEn;
+    img.alt = '';
+    if (opts.named) {
+      img.alt = p.name;
+      if (p.nameEn && p.nameEn !== p.name) {
+        img.setAttribute('data-nl-alt', p.name);
+        img.setAttribute('data-en-alt', p.nameEn);
+        if (isEn()) img.alt = p.nameEn;
+      }
     }
-    if (eager) img.setAttribute('fetchpriority', 'high');
+    if (opts.eager) img.setAttribute('fetchpriority', 'high');
     else img.loading = 'lazy';
     img.addEventListener('error', function () {
-      var fallback = svgBox(key);
-      box.replaceWith(fallback);
+      var root = box.closest('.shop-card, .shop-detail-layout');
+      if (root) {
+        var badge = root.querySelector('.soon-example');
+        if (badge) badge.remove();
+      }
+      box.replaceWith(svgBox(key));
     });
     box.appendChild(img);
     return box;
@@ -240,6 +255,33 @@
     var node = el('span', 'soon');
     t(node, 'Binnenkort', 'Coming soon');
     return node;
+  }
+
+  function flags(example) {
+    var row = el('div', 'shop-flags');
+    if (example) {
+      var sample = el('span', 'soon soon-example');
+      t(sample, 'Voorbeeld', 'Example');
+      row.appendChild(sample);
+    }
+    row.appendChild(soon());
+    return row;
+  }
+
+  function fillChip(li, value) {
+    if (value === 'Eén maat' || value === 'One size') {
+      t(li, 'Eén maat', 'One size');
+      return;
+    }
+    if (value === 'Zwart') {
+      t(li, 'Zwart', 'Black');
+      return;
+    }
+    if (value === 'Wit') {
+      t(li, 'Wit', 'White');
+      return;
+    }
+    li.textContent = value;
   }
 
   function buildCard(p, eager) {
@@ -255,7 +297,7 @@
     copy.appendChild(col);
     copy.appendChild(heading);
     meta.appendChild(copy);
-    meta.appendChild(soon());
+    meta.appendChild(flags(usesMockup(p)));
     link.appendChild(meta);
     return link;
   }
@@ -270,7 +312,7 @@
     list.setAttribute('aria-label', isEn() ? en : nl);
     items.forEach(function (item) {
       var li = el('li');
-      li.textContent = item;
+      fillChip(li, item);
       list.appendChild(li);
     });
     parent.appendChild(label);
@@ -280,17 +322,15 @@
   function buildDetail(p) {
     var body = document.getElementById('shop-detail-body');
     var mediaCol = el('div', 'shop-detail-media');
-    mediaCol.appendChild(media(p, true));
+    mediaCol.appendChild(media(p, { named: true, eager: true }));
     var copy = el('div', 'shop-copy');
     var eye = el('p', 'eyebrow');
     eye.textContent = collectionName(p);
     var heading = el('h1');
     t(heading, p.name, p.nameEn);
-    var status = el('p');
-    status.appendChild(soon());
     copy.appendChild(eye);
     copy.appendChild(heading);
-    copy.appendChild(status);
+    copy.appendChild(flags(usesMockup(p)));
     if (p.description || p.descriptionEn) {
       var desc = el('p', 'prose');
       t(desc, p.description, p.descriptionEn);
@@ -355,7 +395,7 @@
     });
     var items = visible();
     var grid = document.getElementById('shop-grid');
-    grid.replaceChildren.apply(grid, items.map(function (p, index) { return buildCard(p, index === 0); }));
+    grid.replaceChildren.apply(grid, items.map(function (p) { return buildCard(p, {}); }));
     document.getElementById('shop-empty').hidden = items.length !== 0;
     paintLive(items.length);
     titles();

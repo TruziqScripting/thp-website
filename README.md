@@ -42,7 +42,7 @@ GET /rest/v1/products?select=*&published=eq.true&order=sort.asc
 
 De publishable key gaat mee als `apikey` en `Authorization`. `anon` ziet alleen rijen met `published = true`. De lees-policy voor `anon` is `using (published)` en roept `private.is_admin()` niet aan. Die functie mag `anon` niet uitvoeren; doet de policy dat wel, dan faalt de hele aanvraag en valt de shop terug op JSON.
 
-Lukt de aanroep niet, of komt er geen rij terug, dan laadt `assets/shop-products.json`. Zelfde velden. Zonder foto toont de pagina de SVG uit de lookbook.
+Lukt de aanroep niet, of komt er geen rij terug, dan laadt `assets/shop-products.json`. Zelfde velden. Zonder foto toont de pagina de SVG. PULSE blijft op die SVG tot er mockups zijn.
 
 `price_cents` mag gevuld zijn. De site toont het nooit.
 
@@ -59,18 +59,20 @@ In de tabel, of in de JSON als de tabel leeg is:
 | `description` | tekst |
 | `sizes` | voor kleding `XS`, `S`, `M`, `L`, `XL`, `XXL`. Leeg voor een accessoire |
 | `colors` | namen. Elke naam wordt een chip. Leeg mag |
-| `images` | https-URL's, of in de JSON een pad `assets/shop/foto.webp`. De eerste foto telt. Leeg toont de SVG |
+| `images` | https-URL's, of een pad zoals `assets/img/shop/apparel/hoodie.webp`. De eerste foto telt. Leeg toont de SVG |
 | `price_cents` | leeg of een getal. Wordt niet getoond |
 | `published` | `true` om het product te tonen |
 | `sort` | lager getal staat eerder |
 
 Alleen in de JSON: `art` is `tee`, `hoodie` of `cap` als er geen foto is. `name_en` en `description_en` zijn de Engelse tekst voor de taalwisselaar. Een rij in de database heeft één naam en één beschrijving.
 
-Foto: leg het bestand in `assets/shop/` en zet het pad vooraan in `images`, of gebruik een https-adres (een publieke Storage-URL mag). Laadt de foto niet, dan komt de SVG terug.
+Foto: leg een bestand neer en zet het pad vooraan in `images`, of gebruik een https-adres (een publieke Storage-URL mag). De shop zet `width` en `height` op de foto en een zwarte achtergrond, zodat er geen witte flits is. In het grid staat `loading="lazy"` op de foto's. Laadt de foto niet, dan komt de SVG terug.
+
+De JSON-fallback voor THP Apparel gebruikt twaalf voorbeeldfoto's in `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap, beanie en neck gaiter: Eén maat. Sokken: 39-42 en 43-46. Tassen, fles, shaker, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Die foto's krijgen het label Voorbeeld, naast Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
 
 Filters op de shop: Alles, THP Apparel, PULSE.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=18`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=19`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 
