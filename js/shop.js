@@ -1,6 +1,6 @@
 /* Shop showcase. Remote products when published rows exist, otherwise the local JSON. */
 (function () {
-  var ASSET = '21';
+  var ASSET = '22';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
@@ -210,11 +210,6 @@
     return box;
   }
 
-  function usesMockup(p) {
-    var src = p.images[0] || '';
-    return src.indexOf('assets/img/shop/apparel/') === 0;
-  }
-
   function media(p, opts) {
     opts = opts || {};
     var key = artKey(p);
@@ -246,11 +241,6 @@
       img.decoding = 'async';
     }
     img.addEventListener('error', function () {
-      var root = box.closest('.shop-card, .shop-detail-layout');
-      if (root) {
-        var badge = root.querySelector('.soon-example');
-        if (badge) badge.remove();
-      }
       box.replaceWith(svgBox(key));
     });
     box.appendChild(img);
@@ -263,13 +253,8 @@
     return node;
   }
 
-  function flags(example) {
+  function flags() {
     var row = el('div', 'shop-flags');
-    if (example) {
-      var sample = el('span', 'soon soon-example');
-      t(sample, 'Voorbeeld', 'Example');
-      row.appendChild(sample);
-    }
     row.appendChild(soon());
     return row;
   }
@@ -303,7 +288,7 @@
     copy.appendChild(col);
     copy.appendChild(heading);
     meta.appendChild(copy);
-    meta.appendChild(flags(usesMockup(p)));
+    meta.appendChild(flags());
     link.appendChild(meta);
     return link;
   }
@@ -336,7 +321,7 @@
     t(heading, p.name, p.nameEn);
     copy.appendChild(eye);
     copy.appendChild(heading);
-    copy.appendChild(flags(usesMockup(p)));
+    copy.appendChild(flags());
     if (p.description || p.descriptionEn) {
       var desc = el('p', 'prose');
       t(desc, p.description, p.descriptionEn);

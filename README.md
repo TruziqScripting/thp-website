@@ -68,11 +68,11 @@ Alleen in de JSON: `art` is `tee`, `hoodie` of `cap` als er geen foto is. `name_
 
 Foto: leg een bestand neer en zet het pad vooraan in `images`, of gebruik een https-adres (een publieke Storage-URL mag). De shop zet `width` en `height` op de foto en een zwarte achtergrond, zodat er geen witte flits is. In het grid staat `loading="lazy"` op de foto's. Laadt de foto niet, dan komt de SVG terug.
 
-De JSON-fallback voor THP Apparel gebruikt twaalf voorbeeldfoto's in `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap, beanie en neck gaiter: Eén maat. Sokken: 39-42 en 43-46. Tassen, fles, shaker, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Die foto's krijgen het label Voorbeeld, naast Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
+De JSON-fallback zet dezelfde artikelen in THP Apparel en in PULSE, met de foto's uit `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap: Eén maat. Sokken: 39-42 en 43-46. Duffel bag, rugzak, drinkfles, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Elk product houdt het label Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
 
 Filters op de shop: Alles, THP Apparel, PULSE.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=20`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=22`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 
