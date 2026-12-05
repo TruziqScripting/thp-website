@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OuhtS6Yf3AupQ3+tqByQAm8y/QGIj9F6HcGznl2THbc='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -16,13 +16,16 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/">
 <title>Project THP, The Heart Pulse</title>
-<link rel="icon" href="assets/brand/thp-mark.svg?v=17" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=17">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=17" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=17" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.min.css?v=17">
-<link rel="stylesheet" href="styles.min.css?v=17">
-<script src="js/boot.min.js?v=17"></script>
+<link rel="icon" href="icons/favicon-32.png?v=19" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/brand/thp-mark.svg?v=19" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=19">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-500.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.min.css?v=19">
+<script>!function(){document.documentElement.classList.add("js");try{localStorage.removeItem("thp-theme")}catch(t){}try{"en"===localStorage.getItem("thp-lang")&&(document.documentElement.lang="en")}catch(t){}}();</script>
+<script src="config.js?v=19" defer></script>
+<script src="js/site.min.js?v=19" defer></script>
 </head>
 <body data-title-nl="Project THP, The Heart Pulse" data-title-en="Project THP, The Heart Pulse" data-page="home">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -148,14 +151,13 @@
         <li>Freedom</li>
         <li>Experience</li>
       </ul>
-      <p class="actions"><a class="more" href="filosofie.html#fundament" data-en="Philosophy">Filosofie</a></p>
+      <p class="actions"><a class="more" href="filosofie.html#fundament" data-en="Read the philosophy">Lees de filosofie</a></p>
     </div>
   </div>
 </section>
 <section class="section reveal" id="pijlers">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow" data-en="Three pillars">Drie pijlers</span>
       <h2><span data-en="Three pillars.">Drie pijlers.</span><span data-en="One ecosystem.">Eén ecosysteem.</span></h2>
       <p class="prose" data-en="Academy, Lifestyle and Movement. Each one has its own function.">Academy, Lifestyle en Movement. Elk heeft een eigen functie.</p>
     </div>
@@ -279,7 +281,5 @@
     </div>
   </div>
 </footer>
-<script src="config.js?v=17"></script>
-<script src="js/site.min.js?v=17" defer></script>
 </body>
 </html>
