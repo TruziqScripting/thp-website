@@ -1,16 +1,20 @@
 (function () {
-  // Offering slugs stored in applications.goal. thp-experiences is only an
-  // older query alias for the Academy page slug thp-experience.
+  // Offering slugs stored in applications.goal. Older ?service= values
+  // still preselect the choice they now belong to.
   var GOALS = [
-    'intro-protocol',
-    'the-pulse-within',
-    'thp-experience',
-    'coaching',
+    'academy',
     'lifestyle',
-    'events-meetups',
-    'community'
+    'movement',
+    'coaching'
   ];
-  var GOAL_ALIAS = { 'thp-experiences': 'thp-experience' };
+  var GOAL_ALIAS = {
+    'intro-protocol': 'academy',
+    'the-pulse-within': 'academy',
+    'thp-experience': 'academy',
+    'thp-experiences': 'academy',
+    'events-meetups': 'movement',
+    'community': 'movement'
+  };
 
   function t(nl, en) {
     return document.documentElement.lang === 'en' ? en : nl;
