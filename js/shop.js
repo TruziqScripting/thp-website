@@ -1,6 +1,6 @@
 /* Shop showcase. Remote products when published rows exist, otherwise the local JSON. */
 (function () {
-  var ASSET = '22';
+  var ASSET = '23';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
@@ -234,7 +234,6 @@
       }
     }
     if (opts.eager) {
-      img.setAttribute('fetchpriority', 'high');
       img.decoding = 'sync';
     } else {
       img.loading = 'lazy';
@@ -283,7 +282,7 @@
     var copy = el('div', 'shop-card-copy');
     var col = el('p', 'shop-collection');
     col.textContent = collectionName(p);
-    var heading = el('h2');
+    var heading = el('h3');
     t(heading, p.name, p.nameEn);
     copy.appendChild(col);
     copy.appendChild(heading);
@@ -295,7 +294,7 @@
 
   function chips(parent, items, nl, en) {
     if (!items.length) return;
-    var label = el('h2', 'shop-label');
+    var label = el('h3', 'shop-label');
     t(label, nl, en);
     var list = el('ul', 'chip-list shop-chips');
     list.setAttribute('data-nl-label', nl);
@@ -317,7 +316,7 @@
     var copy = el('div', 'shop-copy');
     var eye = el('p', 'eyebrow');
     eye.textContent = collectionName(p);
-    var heading = el('h1');
+    var heading = el('h2');
     t(heading, p.name, p.nameEn);
     copy.appendChild(eye);
     copy.appendChild(heading);
@@ -366,27 +365,27 @@
   }
 
   function titles() {
-    var baseNl = (document.body && document.body.dataset.titleNl) || 'Shop, Project THP';
+    var baseNl = (document.body && document.body.dataset.titleNl) || 'THP Apparel, Project THP';
     var baseEn = (document.body && document.body.dataset.titleEn) || baseNl;
     if (!openSlug) {
       document.title = isEn() ? baseEn : baseNl;
       return;
     }
     var match = products.filter(function (p) { return p.slug === openSlug; })[0];
-    if (match) document.title = nameOf(match) + ', Shop, Project THP';
+    if (match) document.title = nameOf(match) + ', ' + (isEn() ? baseEn : baseNl);
   }
 
   function showGrid() {
     openSlug = '';
     document.getElementById('shop-detail').hidden = true;
-    document.getElementById('shop-browse').hidden = false;
+    document.getElementById('shop').hidden = false;
     var filter = currentFilter();
     document.querySelectorAll('.shop-filter').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');
     });
     var items = visible();
     var grid = document.getElementById('shop-grid');
-    var cards = items.map(function (p, i) { return buildCard(p, { eager: i === 0 }); });
+    var cards = items.map(function (p) { return buildCard(p, {}); });
     var existing = grid.querySelector('.shop-photo');
     var nextImg = cards[0] && cards[0].querySelector('.shop-photo');
     if (existing && nextImg && existing.getAttribute('src') === nextImg.getAttribute('src')) {
@@ -402,11 +401,11 @@
 
   function showDetail(p) {
     openSlug = p.slug;
-    document.getElementById('shop-browse').hidden = true;
+    document.getElementById('shop').hidden = true;
     document.getElementById('shop-detail').hidden = false;
     buildDetail(p);
     titles();
-    window.scrollTo(0, 0);
+    scrollToId('shop-detail');
   }
 
   function focusFilter() {
@@ -414,23 +413,39 @@
     if (btn) btn.focus();
   }
 
+  function scrollToId(id) {
+    function go() {
+      var node = document.getElementById(id);
+      if (!node) return;
+      node.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    go();
+    requestAnimationFrame(go);
+  }
+
   function route(fromUser) {
     var token = hashToken();
-    if (!token || token === 'all' || token === 'apparel' || token === 'pulse') {
+    if (token === 'collectie' || token === 'inhoud') {
       showGrid();
-      if (fromUser) focusFilter();
+      return;
+    }
+    if (!token || token === 'all' || token === 'shop' || token === 'apparel' || token === 'pulse') {
+      showGrid();
+      if (token === 'all' || token === 'apparel' || (fromUser && token === 'shop')) scrollToId('shop');
+      if (fromUser && (token === 'all' || token === 'apparel')) focusFilter();
       return;
     }
     var match = products.filter(function (p) { return p.slug === token; })[0];
     if (!match) {
-      history.replaceState(null, '', 'shop.html#all');
+      history.replaceState(null, '', 'apparel.html#shop');
       showGrid();
+      scrollToId('shop');
       return;
     }
     showDetail(match);
     if (fromUser) {
       var back = document.getElementById('shop-back');
-      if (back) back.focus();
+      if (back) back.focus({ preventScroll: true });
     }
   }
 
@@ -439,26 +454,44 @@
     grid.replaceChildren();
     document.getElementById('shop-empty').hidden = true;
     document.getElementById('shop-error').hidden = false;
-    document.getElementById('shop-browse').style.minHeight = '0';
+    document.getElementById('shop').style.minHeight = '0';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.shop-filter').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var filter = btn.getAttribute('data-filter') || 'all';
-        if (hashToken() === filter) route(true);
-        else location.hash = filter;
+        var next = filter === 'all' ? 'shop' : filter;
+        if (hashToken() !== next) history.pushState(null, '', 'apparel.html#' + next);
+        route(false);
+        scrollToId('shop');
+        focusFilter();
       });
+    });
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('a') : null;
+      if (!link || !products.length) return;
+      var href = link.getAttribute('href') || '';
+      if (href.charAt(0) !== '#') return;
+      var hash = href.slice(1);
+      if (!/^[a-z0-9-]{1,60}$/.test(hash)) return;
+      if (hash === 'shop' || hash === 'all' || hash === 'apparel' || hash === 'pulse' || hash === 'collectie' || hash === 'inhoud') return;
+      e.preventDefault();
+      if (hashToken() !== hash) history.pushState(null, '', 'apparel.html#' + hash);
+      route(true);
     });
     window.addEventListener('hashchange', function () {
       if (products.length) route(true);
+    });
+    window.addEventListener('popstate', function () {
+      if (products.length) route(false);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || !openSlug) return;
       var nav = document.getElementById('site-nav');
       if (nav && nav.classList.contains('is-open')) return;
-      location.hash = 'all';
-    });
+      location.hash = 'shop';
+    }, true);
     document.addEventListener('thp-lang', function () {
       titles();
       if (!openSlug) paintLive(visible().length);

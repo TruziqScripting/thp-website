@@ -21,8 +21,7 @@ De pagina's zijn statisch. `src/pages/` bevat de inhoud; `python3 scripts/render
 - THP Academy — courses, levels, tools
 - THP Lifestyle — THP Daily, THP Quotes, THP Insights
 - THP Movement — community, events, experiences
-- THP Apparel — fashion- en merchandise-lijn, PULSE is de collectie
-- Shop — vitrine van THP Apparel en PULSE, zonder prijzen en zonder bestellen
+- THP Apparel — fashion- en merchandise-lijn, PULSE is de collectie, vitrine op dezelfde pagina (`apparel.html#shop`)
 - Diensten — aanbod van Academy, Lifestyle en Movement, zonder prijslijst
 - Apply Now — aanmeldformulier (`apply.html`)
 
@@ -32,7 +31,7 @@ Nieuwe mensen melden zich aan via Apply Now. Die pagina schrijft naar de live ta
 
 ## Shop beheren
 
-`shop.html` is een vitrine. Geen winkelwagen, geen prijs op de pagina, geen bestellen. Elk product houdt het label Binnenkort. Op de productpagina is de knop **Volg de drop op Instagram** (`@projectthp`). Apply Now staat ernaast.
+De vitrine staat op `apparel.html#shop`. Geen winkelwagen, geen prijs op de pagina, geen bestellen. Elk product houdt het label Binnenkort. Op de productpagina is de knop **Volg de drop op Instagram** (`@projectthp`). Apply Now staat ernaast. `shop.html` stuurt door naar `apparel.html` en houdt het hash-anker (bijvoorbeeld `shop.html#oversized-hoodie`).
 
 De pagina leest `public.products` in het Supabase-project uit `config.js`:
 
@@ -53,7 +52,7 @@ In de tabel, of in de JSON als de tabel leeg is:
 | Veld | Wat je invult |
 |---|---|
 | `collection` | `apparel` (THP Apparel) of `pulse` (PULSE) |
-| `slug` | klein, cijfers en streepjes, uniek. De pagina is `shop.html#slug` |
+| `slug` | klein, cijfers en streepjes, uniek. De pagina is `apparel.html#slug` |
 | `name` | naam |
 | `category` | korte tekst, bijvoorbeeld `t-shirt`, `hoodie` of `accessoire` |
 | `description` | tekst |
@@ -72,7 +71,7 @@ De JSON-fallback zet dezelfde artikelen in THP Apparel en in PULSE, met de foto'
 
 Filters op de shop: Alles, THP Apparel, PULSE.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=22`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=23`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 

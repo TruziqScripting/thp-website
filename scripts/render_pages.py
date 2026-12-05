@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "22"
+V = "23"
 MEMBERS = "https://truziqscripting.github.io/thp-members/"
 
 NAV = [
@@ -18,7 +18,6 @@ NAV = [
     ("movement", "movement.html", "Movement", "Movement"),
     ("diensten", "diensten.html", "Diensten", "Offerings"),
     ("apparel", "apparel.html", "Apparel", "Apparel"),
-    ("shop", "shop.html", "Shop", "Shop"),
 ]
 
 
@@ -71,7 +70,37 @@ def nav_html(current: str) -> str:
     return "\n".join(parts)
 
 
+def render_redirect(meta: dict, body: str) -> str:
+    target = meta.get("redirect", "apparel.html#shop")
+    canonical = f"{BASE}/apparel.html"
+    desc = meta.get("desc_nl", "")
+    title = meta["title_nl"]
+    return f"""<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="{desc}">
+<title>{title}</title>
+<script src="js/shop-redirect.min.js?v={V}"></script>
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{canonical}">
+<style>
+html,body{{margin:0;background:#000000;color:#FFFFFF;font:16px/1.5 system-ui,sans-serif}}
+body{{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}}
+a{{color:#FFFFFF}}
+</style>
+</head>
+<body>
+{body}</body>
+</html>
+"""
+
+
 def render(meta: dict, body: str) -> str:
+    if meta.get("redirect"):
+        return render_redirect(meta, body)
     nav = meta.get("nav", "")
     scripts = meta.get("scripts", "")
     parts = []
@@ -86,7 +115,7 @@ def render(meta: dict, body: str) -> str:
         parts.append(f'<script src="js/shop.min.js?v={V}" defer></script>')
     extra = ("\n".join(parts) + "\n") if parts else ""
     lcp = meta.get("lcp", "")
-    if meta.get("file") == "shop.html" and not lcp:
+    if meta.get("file") == "apparel.html" and not lcp:
         lcp = shop_lcp()
     lcp_attrs = ""
     if meta.get("lcp_srcset"):
@@ -170,7 +199,6 @@ def render(meta: dict, body: str) -> str:
       <p class="footer-label footer-label-next" data-en="Fashion line">Fashion-lijn</p>
       <ul class="footer-links">
         <li><a href="apparel.html">THP Apparel</a></li>
-        <li><a href="shop.html">Shop</a></li>
       </ul>
       <p class="footer-label footer-label-next">Platform</p>
       <ul class="footer-links">
@@ -207,7 +235,7 @@ def minify_css(text: str) -> str:
 def minify_js():
     import shutil
     import subprocess
-    for name in ("boot", "site", "pulse", "form", "lazy-supabase", "shop"):
+    for name in ("boot", "site", "pulse", "form", "lazy-supabase", "shop", "shop-redirect"):
         src = ROOT / "js" / f"{name}.js"
         dest = ROOT / "js" / f"{name}.min.js"
         terser = shutil.which("terser")
