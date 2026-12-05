@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OuhtS6Yf3AupQ3+tqByQAm8y/QGIj9F6HcGznl2THbc='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -16,13 +16,16 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/academy.html">
 <title>THP Academy, Project THP</title>
-<link rel="icon" href="assets/brand/thp-mark.svg?v=17" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=17">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=17" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=17" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.min.css?v=17">
-<link rel="stylesheet" href="styles.min.css?v=17">
-<script src="js/boot.min.js?v=17"></script>
+<link rel="icon" href="icons/favicon-32.png?v=19" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/brand/thp-mark.svg?v=19" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=19">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-500.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.min.css?v=19">
+<script>!function(){document.documentElement.classList.add("js");try{localStorage.removeItem("thp-theme")}catch(t){}try{"en"===localStorage.getItem("thp-lang")&&(document.documentElement.lang="en")}catch(t){}}();</script>
+<script src="config.js?v=19" defer></script>
+<script src="js/site.min.js?v=19" defer></script>
 </head>
 <body data-title-nl="THP Academy, Project THP" data-title-en="THP Academy, Project THP" data-page="academy">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -83,19 +86,16 @@
 <section class="section band">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow" data-en="Three official courses">Drie officiële courses</span>
       <h2><span data-en="Official courses.">Officiële courses.</span><span data-en="Three programs.">Drie programma's.</span></h2>
     </div>
     <div class="grid-12 c2">
       <article class="card" id="intro-protocol">
-        <span class="num">Intro Protocol</span>
         <h3>Intro Protocol</h3>
         <p data-en="Welcome to THP. This is not a brand. This is a way of living. In three days you meet the energy, the vision and the structure of Project THP. No theory and no hype, but real activation, experience and clarity.">Welkom bij THP. Dit is geen merk. Dit is een manier van leven. In drie dagen maak je kennis met de energie, de visie en de structuur van Project THP. Geen theorie en geen hype, maar echte activatie, beleving en helderheid.</p>
         <p data-en="Duration: 3 days.">Duur: 3 dagen.</p>
-        <p class="card-actions"><a href="apply.html?service=academy">Apply Now</a></p>
+        <p class="card-actions"><a class="more" href="apply.html?service=academy">Apply Now</a></p>
       </article>
       <article class="card" id="the-pulse-within">
-        <span class="num">The Pulse Within</span>
         <h3>The Pulse Within</h3>
         <p data-en="From awareness to integration. Each week goes deeper. Five weeks, following Moment, Shock and Pulse. Each week is a lesson in text: The Lesson, a reading text, with a reflection or assignment and links to the matching tools.">Van bewustwording naar integratie. Elke week een verdieping. Vijf weken, in het spoor van Moment, Shock en Pulse. Elke week is een les in tekst: De les, een leestekst, met een reflectie of opdracht en links naar de bijpassende tools.</p>
         <p data-en="Duration: 5 weeks.">Duur: 5 weken.</p>
@@ -106,10 +106,9 @@
           <li data-en="Discover Your Pulse: where does your energy flow?">Discover Your Pulse: waar stroomt jouw energie?</li>
           <li data-en="Integration: your route and your THP story">Integration: jouw route en jouw THP-verhaal</li>
         </ol>
-        <p class="card-actions"><a href="apply.html?service=academy">Apply Now</a></p>
+        <p class="card-actions"><a class="more" href="apply.html?service=academy">Apply Now</a></p>
       </article>
       <article class="card" id="thp-experience">
-        <span class="num">THP Experience</span>
         <h3>THP Experience</h3>
         <p data-en="The Pulse is Everywhere. You are the experience. In this course you feel how the core of THP, Moment, Shock and Pulse, becomes tangible in your own life, across five themes.">The Pulse is Everywhere. Jij bent de ervaring. In deze cursus ervaar je hoe de kern van THP, Moment, Shock en Pulse, voelbaar wordt in je eigen leven, in vijf thema's.</p>
         <p data-en="Duration: 5 weeks plus a bonus module.">Duur: 5 weken plus een bonusmodule.</p>
@@ -121,13 +120,12 @@
           <li>Breaking Comfort Zones</li>
           <li data-en="Bonus. The Pulse Is Everywhere.">Bonus. The Pulse Is Everywhere.</li>
         </ol>
-        <p class="card-actions"><a href="apply.html?service=academy">Apply Now</a></p>
+        <p class="card-actions"><a class="more" href="apply.html?service=academy">Apply Now</a></p>
       </article>
       <article class="card" id="coaching">
-        <span class="num">Coaching</span>
         <h3>Coaching</h3>
         <p data-en="Coaching is named next to the courses. No format, price or date is set.">Coaching staat naast de courses. Een vorm, prijs of datum staat niet vast.</p>
-        <p class="card-actions"><span class="soon" data-en="Coming soon">Binnenkort</span> <a href="apply.html?service=coaching">Apply Now</a></p>
+        <p class="card-actions"><span class="soon" data-en="Coming soon">Binnenkort</span> <a class="more" href="apply.html?service=coaching">Apply Now</a></p>
       </article>
     </div>
     <h2 data-en="What a course can combine.">Wat een course kan combineren.</h2>
@@ -150,7 +148,6 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Personal levels</span>
       <h2><span data-en="Five personal levels.">Vijf personal levels.</span><span data-en="A development frame.">Een ontwikkelkader.</span></h2>
       <p class="prose" data-en="Personal Levels are a development framework.">Personal Levels zijn een ontwikkelkader.</p>
     </div>
@@ -228,7 +225,5 @@
     </div>
   </div>
 </footer>
-<script src="config.js?v=17"></script>
-<script src="js/site.min.js?v=17" defer></script>
 </body>
 </html>
