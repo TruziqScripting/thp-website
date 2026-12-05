@@ -148,43 +148,25 @@
       });
     }
 
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.courses [role="tab"]'));
-    function selectTab(tab) {
-      tabs.forEach(function (item) {
-        var on = item === tab;
-        item.setAttribute('aria-selected', on ? 'true' : 'false');
-        item.tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(item.getAttribute('aria-controls'));
-        if (panel) panel.classList.toggle('is-on', on);
-      });
-    }
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener('click', function () { selectTab(tab); });
-      tab.addEventListener('keydown', function (e) {
-        var next = index;
-        if (e.key === 'ArrowRight') next = (index + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
-        else return;
-        e.preventDefault();
-        tabs[next].focus();
-        selectTab(tabs[next]);
-      });
-    });
-
     var reveals = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      reveals.forEach(function (el) { el.classList.add('in'); });
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showReveal(el) { el.classList.add('in'); }
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach(showReveal);
     } else {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('in');
+          showReveal(entry.target);
           io.unobserve(entry.target);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      }, { threshold: 0, rootMargin: '120px 0px' });
       reveals.forEach(function (el) { io.observe(el); });
+      window.setTimeout(function () {
+        reveals.forEach(function (el) {
+          if (!el.classList.contains('in')) showReveal(el);
+        });
+      }, 1500);
     }
 
     var cfg = window.THP_CONFIG || {};

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OuhtS6Yf3AupQ3+tqByQAm8y/QGIj9F6HcGznl2THbc='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -16,13 +16,16 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="https://truziqscripting.github.io/thp-website/movement.html">
 <title>THP Movement, Project THP</title>
-<link rel="icon" href="assets/brand/thp-mark.svg?v=19" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=19">
-<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=19" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=19" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.min.css?v=19">
-<link rel="stylesheet" href="styles.min.css?v=19">
-<script src="js/boot.min.js?v=19"></script>
+<link rel="icon" href="icons/favicon-32.png?v=20" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/brand/thp-mark.svg?v=20" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20">
+<link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v=20" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v=20" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ClashDisplay-500.woff2?v=20" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.min.css?v=20">
+<script>!function(){document.documentElement.classList.add("js");try{localStorage.removeItem("thp-theme")}catch(t){}try{"en"===localStorage.getItem("thp-lang")&&(document.documentElement.lang="en")}catch(t){}}();</script>
+<script src="config.js?v=20" defer></script>
+<script src="js/site.min.js?v=20" defer></script>
 </head>
 <body data-title-nl="THP Movement, Project THP" data-title-en="THP Movement, Project THP" data-page="movement">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
@@ -69,8 +72,8 @@
       <p class="prose" data-en="THP Movement is the social and experiential side of Project THP. Connecting people through activities, events and shared experiences.">THP Movement is de sociale en ervaringskant van Project THP. Mensen verbinden via activiteiten, events en gedeelde ervaringen.</p>
     </div>
     <div class="grid-12 c3">
-      <article class="card"><h2>THP Community</h2><p data-en="The community is built on shared values, experiences, personal development and genuine human connection.">De community rust op gedeelde waarden, ervaringen, persoonlijke ontwikkeling en echte menselijke verbinding.</p><p class="card-actions"><a href="apply.html?service=movement">Apply Now</a></p></article>
-      <article class="card"><h2>THP Events</h2><p data-en="Events are part of the movement.">Events horen bij de movement.</p><p class="card-actions"><a href="apply.html?service=movement">Apply Now</a></p></article>
+      <article class="card"><h2>THP Community</h2><p data-en="The community is built on shared values, experiences, personal development and genuine human connection.">De community rust op gedeelde waarden, ervaringen, persoonlijke ontwikkeling en echte menselijke verbinding.</p><p class="card-actions"><a class="more" href="apply.html?service=movement">Apply Now</a></p></article>
+      <article class="card"><h2>THP Events</h2><p data-en="Events are part of the movement.">Events horen bij de movement.</p><p class="card-actions"><a class="more" href="apply.html?service=movement">Apply Now</a></p></article>
       <article class="card"><h2>THP Experience</h2><p data-en="Shared experiences, next to the Academy course THP Experience.">Gedeelde ervaringen, naast de Academy-course THP Experience.</p></article>
       <article class="card"><h2 data-en="Group activities">Groepsactiviteiten</h2><p data-en="Activities that people do together.">Activiteiten die mensen samen doen.</p></article>
       <article class="card"><h2 data-en="Movement initiatives">Movement-initiatieven</h2><p data-en="Initiatives of the movement.">Initiatieven van de movement.</p></article>
@@ -116,7 +119,5 @@
     </div>
   </div>
 </footer>
-<script src="config.js?v=19"></script>
-<script src="js/site.min.js?v=19" defer></script>
 </body>
 </html>

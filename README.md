@@ -72,7 +72,7 @@ De JSON-fallback voor THP Apparel gebruikt twaalf voorbeeldfoto's in `assets/img
 
 Filters op de shop: Alles, THP Apparel, PULSE.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=19`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=20`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 

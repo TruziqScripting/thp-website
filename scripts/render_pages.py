@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Wrap src/pages fragments in the shared THP document shell."""
+import base64
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 BASE = "https://truziqscripting.github.io/thp-website"
-V = "19"
+V = "20"
 MEMBERS = "https://truziqscripting.github.io/thp-members/"
 
 NAV = [
@@ -70,12 +72,14 @@ def render(meta: dict, body: str) -> str:
         parts.append(f'<script src="js/shop.min.js?v={V}" defer></script>')
     extra = ("\n".join(parts) + "\n") if parts else ""
     canonical = BASE + "/" if meta["file"] == "index.html" else f"{BASE}/{meta['file']}"
-    return f"""<!doctype html>
+    boot = (ROOT / "js" / "boot.min.js").read_text(encoding="utf-8").strip()
+    boot_hash = base64.b64encode(hashlib.sha256(boot.encode("utf-8")).digest()).decode("ascii")
+    html = f"""<!doctype html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-{boot_hash}'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -88,14 +92,17 @@ def render(meta: dict, body: str) -> str:
 <meta property="og:locale" content="nl_NL">
 <link rel="canonical" href="{canonical}">
 <title>{meta['title_nl']}</title>
+<link rel="icon" href="icons/favicon-32.png?v={V}" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/brand/thp-mark.svg?v={V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v={V}">
 <link rel="preload" href="assets/fonts/Urbanist-latin.woff2?v={V}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ClashDisplay-600.woff2?v={V}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.min.css?v={V}">
+<link rel="preload" href="assets/fonts/ClashDisplay-500.woff2?v={V}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.min.css?v={V}">
-<script src="js/boot.min.js?v={V}"></script>
-</head>
+<script>__BOOT__</script>
+<script src="config.js?v={V}" defer></script>
+<script src="js/site.min.js?v={V}" defer></script>
+{extra}</head>
 <body data-title-nl="{meta['title_nl']}" data-title-en="{meta['title_en']}" data-page="{nav}">
 <a class="skip" href="#inhoud" data-en="Skip to content">Naar de inhoud</a>
 <header class="topbar">
@@ -160,11 +167,10 @@ def render(meta: dict, body: str) -> str:
     </div>
   </div>
 </footer>
-<script src="config.js?v={V}"></script>
-<script src="js/site.min.js?v={V}" defer></script>
-{extra}</body>
+</body>
 </html>
 """
+    return html.replace("__BOOT__", boot)
 
 
 def minify_css(text: str) -> str:
@@ -196,8 +202,10 @@ def minify_js():
 def main():
     from build_members import build
     build()
-    (ROOT / "styles.min.css").write_text(minify_css((ROOT / "styles.css").read_text(encoding="utf-8")), encoding="utf-8")
-    (ROOT / "fonts.min.css").write_text(minify_css((ROOT / "fonts.css").read_text(encoding="utf-8")), encoding="utf-8")
+    fonts = minify_css((ROOT / "fonts.css").read_text(encoding="utf-8"))
+    styles = minify_css((ROOT / "styles.css").read_text(encoding="utf-8"))
+    (ROOT / "fonts.min.css").write_text(fonts, encoding="utf-8")
+    (ROOT / "styles.min.css").write_text(fonts + styles, encoding="utf-8")
     print("min css")
     minify_js()
     for path in sorted(SRC.glob("*.html")):

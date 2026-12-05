@@ -1,6 +1,6 @@
 /* Shop showcase. Remote products when published rows exist, otherwise the local JSON. */
 (function () {
-  var ASSET = '19';
+  var ASSET = '20';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
