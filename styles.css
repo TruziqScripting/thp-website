@@ -76,8 +76,8 @@ h1,h2,h3{overflow-wrap:normal}
   padding-right:var(--pad-r);
 }
 .logo{display:inline-block;background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
-.mark{--src:url(assets/brand/thp-mark.svg?v=16);width:34px;height:16px}
-.word-h{--src:url(assets/brand/thp-wordmark-horizontal.svg?v=16);width:168px;height:9px}
+.mark{--src:url(assets/brand/thp-mark.svg?v=17);width:34px;height:16px}
+.word-h{--src:url(assets/brand/thp-wordmark-horizontal.svg?v=17);width:168px;height:9px}
 
 .topbar{
   position:sticky;top:0;z-index:40;
