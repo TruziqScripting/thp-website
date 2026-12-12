@@ -6,7 +6,7 @@ window.thpLoadSupabase = function () {
   if (window.__thpSb) return window.__thpSb;
   window.__thpSb = new Promise(function (resolve, reject) {
     var s = document.createElement('script');
-    s.src = 'vendor/supabase-2.120.0.js?v=27';
+    s.src = 'vendor/supabase-2.120.0.js?v=28';
     s.async = true;
     s.onload = function () { resolve(window.supabase); };
     s.onerror = function () { reject(new Error('supabase')); };
