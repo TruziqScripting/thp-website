@@ -33,21 +33,13 @@ Nieuwe mensen melden zich aan via Apply Now. Die pagina schrijft naar de live ta
 
 De vitrine staat op `apparel.html#shop`. Geen winkelwagen, geen prijs op de pagina, geen bestellen. Elk product houdt het label Binnenkort. Op de productpagina is de knop **Volg de drop op Instagram** (`@projectthp`). Apply Now staat ernaast. `shop.html` stuurt door naar `apparel.html` en houdt het hash-anker (bijvoorbeeld `shop.html#oversized-hoodie`).
 
-De pagina leest `public.products` in het Supabase-project uit `config.js`:
-
-```
-GET /rest/v1/products?select=*&published=eq.true&order=sort.asc
-```
-
-De publishable key gaat mee als `apikey` en `Authorization`. `anon` ziet alleen rijen met `published = true`. De lees-policy voor `anon` is `using (published)` en roept `private.is_admin()` niet aan. Die functie mag `anon` niet uitvoeren; doet de policy dat wel, dan faalt de hele aanvraag en valt de shop terug op JSON.
-
-Lukt de aanroep niet, of komt er geen rij terug, dan laadt `assets/shop-products.json`. Zelfde velden. Zonder foto toont de pagina de SVG. PULSE blijft op die SVG tot er mockups zijn.
+De catalogus staat in `assets/shop-products.json` en wordt geladen door `js/shop.js`. De shop leest geen Supabase-tabel. Laadt de JSON niet, dan toont de pagina een foutmelding. Zonder foto toont de pagina de SVG.
 
 `price_cents` mag gevuld zijn. De site toont het nooit.
 
 ### Product of foto toevoegen
 
-In de tabel, of in de JSON als de tabel leeg is:
+In `assets/shop-products.json`:
 
 | Veld | Wat je invult |
 |---|---|
@@ -63,15 +55,15 @@ In de tabel, of in de JSON als de tabel leeg is:
 | `published` | `true` om het product te tonen |
 | `sort` | lager getal staat eerder |
 
-Alleen in de JSON: `art` is `tee`, `hoodie` of `cap` als er geen foto is. `name_en` en `description_en` zijn de Engelse tekst voor de taalwisselaar. Een rij in de database heeft één naam en één beschrijving.
+`art` is `tee`, `hoodie` of `cap` als er geen foto is. `name_en` en `description_en` zijn de Engelse tekst voor de taalwisselaar.
 
 Foto: leg een bestand neer en zet het pad vooraan in `images`, of gebruik een https-adres (een publieke Storage-URL mag). De shop zet `width` en `height` op de foto en een zwarte achtergrond, zodat er geen witte flits is. In het grid staat `loading="lazy"` op de foto's. Laadt de foto niet, dan komt de SVG terug.
 
-De JSON-fallback zet dezelfde artikelen in THP Apparel en in PULSE, met de foto's uit `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap: Eén maat. Sokken: 39-42 en 43-46. Duffel bag, rugzak, drinkfles, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Elk product houdt het label Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
+De JSON zet dezelfde artikelen in THP Apparel en in PULSE, met de foto's uit `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap: Eén maat. Sokken: 39-42 en 43-46. Duffel bag, rugzak, drinkfles, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Elk product houdt het label Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
 
 Filters op de shop: Alles, THP Apparel, PULSE.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=25`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=26`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 
@@ -91,16 +83,3 @@ Zet nooit een service-role of secret key in dit bestand.
 
 Het ledenplatform gebruikt al een Supabase-project. De URL en publishable key in `config.js` horen bij dat project. Apply Now schrijft daar naar `public.applications`.
 
-## Oudere service_requests-migraties
-
-De bestanden onder `supabase/migrations/` beschrijven `public.service_requests`. De publieke site schrijft daar niet meer naartoe. Die bestanden blijven ongewijzigd in de repo en zijn niet het schema van Apply Now.
-
-`20261130195000_create_service_requests.sql` zet RLS op `public.service_requests`. `anon` mag daar alleen INSERT. `anon` heeft geen SELECT. Als `private.is_admin()` al bestaat, mogen ingelogde admins lezen via die helper. Anders wordt `public.is_admin()` gebruikt als die bestaat (zoals in het ledenplatform). Bestaat geen van beide, dan maakt de migratie geen lees-policy en kun je die later toevoegen:
-
-```sql
-create policy service_requests_admin_read
-  on public.service_requests
-  for select
-  to authenticated
-  using ((select private.is_admin()));
-```
