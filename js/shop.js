@@ -1,6 +1,6 @@
-/* Shop showcase. Remote products when published rows exist, otherwise the local JSON. */
+/* Shop showcase. Reads the catalog from assets/shop-products.json. */
 (function () {
-  var ASSET = '25';
+  var ASSET = '26';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
@@ -106,36 +106,6 @@
   function bySort(a, b) {
     if (a.sort !== b.sort) return a.sort - b.sort;
     return a.name.localeCompare(b.name, 'nl');
-  }
-
-  function cfg() {
-    var c = window.THP_CONFIG || {};
-    var url = String(c.supabaseUrl || '').trim().replace(/\/+$/, '');
-    var key = String(c.supabaseKey || '').trim();
-    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key) return null;
-    return { url: url, key: key };
-  }
-
-  function loadRemote() {
-    var c = cfg();
-    if (!c) return Promise.reject(new Error('config'));
-    return fetch(c.url + '/rest/v1/products?select=*&published=eq.true&order=sort.asc', {
-      method: 'GET',
-      credentials: 'omit',
-      headers: {
-        apikey: c.key,
-        Authorization: 'Bearer ' + c.key,
-        Accept: 'application/json'
-      }
-    }).then(function (res) {
-      if (!res.ok) throw new Error('http');
-      return res.json();
-    }).then(function (rows) {
-      if (!Array.isArray(rows) || !rows.length) throw new Error('empty');
-      var list = rows.map(normalize).filter(Boolean).sort(bySort);
-      if (!list.length) throw new Error('empty');
-      return list;
-    });
   }
 
   function loadLocal() {
@@ -496,17 +466,10 @@
       titles();
       if (!openSlug) paintLive(visible().length);
     });
-    var remote = loadRemote();
-    var local = loadLocal();
-    remote.then(function (rows) {
+    loadLocal().then(function (rows) {
+      if (!rows.length) throw new Error('empty');
       products = rows;
       route(false);
-    }).catch(function () {
-      return local.then(function (rows) {
-        if (!rows.length) throw new Error('empty');
-        products = rows;
-        route(false);
-      });
     }).catch(function () {
       showFatal();
     });
