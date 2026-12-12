@@ -1,290 +1,296 @@
 [
   {
-    "id": "local-oversized-hoodie",
-    "collection": "apparel",
+    "id": "oversized-hoodie",
     "slug": "oversized-hoodie",
     "name": "Oversized Hoodie",
     "name_en": "Oversized Hoodie",
     "category": "hoodie",
-    "description": "Oversized hoodie uit de THP Apparel-lijn. Draag wat je leeft.",
-    "description_en": "Oversized hoodie from the THP Apparel line. Wear what you live.",
     "price_cents": null,
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/hoodie.webp"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/hoodie.webp"
+    ],
     "published": true,
-    "sort": 10
+    "sort": 10,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "oversized-hoodie",
+        "description": "Oversized hoodie uit de THP Apparel-lijn. Draag wat je leeft.",
+        "description_en": "Oversized hoodie from the THP Apparel line. Wear what you live."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-oversized-hoodie",
+        "description": "Oversized hoodie uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Oversized hoodie from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-oversized-tee",
-    "collection": "apparel",
+    "id": "oversized-tee",
     "slug": "oversized-tee",
     "name": "Oversized Tee",
     "name_en": "Oversized Tee",
     "category": "t-shirt",
-    "description": "Oversized tee uit de THP Apparel-lijn. Draag wat je leeft.",
-    "description_en": "Oversized tee from the THP Apparel line. Wear what you live.",
     "price_cents": null,
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/tee.webp"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/tee.webp"
+    ],
     "published": true,
-    "sort": 20
+    "sort": 20,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "oversized-tee",
+        "description": "Oversized tee uit de THP Apparel-lijn. Draag wat je leeft.",
+        "description_en": "Oversized tee from the THP Apparel line. Wear what you live."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-oversized-tee",
+        "description": "Oversized tee uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Oversized tee from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-cap",
-    "collection": "apparel",
+    "id": "cap",
     "slug": "cap",
     "name": "Cap",
     "name_en": "Cap",
     "category": "cap",
-    "description": "Cap uit de THP Apparel-lijn. Draag wat je leeft.",
-    "description_en": "Cap from the THP Apparel line. Wear what you live.",
     "price_cents": null,
-    "sizes": ["Eén maat"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/cap.webp"],
+    "sizes": [
+      "Eén maat"
+    ],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/cap.webp"
+    ],
     "published": true,
-    "sort": 30
+    "sort": 30,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "cap",
+        "description": "Cap uit de THP Apparel-lijn. Draag wat je leeft.",
+        "description_en": "Cap from the THP Apparel line. Wear what you live."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-cap",
+        "description": "Cap uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Cap from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-sokken",
-    "collection": "apparel",
+    "id": "sokken",
     "slug": "sokken",
     "name": "Sokken",
     "name_en": "Socks",
     "category": "socks",
-    "description": "Sokken uit de THP Apparel-lijn. Draag wat je leeft.",
-    "description_en": "Socks from the THP Apparel line. Wear what you live.",
     "price_cents": null,
-    "sizes": ["39-42", "43-46"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/socks.webp"],
+    "sizes": [
+      "39-42",
+      "43-46"
+    ],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/socks.webp"
+    ],
     "published": true,
-    "sort": 40
+    "sort": 40,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "sokken",
+        "description": "Sokken uit de THP Apparel-lijn. Draag wat je leeft.",
+        "description_en": "Socks from the THP Apparel line. Wear what you live."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-sokken",
+        "description": "Sokken uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Socks from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-duffel-bag",
-    "collection": "apparel",
+    "id": "duffel-bag",
     "slug": "duffel-bag",
     "name": "Duffel Bag",
     "name_en": "Duffel Bag",
     "category": "bag",
-    "description": "Duffel bag uit de THP Apparel-lijn.",
-    "description_en": "Duffel bag from the THP Apparel line.",
     "price_cents": null,
     "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/duffel-bag.webp"],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/duffel-bag.webp"
+    ],
     "published": true,
-    "sort": 50
+    "sort": 50,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "duffel-bag",
+        "description": "Duffel bag uit de THP Apparel-lijn.",
+        "description_en": "Duffel bag from the THP Apparel line."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-duffel-bag",
+        "description": "Duffel bag uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Duffel bag from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-rugzak",
-    "collection": "apparel",
+    "id": "rugzak",
     "slug": "rugzak",
     "name": "Rugzak",
     "name_en": "Backpack",
     "category": "bag",
-    "description": "Rugzak uit de THP Apparel-lijn.",
-    "description_en": "Backpack from the THP Apparel line.",
     "price_cents": null,
     "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/backpack.webp"],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/backpack.webp"
+    ],
     "published": true,
-    "sort": 60
+    "sort": 60,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "rugzak",
+        "description": "Rugzak uit de THP Apparel-lijn.",
+        "description_en": "Backpack from the THP Apparel line."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-rugzak",
+        "description": "Rugzak uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Backpack from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-drinkfles",
-    "collection": "apparel",
+    "id": "drinkfles",
     "slug": "drinkfles",
     "name": "Drinkfles",
     "name_en": "Bottle",
     "category": "bottle",
-    "description": "Drinkfles uit de THP Apparel-lijn.",
-    "description_en": "Bottle from the THP Apparel line.",
     "price_cents": null,
     "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/bottle.webp"],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/bottle.webp"
+    ],
     "published": true,
-    "sort": 70
+    "sort": 70,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "drinkfles",
+        "description": "Drinkfles uit de THP Apparel-lijn.",
+        "description_en": "Bottle from the THP Apparel line."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-drinkfles",
+        "description": "Drinkfles uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Bottle from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-sleutelhanger",
-    "collection": "apparel",
+    "id": "sleutelhanger",
     "slug": "sleutelhanger",
     "name": "Sleutelhanger",
     "name_en": "Keychain",
     "category": "keychain",
-    "description": "Sleutelhanger uit de THP Apparel-lijn.",
-    "description_en": "Keychain from the THP Apparel line.",
     "price_cents": null,
     "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/keychain.webp"],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/keychain.webp"
+    ],
     "published": true,
-    "sort": 80
+    "sort": 80,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "sleutelhanger",
+        "description": "Sleutelhanger uit de THP Apparel-lijn.",
+        "description_en": "Keychain from the THP Apparel line."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-sleutelhanger",
+        "description": "Sleutelhanger uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Keychain from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   },
   {
-    "id": "local-portemonnee",
-    "collection": "apparel",
+    "id": "portemonnee",
     "slug": "portemonnee",
     "name": "Portemonnee",
     "name_en": "Wallet",
     "category": "wallet",
-    "description": "Portemonnee uit de THP Apparel-lijn.",
-    "description_en": "Wallet from the THP Apparel line.",
     "price_cents": null,
     "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/wallet.webp"],
+    "colors": [
+      "Zwart"
+    ],
+    "images": [
+      "assets/img/shop/apparel/wallet.webp"
+    ],
     "published": true,
-    "sort": 90
-  },
-  {
-    "id": "local-pulse-oversized-hoodie",
-    "collection": "pulse",
-    "slug": "pulse-oversized-hoodie",
-    "name": "PULSE Oversized Hoodie",
-    "name_en": "PULSE Oversized Hoodie",
-    "category": "hoodie",
-    "description": "Oversized hoodie uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Oversized hoodie from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/hoodie.webp"],
-    "published": true,
-    "sort": 100
-  },
-  {
-    "id": "local-pulse-oversized-tee",
-    "collection": "pulse",
-    "slug": "pulse-oversized-tee",
-    "name": "PULSE Oversized Tee",
-    "name_en": "PULSE Oversized Tee",
-    "category": "t-shirt",
-    "description": "Oversized tee uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Oversized tee from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": ["S", "M", "L", "XL"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/tee.webp"],
-    "published": true,
-    "sort": 110
-  },
-  {
-    "id": "local-pulse-cap",
-    "collection": "pulse",
-    "slug": "pulse-cap",
-    "name": "PULSE Cap",
-    "name_en": "PULSE Cap",
-    "category": "cap",
-    "description": "Cap uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Cap from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": ["Eén maat"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/cap.webp"],
-    "published": true,
-    "sort": 120
-  },
-  {
-    "id": "local-pulse-sokken",
-    "collection": "pulse",
-    "slug": "pulse-sokken",
-    "name": "PULSE Sokken",
-    "name_en": "PULSE Socks",
-    "category": "socks",
-    "description": "Sokken uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Socks from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": ["39-42", "43-46"],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/socks.webp"],
-    "published": true,
-    "sort": 130
-  },
-  {
-    "id": "local-pulse-duffel-bag",
-    "collection": "pulse",
-    "slug": "pulse-duffel-bag",
-    "name": "PULSE Duffel Bag",
-    "name_en": "PULSE Duffel Bag",
-    "category": "bag",
-    "description": "Duffel bag uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Duffel bag from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/duffel-bag.webp"],
-    "published": true,
-    "sort": 140
-  },
-  {
-    "id": "local-pulse-rugzak",
-    "collection": "pulse",
-    "slug": "pulse-rugzak",
-    "name": "PULSE Rugzak",
-    "name_en": "PULSE Backpack",
-    "category": "bag",
-    "description": "Rugzak uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Backpack from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/backpack.webp"],
-    "published": true,
-    "sort": 150
-  },
-  {
-    "id": "local-pulse-drinkfles",
-    "collection": "pulse",
-    "slug": "pulse-drinkfles",
-    "name": "PULSE Drinkfles",
-    "name_en": "PULSE Bottle",
-    "category": "bottle",
-    "description": "Drinkfles uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Bottle from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/bottle.webp"],
-    "published": true,
-    "sort": 160
-  },
-  {
-    "id": "local-pulse-sleutelhanger",
-    "collection": "pulse",
-    "slug": "pulse-sleutelhanger",
-    "name": "PULSE Sleutelhanger",
-    "name_en": "PULSE Keychain",
-    "category": "keychain",
-    "description": "Sleutelhanger uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Keychain from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/keychain.webp"],
-    "published": true,
-    "sort": 170
-  },
-  {
-    "id": "local-pulse-portemonnee",
-    "collection": "pulse",
-    "slug": "pulse-portemonnee",
-    "name": "PULSE Portemonnee",
-    "name_en": "PULSE Wallet",
-    "category": "wallet",
-    "description": "Portemonnee uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
-    "description_en": "Wallet from PULSE, the motorcycle and motorsport collection within THP Apparel.",
-    "price_cents": null,
-    "sizes": [],
-    "colors": ["Zwart"],
-    "images": ["assets/img/shop/apparel/wallet.webp"],
-    "published": true,
-    "sort": 180
+    "sort": 90,
+    "variants": [
+      {
+        "line": "apparel",
+        "slug": "portemonnee",
+        "description": "Portemonnee uit de THP Apparel-lijn.",
+        "description_en": "Wallet from the THP Apparel line."
+      },
+      {
+        "line": "pulse",
+        "slug": "pulse-portemonnee",
+        "description": "Portemonnee uit PULSE, de motor- en motorsportcollectie binnen THP Apparel.",
+        "description_en": "Wallet from PULSE, the motorcycle and motorsport collection within THP Apparel."
+      }
+    ]
   }
 ]

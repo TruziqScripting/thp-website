@@ -39,31 +39,30 @@ De catalogus staat in `assets/shop-products.json` en wordt geladen door `js/shop
 
 ### Product of foto toevoegen
 
-In `assets/shop-products.json`:
+In `assets/shop-products.json` staat elk product één keer. THP Apparel en PULSE zijn varianten van hetzelfde product.
 
 | Veld | Wat je invult |
 |---|---|
-| `collection` | `apparel` (THP Apparel) of `pulse` (PULSE) |
-| `slug` | klein, cijfers en streepjes, uniek. De pagina is `apparel.html#slug` |
-| `name` | naam |
+| `slug` | klein, cijfers en streepjes, uniek. Dit is ook de slug van de THP Apparel-variant |
+| `name` | naam, zonder lijn ervoor |
 | `category` | korte tekst, bijvoorbeeld `t-shirt`, `hoodie` of `accessoire` |
-| `description` | tekst |
 | `sizes` | voor kleding `XS`, `S`, `M`, `L`, `XL`, `XXL`. Leeg voor een accessoire |
 | `colors` | namen. Elke naam wordt een chip. Leeg mag |
 | `images` | https-URL's, of een pad zoals `assets/img/shop/apparel/hoodie.webp`. De eerste foto telt. Leeg toont de SVG |
 | `price_cents` | leeg of een getal. Wordt niet getoond |
 | `published` | `true` om het product te tonen |
 | `sort` | lager getal staat eerder |
+| `variants` | lijst met per lijn: `line` (`apparel` of `pulse`), `slug` (de pagina is `apparel.html#slug`), `description` en `description_en`. Optioneel per variant: eigen `images`, `sizes` of `colors`; anders gelden die van het product |
 
 `art` is `tee`, `hoodie` of `cap` als er geen foto is. `name_en` en `description_en` zijn de Engelse tekst voor de taalwisselaar.
 
 Foto: leg een bestand neer en zet het pad vooraan in `images`, of gebruik een https-adres (een publieke Storage-URL mag). De shop zet `width` en `height` op de foto en een zwarte achtergrond, zodat er geen witte flits is. In het grid staat `loading="lazy"` op de foto's. Laadt de foto niet, dan komt de SVG terug.
 
-De JSON zet dezelfde artikelen in THP Apparel en in PULSE, met de foto's uit `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap: Eén maat. Sokken: 39-42 en 43-46. Duffel bag, rugzak, drinkfles, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Elk product houdt het label Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
+De JSON heeft 9 producten, elk met de varianten THP Apparel en PULSE, met de foto's uit `assets/img/shop/apparel/` (1000×1000, zwart op donker). Hoodie en tee: S, M, L, XL. Cap: Eén maat. Sokken: 39-42 en 43-46. Duffel bag, rugzak, drinkfles, sleutelhanger en portemonnee hebben geen maat. Kleur: Zwart. Elk product houdt het label Binnenkort. `collection-flatlay.webp` (1500×1000) staat op `apparel.html`. Er staat geen prijs op.
 
-Filters op de shop: Alles, THP Apparel, PULSE.
+Het grid toont elk product één keer. Bovenaan zet de knop THP Apparel of PULSE de lijn voor alle kaarten; op elke kaart en op de productpagina wissel je de lijn per product (knoppen met `aria-pressed`). Ankers: `#shop` is het grid, `#apparel` en `#pulse` zetten de lijn voor alle kaarten, `#oversized-hoodie` opent het product als THP Apparel en `#pulse-oversized-hoodie` hetzelfde product als PULSE. Het label Binnenkort staat op elke kaart op dezelfde plek, linksboven op de foto.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=26`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=27`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 

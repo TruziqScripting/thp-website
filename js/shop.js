@@ -1,9 +1,13 @@
 /* Shop showcase. Reads the catalog from assets/shop-products.json. */
 (function () {
-  var ASSET = '26';
+  var ASSET = '27';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
+  var openLine = '';
+  var line = 'apparel';
+  var picked = {};
+  var LINES = { apparel: 'THP Apparel', pulse: 'PULSE' };
   var ARTS = {
     tee: {
       view: '0 0 160 180',
@@ -78,17 +82,32 @@
     return '';
   }
 
+  function normVariant(v, base) {
+    if (!v || typeof v !== 'object') return null;
+    if (v.line !== 'apparel' && v.line !== 'pulse') return null;
+    var slug = typeof v.slug === 'string' ? v.slug.trim() : '';
+    if (!/^[a-z0-9-]{1,60}$/.test(slug)) return null;
+    var images = asImages(v.images);
+    return {
+      line: v.line,
+      slug: slug,
+      description: clip(v.description, 2000) || base.description,
+      descriptionEn: clip(v.description_en, 2000) || base.descriptionEn,
+      images: images.length ? images : base.images,
+      sizes: Array.isArray(v.sizes) ? asList(v.sizes) : base.sizes,
+      colors: Array.isArray(v.colors) ? asList(v.colors) : base.colors
+    };
+  }
+
   function normalize(row) {
     if (!row || typeof row !== 'object') return null;
     if (row.published === false) return null;
     var slug = typeof row.slug === 'string' ? row.slug.trim() : '';
     var name = clip(row.name, 120).replace(/\s+/g, ' ');
     if (!/^[a-z0-9-]{1,60}$/.test(slug) || !name) return null;
-    if (row.collection !== 'apparel' && row.collection !== 'pulse') return null;
     var art = row.art === 'tee' || row.art === 'hoodie' || row.art === 'cap' ? row.art : '';
-    return {
+    var base = {
       id: row.id != null ? String(row.id) : slug,
-      collection: row.collection,
       slug: slug,
       name: name,
       nameEn: clip(row.name_en, 120).replace(/\s+/g, ' '),
@@ -101,6 +120,16 @@
       sort: typeof row.sort === 'number' && isFinite(row.sort) ? row.sort : 0,
       art: art
     };
+    var src = Array.isArray(row.variants) ? row.variants : [{ line: row.collection, slug: slug }];
+    var seen = {};
+    base.variants = src.map(function (v) { return normVariant(v, base); }).filter(function (v) {
+      if (!v || seen[v.line]) return false;
+      seen[v.line] = true;
+      return true;
+    }).sort(function (a, b) {
+      return (a.line === 'apparel' ? 0 : 1) - (b.line === 'apparel' ? 0 : 1);
+    });
+    return base.variants.length ? base : null;
   }
 
   function bySort(a, b) {
@@ -124,8 +153,30 @@
     return raw;
   }
 
-  function collectionName(p) {
-    return p.collection === 'pulse' ? 'PULSE' : 'THP Apparel';
+  function variantOf(p, ln) {
+    for (var i = 0; i < p.variants.length; i++) {
+      if (p.variants[i].line === ln) return p.variants[i];
+    }
+    return p.variants[0];
+  }
+
+  function lineFor(p) {
+    return picked[p.slug] || line;
+  }
+
+  function findBySlug(token) {
+    for (var i = 0; i < products.length; i++) {
+      var p = products[i];
+      for (var j = 0; j < p.variants.length; j++) {
+        if (p.variants[j].slug === token) return { p: p, v: p.variants[j] };
+      }
+    }
+    for (var k = 0; k < products.length; k++) {
+      var q = products[k];
+      if (token === q.slug) return { p: q, v: variantOf(q, 'apparel') };
+      if (token === 'pulse-' + q.slug) return { p: q, v: variantOf(q, 'pulse') };
+    }
+    return null;
   }
 
   function nameOf(p) {
@@ -180,10 +231,10 @@
     return box;
   }
 
-  function media(p, opts) {
+  function media(p, v, opts) {
     opts = opts || {};
     var key = artKey(p);
-    var src = p.images[0];
+    var src = v.images[0];
     if (!src) return svgBox(key);
     if (src.indexOf('assets/') === 0 && src.indexOf('?') === -1) src = src + '?v=' + ASSET;
     var box = el('div', 'garment-art');
@@ -193,7 +244,6 @@
     img.src = src;
     img.width = 1000;
     img.height = 1000;
-    img.decoding = 'async';
     img.alt = '';
     if (opts.named) {
       img.alt = p.name;
@@ -216,8 +266,8 @@
     return box;
   }
 
-  function soon() {
-    var node = el('span', 'soon');
+  function soon(extra) {
+    var node = el('span', extra ? 'soon ' + extra : 'soon');
     t(node, 'Binnenkort', 'Coming soon');
     return node;
   }
@@ -226,6 +276,29 @@
     var row = el('div', 'shop-flags');
     row.appendChild(soon());
     return row;
+  }
+
+  function lineToggle(p, current, extra, onPick) {
+    var group = el('div', 'shop-variants ' + extra);
+    group.setAttribute('role', 'group');
+    var nl = 'Lijn voor ' + p.name;
+    var en = 'Line for ' + (p.nameEn || p.name);
+    group.setAttribute('data-nl-label', nl);
+    group.setAttribute('data-en-label', en);
+    group.setAttribute('aria-label', isEn() ? en : nl);
+    p.variants.forEach(function (v) {
+      var btn = el('button', 'shop-variant');
+      btn.type = 'button';
+      btn.setAttribute('data-line', v.line);
+      btn.setAttribute('aria-pressed', v.line === current ? 'true' : 'false');
+      btn.textContent = LINES[v.line];
+      btn.addEventListener('click', function () {
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        onPick(p, v.line);
+      });
+      group.appendChild(btn);
+    });
+    return group;
   }
 
   function fillChip(li, value) {
@@ -244,22 +317,44 @@
     li.textContent = value;
   }
 
-  function buildCard(p, eager) {
-    var link = el('a', 'garment-card shop-card');
-    link.href = '#' + p.slug;
-    link.appendChild(media(p, eager));
-    var meta = el('div', 'garment-meta');
+  function buildCard(p) {
+    var v = variantOf(p, lineFor(p));
+    var card = el('article', 'garment-card shop-card');
+    card.setAttribute('data-product', p.slug);
+    card.setAttribute('data-line', v.line);
+    var link = el('a', 'shop-card-link');
+    link.href = '#' + v.slug;
+    var wrap = el('div', 'shop-media');
+    wrap.appendChild(media(p, v, {}));
+    wrap.appendChild(soon('shop-soon'));
+    link.appendChild(wrap);
     var copy = el('div', 'shop-card-copy');
     var col = el('p', 'shop-collection');
-    col.textContent = collectionName(p);
+    col.textContent = LINES[v.line];
     var heading = el('h3');
     t(heading, p.name, p.nameEn);
     copy.appendChild(col);
     copy.appendChild(heading);
-    meta.appendChild(copy);
-    meta.appendChild(flags());
-    link.appendChild(meta);
-    return link;
+    link.appendChild(copy);
+    card.appendChild(link);
+    if (p.variants.length > 1) card.appendChild(lineToggle(p, v.line, 'shop-variants-card', pickOnCard));
+    return card;
+  }
+
+  function pickOnCard(p, ln) {
+    picked[p.slug] = ln;
+    var grid = document.getElementById('shop-grid');
+    var old = grid.querySelector('[data-product="' + p.slug + '"]');
+    if (!old) return;
+    var next = buildCard(p);
+    var oldImg = old.querySelector('.shop-photo');
+    var newImg = next.querySelector('.shop-photo');
+    if (oldImg && newImg && oldImg.getAttribute('src') === newImg.getAttribute('src')) {
+      newImg.closest('.garment-art').replaceWith(oldImg.closest('.garment-art'));
+    }
+    old.replaceWith(next);
+    var btn = next.querySelector('.shop-variant[data-line="' + ln + '"]');
+    if (btn) btn.focus();
   }
 
   function chips(parent, items, nl, en) {
@@ -279,25 +374,31 @@
     parent.appendChild(list);
   }
 
-  function buildDetail(p) {
+  function buildDetail(p, v) {
     var body = document.getElementById('shop-detail-body');
     var mediaCol = el('div', 'shop-detail-media');
-    mediaCol.appendChild(media(p, { named: true, eager: true }));
+    mediaCol.appendChild(media(p, v, { named: true, eager: true }));
     var copy = el('div', 'shop-copy');
     var eye = el('p', 'eyebrow');
-    eye.textContent = collectionName(p);
+    eye.textContent = LINES[v.line];
     var heading = el('h2');
     t(heading, p.name, p.nameEn);
     copy.appendChild(eye);
     copy.appendChild(heading);
+    if (p.variants.length > 1) {
+      var lineLabel = el('h3', 'shop-label shop-label-line');
+      t(lineLabel, 'Lijn', 'Line');
+      copy.appendChild(lineLabel);
+      copy.appendChild(lineToggle(p, v.line, 'shop-variants-detail', pickOnDetail));
+    }
     copy.appendChild(flags());
-    if (p.description || p.descriptionEn) {
+    if (v.description || v.descriptionEn) {
       var desc = el('p', 'prose');
-      t(desc, p.description, p.descriptionEn);
+      t(desc, v.description, v.descriptionEn);
       copy.appendChild(desc);
     }
-    chips(copy, p.sizes, 'Maten', 'Sizes');
-    chips(copy, p.colors, 'Kleuren', 'Colours');
+    chips(copy, v.sizes, 'Maten', 'Sizes');
+    chips(copy, v.colors, 'Kleuren', 'Colours');
     var actions = el('div', 'actions');
     var ig = el('a', 'btn btn-primary');
     ig.href = IG;
@@ -314,23 +415,22 @@
     body.replaceChildren(mediaCol, copy);
   }
 
-  function currentFilter() {
-    var token = hashToken();
-    if (token === 'apparel' || token === 'pulse') return token;
-    return 'all';
-  }
-
-  function visible() {
-    var filter = currentFilter();
-    if (filter === 'all') return products.slice();
-    return products.filter(function (p) { return p.collection === filter; });
+  function pickOnDetail(p, ln) {
+    picked[p.slug] = ln;
+    var v = variantOf(p, ln);
+    openLine = v.line;
+    history.replaceState(null, '', 'apparel.html#' + v.slug);
+    buildDetail(p, v);
+    titles();
+    var btn = document.querySelector('#shop-detail-body .shop-variant[data-line="' + v.line + '"]');
+    if (btn) btn.focus({ preventScroll: true });
   }
 
   function paintLive(count) {
     var live = document.getElementById('shop-live');
     if (!live) return;
-    var nl = count === 1 ? '1 product' : count + ' producten';
-    var en = count === 1 ? '1 product' : count + ' products';
+    var nl = (count === 1 ? '1 product' : count + ' producten') + ' in ' + LINES[line];
+    var en = (count === 1 ? '1 product' : count + ' products') + ' in ' + LINES[line];
     live.textContent = isEn() ? en : nl;
   }
 
@@ -342,20 +442,19 @@
       return;
     }
     var match = products.filter(function (p) { return p.slug === openSlug; })[0];
-    if (match) document.title = nameOf(match) + ', ' + (isEn() ? baseEn : baseNl);
+    if (match) document.title = nameOf(match) + (openLine === 'pulse' ? ', PULSE' : '') + ', ' + (isEn() ? baseEn : baseNl);
   }
 
   function showGrid() {
     openSlug = '';
+    openLine = '';
     document.getElementById('shop-detail').hidden = true;
     document.getElementById('shop').hidden = false;
-    var filter = currentFilter();
     document.querySelectorAll('.shop-filter').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === line ? 'true' : 'false');
     });
-    var items = visible();
     var grid = document.getElementById('shop-grid');
-    var cards = items.map(function (p) { return buildCard(p, {}); });
+    var cards = products.map(function (p) { return buildCard(p); });
     var existing = grid.querySelector('.shop-photo');
     var nextImg = cards[0] && cards[0].querySelector('.shop-photo');
     if (existing && nextImg && existing.getAttribute('src') === nextImg.getAttribute('src')) {
@@ -364,22 +463,29 @@
       if (art && slot) slot.replaceWith(art);
     }
     grid.replaceChildren.apply(grid, cards);
-    document.getElementById('shop-empty').hidden = items.length !== 0;
-    paintLive(items.length);
+    document.getElementById('shop-empty').hidden = cards.length !== 0;
+    paintLive(cards.length);
     titles();
   }
 
-  function showDetail(p) {
+  function showDetail(p, v) {
     openSlug = p.slug;
+    openLine = v.line;
+    picked[p.slug] = v.line;
     document.getElementById('shop').hidden = true;
     document.getElementById('shop-detail').hidden = false;
-    buildDetail(p);
+    buildDetail(p, v);
     titles();
     scrollToId('shop-detail');
   }
 
+  function setLine(ln) {
+    line = ln;
+    picked = {};
+  }
+
   function focusFilter() {
-    var btn = document.querySelector('.shop-filter[data-filter="' + currentFilter() + '"]');
+    var btn = document.querySelector('.shop-filter[data-filter="' + line + '"]');
     if (btn) btn.focus();
   }
 
@@ -399,20 +505,26 @@
       showGrid();
       return;
     }
-    if (!token || token === 'all' || token === 'shop' || token === 'apparel' || token === 'pulse') {
+    if (token === 'apparel' || token === 'pulse') {
+      setLine(token);
       showGrid();
-      if (token === 'all' || token === 'apparel' || (fromUser && token === 'shop')) scrollToId('shop');
-      if (fromUser && (token === 'all' || token === 'apparel')) focusFilter();
+      if (token === 'apparel') scrollToId('shop');
+      if (fromUser && token === 'apparel') focusFilter();
       return;
     }
-    var match = products.filter(function (p) { return p.slug === token; })[0];
+    if (!token || token === 'all' || token === 'shop') {
+      showGrid();
+      if (token === 'all' || (fromUser && token === 'shop')) scrollToId('shop');
+      return;
+    }
+    var match = findBySlug(token);
     if (!match) {
       history.replaceState(null, '', 'apparel.html#shop');
       showGrid();
       scrollToId('shop');
       return;
     }
-    showDetail(match);
+    showDetail(match.p, match.v);
     if (fromUser) {
       var back = document.getElementById('shop-back');
       if (back) back.focus({ preventScroll: true });
@@ -430,10 +542,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.shop-filter').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var filter = btn.getAttribute('data-filter') || 'all';
-        var next = filter === 'all' ? 'shop' : filter;
+        var next = btn.getAttribute('data-filter') === 'pulse' ? 'pulse' : 'apparel';
         if (hashToken() !== next) history.pushState(null, '', 'apparel.html#' + next);
-        route(false);
+        setLine(next);
+        showGrid();
         scrollToId('shop');
         focusFilter();
       });
@@ -464,7 +576,7 @@
     }, true);
     document.addEventListener('thp-lang', function () {
       titles();
-      if (!openSlug) paintLive(visible().length);
+      if (!openSlug) paintLive(products.length);
     });
     loadLocal().then(function (rows) {
       if (!rows.length) throw new Error('empty');
