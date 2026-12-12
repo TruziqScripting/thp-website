@@ -1,6 +1,6 @@
 /* Shop showcase. Reads the catalog from assets/shop-products.json. */
 (function () {
-  var ASSET = '27';
+  var ASSET = '28';
   var IG = 'https://www.instagram.com/projectthp/';
   var products = [];
   var openSlug = '';
@@ -435,7 +435,7 @@
   }
 
   function titles() {
-    var baseNl = (document.body && document.body.dataset.titleNl) || 'THP Apparel, Project THP';
+    var baseNl = (document.body && document.body.dataset.titleNl) || 'THP Apparel Shop, Project THP';
     var baseEn = (document.body && document.body.dataset.titleEn) || baseNl;
     if (!openSlug) {
       document.title = isEn() ? baseEn : baseNl;
@@ -508,7 +508,7 @@
     if (token === 'apparel' || token === 'pulse') {
       setLine(token);
       showGrid();
-      if (token === 'apparel') scrollToId('shop');
+      scrollToId('shop');
       if (fromUser && token === 'apparel') focusFilter();
       return;
     }

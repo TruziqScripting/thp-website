@@ -62,7 +62,7 @@ De JSON heeft 9 producten, elk met de varianten THP Apparel en PULSE, met de fot
 
 Het grid toont elk product één keer. Bovenaan zet de knop THP Apparel of PULSE de lijn voor alle kaarten; op elke kaart en op de productpagina wissel je de lijn per product (knoppen met `aria-pressed`). Ankers: `#shop` is het grid, `#apparel` en `#pulse` zetten de lijn voor alle kaarten, `#oversized-hoodie` opent het product als THP Apparel en `#pulse-oversized-hoodie` hetzelfde product als PULSE. Het label Binnenkort staat op elke kaart op dezelfde plek, linksboven op de foto.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=27`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=28`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 
