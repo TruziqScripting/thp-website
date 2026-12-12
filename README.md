@@ -71,7 +71,7 @@ De JSON-fallback zet dezelfde artikelen in THP Apparel en in PULSE, met de foto'
 
 Filters op de shop: Alles, THP Apparel, PULSE.
 
-Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=24`, in `V` van dat script en in `ASSET` in `js/shop.js`.
+Na een wijziging aan `src/pages/`, `js/shop.js` of `styles.css`: `python3 scripts/render_pages.py`. Cache-bust is `v=25`, in `V` van dat script en in `ASSET` in `js/shop.js`.
 
 ## Schermen van het ledenplatform
 
